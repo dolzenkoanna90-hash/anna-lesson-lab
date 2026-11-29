@@ -55,6 +55,55 @@ footer a{color:white}
  body.cert-print .print-hide{display:none!important}
  @page{size:A4 portrait;margin:10mm}
 }
+
+/* 2026-11-29: visual system of the approved video: enchanted library, ornate gold plaques, luminous purple panels */
+:root{--ink:#4b246b;--violet:#7834aa;--gold:#c77a24;--gold-light:#fff3bd;--purple-dark:#351454}
+body{color:var(--ink);background:
+ radial-gradient(circle at 14% 13%,#f8c6edaa,transparent 30%),
+ radial-gradient(circle at 84% 18%,#ad6de088,transparent 29%),
+ repeating-linear-gradient(90deg,transparent 0 115px,#fff3 116px 118px,transparent 119px 135px),
+ linear-gradient(125deg,#64348c 0%,#a765bb 49%,#e8b2e4 100%);}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.38;background:radial-gradient(circle at 20% 35%,#fff 0 2px,transparent 3px),radial-gradient(circle at 79% 63%,#fff4b0 0 2px,transparent 4px);background-size:125px 160px,211px 184px}
+main{position:relative;max-width:1000px;padding:22px 17px 80px}
+.top{border:2px solid #e4bb69;border-radius:22px;background:linear-gradient(110deg,#fff7e7,#fbe1f2,#e6cffb);box-shadow:0 5px 0 #a96b9b,0 16px 24px #36134a66}
+.top a{color:#662b85}.pill{background:#fff5cc;border:1px solid #d6a24b;color:#70388a;box-shadow:inset 0 1px #fff}
+.hero-shell{border:5px ridge #e6b454;border-radius:35px;background:
+ linear-gradient(transparent 68%,#47226099 100%),
+ radial-gradient(circle at 50% 1%,#f9d5fbbb,transparent 64%),
+ linear-gradient(100deg,#321749,#733e87 54%,#42225f);
+ box-shadow:0 8px 0 #8c4c78,0 20px 0 #c5903d,0 34px 50px #27123480;padding:29px 35px 34px;text-align:center}
+.hero-shell:before{content:"✦ ✧ ✦";font-size:22px;letter-spacing:19px;color:#ffe6a6;top:12px;right:0;left:0}
+.scene{display:flex;flex-direction:column-reverse;gap:9px}
+.scene>div:first-child{width:100%;display:flex;align-items:center;flex-direction:column}
+.artwork{height:200px;max-height:200px;max-width:350px;filter:drop-shadow(0 12px 12px #200b3b)}
+.artwork svg{max-height:200px}
+.hero-shell h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.1rem,6.3vw,4rem);color:#67266f;line-height:1.12;max-width:820px;margin:12px auto 15px;text-shadow:1px 2px #fff,0 0 12px #fff8e5}
+.hero-shell h1::first-letter{color:#7b349d}
+.hero-shell .eyebrow{font:800 clamp(1rem,2.8vw,1.38rem) Georgia,serif;letter-spacing:.03em;color:#642c78;background:linear-gradient(#fffcec,#ffe4bf);border:4px double #c18a32;border-radius:100px;padding:12px 28px;box-shadow:0 6px 0 #94518b,0 15px 20px #210b305c}
+.hero-shell p{font-size:1.08rem;max-width:760px;color:#fff8eb;background:#4b205ca8;padding:14px 22px;border-radius:17px;line-height:1.65}
+.badges{justify-content:center}.badges span{background:linear-gradient(#fffbea,#ffe1f3);color:#5d267c;border:2px solid #d6a253;box-shadow:0 4px 0 #7b4286}
+.card{position:relative;border:5px ridge #e8b45e;border-radius:31px;background:linear-gradient(145deg,#fff9e9,#fffafd 54%,#f3ddfb);box-shadow:0 10px 0 #8b4b8e,0 26px 35px #31114570;padding:32px}
+.card>.mini:first-child{margin:-5px 0 19px;justify-content:center;flex-wrap:wrap;gap:12px}
+#zone{font:700 clamp(1.3rem,3.6vw,2.15rem) Georgia,serif;background:linear-gradient(#fffdf2,#ffe1ac,#fff5e4);color:#642071;border:5px double #c28230;border-radius:24px;text-align:center;padding:19px 28px;box-shadow:0 5px 0 #ad6694,0 14px 22px #a8787040;flex:1}
+#count{font:800 1.2rem Georgia,serif;color:#662e77;background:#fff6d8;border:2px solid #bc8b43;border-radius:50px;padding:11px 17px;white-space:nowrap}
+.zone-visual{min-height:110px;background:linear-gradient(115deg,#f2d5ff,#fee0ef 50%,#e0efff);border:3px solid #d7a05b;border-radius:27px;box-shadow:inset 0 2px #fff,0 8px 0 #be8bbf;justify-content:center;text-align:left}
+.zone-visual strong{font:700 clamp(1.32rem,3vw,1.88rem) Georgia,serif;color:#702888}
+.zone-visual small{font-size:1rem;color:#63476c}
+.zone-visual .emblem{font-size:3.9rem}
+.bar{height:18px;border:2px solid #d3a14f;background:#f2daf6}
+.bar>div{background:linear-gradient(90deg,#e5b34f,#db77c2,#9d67c6)}
+#question{text-align:center;font:700 clamp(1.4rem,3.7vw,2.1rem) Georgia,serif;color:#61257b;line-height:1.4;background:linear-gradient(#fffaf4,#ffe9f7);border:4px double #d59a55;border-radius:24px;padding:20px 18px;box-shadow:0 6px 0 #e8bacc;margin:23px 0}
+.tabs{justify-content:center;margin:14px 0}.tabs span{border:1px solid #c6a0d7;border-radius:28px;background:#f5edfb;padding:10px 17px;color:#574467}.tabs span.active{border-color:#c78337;background:linear-gradient(#fbe0fc,#dfb6f4);box-shadow:0 4px 0 #a66cb9;color:#55226b}
+.answers{gap:18px;margin-top:20px}.answer{font:700 clamp(1.05rem,2.7vw,1.42rem) Georgia,serif;color:#4f246c;background:linear-gradient(115deg,#fffefa,#ffedf8);border:3px solid #ddb175;min-height:78px;text-align:center;border-radius:24px;box-shadow:0 6px 0 #a16d9e,0 11px 17px #5a2b6338;padding:18px}
+.answer:hover:not(:disabled){background:linear-gradient(#fffbe2,#f3d5ff);transform:translateY(-2px);box-shadow:0 9px 0 #ad74a0}
+.answer.correct{background:linear-gradient(#f9ffdc,#c9f4dc);border-color:#60a174;box-shadow:0 6px 0 #6d9c7a}
+.answer.incorrect{background:linear-gradient(#fff3e8,#ffcfda);border-color:#cb6988;box-shadow:0 6px 0 #b47f87}
+.feedback{border:2px solid #d2a45b;border-radius:18px;background:linear-gradient(115deg,#fff7dc,#f6e5ff);color:#4d2d62;padding:18px;font-size:1.04rem}
+.primary{background:linear-gradient(#aa59ca,#7930ac);border:2px solid #e9c674;border-radius:18px}
+.score-pill{background:linear-gradient(#fffbe6,#f7d8ed);border:2px solid #d6a55d}
+footer{border:2px solid #d6a04b;background:#4c266bd9}
+@media(max-width:620px){main{padding:12px 10px 65px}.top{padding:11px;gap:6px;flex-wrap:wrap}.hero-shell{padding:28px 15px 22px}.artwork{max-height:155px;height:155px}.artwork svg{max-height:155px}.hero-shell h1{font-size:2.2rem}.hero-shell .eyebrow{font-size:1rem;padding:10px 14px}.card{padding:14px;border-width:4px}#zone{font-size:1.35rem;padding:14px}.zone-visual{padding:12px;gap:10px}.zone-visual .emblem{font-size:2.8rem}.zone-visual strong{font-size:1.25rem}.answer{min-height:69px;padding:13px}.mini{flex-wrap:wrap}.hero-shell p{font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><main><div class="top"><a href="../">← На главную мастерской</a><span class="pill">Русский язык · 6 класс</span></div><header class="hero-shell"><div class="scene"><div><span class="eyebrow">✨ Волшебная мастерская слов · 6 класс</span><h1>🔎 Словообразовательная лаборатория</h1><p>Кто создал слово? Три лабораторных испытания: <strong>найти производящее слово, установить способ образования и разоблачить ошибку.</strong> Играть можно вдвоём за одним устройством. Работает без интернета после сохранения страницы как HTML.</p><div class="badges"><span>🧩 12 испытаний</span><span>🔍 3 раунда</span><span>🏆 Сертификат за 12/12</span></div></div><div class="artwork"><svg viewBox="0 0 330 280" role="img" aria-label="Объёмная иллюстрация: книга, колба и увеличительное стекло" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7cdff"/><stop offset=".55" stop-color="#af68d8"/><stop offset="1" stop-color="#6c2c9a"/></linearGradient>
 <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#e7c9a4"/></linearGradient>
