@@ -148,6 +148,54 @@ body:before{background-image:radial-gradient(circle at 21% 33%,#fff6be 0 2px,tra
 footer{background:#4a216ddd!important;backdrop-filter:blur(4px)}
 @media(max-width:650px){body{background-attachment:scroll!important;background-size:auto 100%!important}.library-backdrop{height:clamp(225px,56vw,320px)!important}.zone-visual{min-height:130px}.card{backdrop-filter:none}}
 @media print{body.cert-print{background:white!important}}
+
+/* immersive-overlay-v4: one full-screen library scene; questions and answer words float on top */
+html{min-height:100%;background:#48245f}
+body{min-height:100svh;background-image:linear-gradient(180deg,rgba(28,9,43,.47) 0%,rgba(45,16,66,.16) 29%,rgba(37,12,57,.44) 100%),var(--library-scene)!important;background-size:cover!important;background-position:center center!important;background-attachment:fixed!important}
+main{width:min(100%,1100px);max-width:1100px;padding:14px clamp(12px,3vw,30px) 44px;min-height:100svh;display:flex;flex-direction:column}
+.top{position:relative;z-index:2;margin:0 0 12px;padding:10px 15px;background:rgba(255,248,234,.91);border:2px solid #e2b15d;border-radius:17px;box-shadow:0 4px 17px #1b092b55}
+.hero-shell{padding:0!important;margin:0 0 13px!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.library-backdrop,.hero-shell .artwork{display:none!important}
+.hero-shell .scene{padding:0!important;display:block!important}
+.hero-shell .scene>div:first-child{display:flex;align-items:center;flex-direction:column;gap:0;width:100%}
+.hero-shell .eyebrow{font-size:.91rem!important;padding:6px 17px!important;background:rgba(255,245,221,.9)!important;border:2px solid #dcb260!important;box-shadow:0 3px 9px #29143a44!important}
+.hero-shell h1{font-size:clamp(1.55rem,3.2vw,2.35rem)!important;max-width:850px;margin:9px auto 6px!important;padding:10px clamp(10px,3vw,30px)!important;background:rgba(255,247,233,.94)!important;border:3px double #e2b465!important;border-radius:22px!important;box-shadow:0 5px 17px #250b3b6b!important}
+.hero-shell p{display:none!important}
+.hero-shell .badges{justify-content:center;gap:6px}
+.hero-shell .badges span{font-size:.79rem;padding:5px 9px;box-shadow:0 2px 9px #1c0a2840}
+.card:not(#finish){position:relative;z-index:1;flex:1;margin:7px auto 20px!important;width:100%;padding:clamp(14px,2.3vw,25px)!important;background:rgba(36,13,57,.27)!important;border:2px solid rgba(252,213,132,.78)!important;border-radius:26px!important;box-shadow:0 12px 34px #1b0d35a8,inset 0 0 55px rgba(42,10,64,.13)!important;backdrop-filter:none!important}
+.card:not(#finish):before{display:none!important}
+.card>.mini:first-child{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0 0 8px!important}
+#zone{font-size:clamp(1.13rem,2.4vw,1.5rem)!important;text-align:left;padding:10px 15px!important;margin:0!important;border:2px solid #e0ad5f!important;border-radius:18px!important;box-shadow:0 4px 12px #280c345c!important;background:rgba(255,246,225,.96)!important}
+#count{font-size:1rem;background:rgba(255,246,224,.95)!important;padding:8px 12px!important;box-shadow:0 3px 12px #31184761}
+.round-ornaments{margin:8px 0!important;gap:9px!important}
+.chapter-tag{background:rgba(255,242,218,.93)!important;padding:5px 15px}
+.zone-visual{background:rgba(252,239,255,.87)!important;min-height:0!important;margin:6px 0 12px!important;padding:10px 15px!important;border:2px solid #ebc783!important;border-radius:16px!important;box-shadow:0 4px 12px #2e114054!important}
+.zone-visual .emblem{font-size:2.2rem!important}
+.zone-visual strong{font-size:clamp(1.05rem,2.4vw,1.35rem)!important}
+.zone-visual small{font-size:.89rem!important}
+.bar{height:12px!important;border:1px solid #e9bb74!important;background:rgba(255,250,239,.64)!important;margin-bottom:12px}
+#question{font-size:clamp(1.3rem,3vw,1.84rem)!important;text-align:center!important;line-height:1.42!important;padding:clamp(13px,2.3vw,21px)!important;margin:12px 0 13px!important;border:3px solid #e6bc75!important;background:rgba(255,249,236,.95)!important;border-radius:18px!important;box-shadow:0 5px 20px #2b0c41aa!important}
+.tabs{margin:5px 0 9px!important;gap:6px}
+.tabs span{background:rgba(255,247,241,.93)!important;padding:7px 12px;font-size:.85rem}
+.tabs span.active{background:rgba(247,204,254,.98)!important}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:8px 0 17px!important}
+.answer{min-height:106px!important;display:flex;align-items:center;justify-content:center;text-align:center!important;font-family:Georgia,'Times New Roman',serif!important;font-weight:800!important;font-size:clamp(1.08rem,2.1vw,1.45rem)!important;line-height:1.26!important;padding:16px 12px!important;border:3px solid #e8bc77!important;border-radius:20px!important;color:#54206f!important;background:rgba(255,249,240,.94)!important;box-shadow:0 6px 0 rgba(137,71,129,.9),0 10px 20px #1e073ba8!important}
+.answer:hover:not(:disabled){transform:translateY(-3px)!important;background:#fff6d5!important}
+.answer:focus-visible{outline:4px solid #ffe380!important;outline-offset:4px}
+.answer.correct{background:#d9f9dd!important;border-color:#54a16b!important}
+.answer.incorrect{background:#ffe0e3!important;border-color:#b95b75!important}
+.feedback{min-height:60px!important;padding:12px 17px!important;background:rgba(255,248,235,.94)!important;border:2px solid #dfb56d!important;border-radius:16px!important;box-shadow:0 4px 14px #21092d70}
+.card .mini:last-child{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:14px}
+.score-pill{background:rgba(255,248,220,.95)!important}
+.primary{background:linear-gradient(#be64d0,#7a2e9f)!important;border:2px solid #efc674!important;box-shadow:0 4px 0 #4f1c68!important}
+#finish{width:100%;background:rgba(255,247,230,.96)!important;box-shadow:0 10px 24px #1e093fa6!important}
+#certificate{background:radial-gradient(circle,#fffef7,#ffefc9)!important}
+footer{margin-top:auto;background:rgba(45,17,69,.9)!important}
+@media(min-width:900px){.hero-shell .badges{display:none}.round-ornaments{display:none!important}.card:not(#finish){margin-top:0!important}}
+@media(max-width:680px){body{background-attachment:fixed!important;background-size:cover!important}main{padding:8px 10px 32px}.top{padding:9px 10px}.hero-shell h1{font-size:1.6rem!important}.hero-shell .badges span{font-size:.7rem}.card:not(#finish){padding:12px!important}.card>.mini:first-child{flex-wrap:wrap}#zone{width:100%}.zone-visual{margin:7px 0!important}.answers{grid-template-columns:1fr;gap:11px}.answer{min-height:64px!important;font-size:1.18rem!important}.tabs span{font-size:.76rem;padding:5px 8px}.hero-shell .eyebrow{font-size:.8rem!important}}
+@media(max-width:420px){.zone-visual small{font-size:.78rem}.hero-shell h1{font-size:1.42rem!important}.chapter-tag{font-size:.72rem}}
+@media print{body.cert-print{background:white!important}.cert-print #certificate{box-shadow:none!important}}
 </style></head><body><main><div class="top"><a href="../">← На главную мастерской</a><span class="pill">Русский язык · 6 класс</span></div><header class="hero-shell"><div class="library-backdrop" aria-label="Объёмная иллюстрация сказочной библиотеки"></div><div class="scene"><div><span class="eyebrow">✨ Волшебная мастерская слов · 6 класс</span><h1>🔎 Словообразовательная лаборатория</h1><p>Кто создал слово? Три лабораторных испытания: <strong>найти производящее слово, установить способ образования и разоблачить ошибку.</strong> Играть можно вдвоём за одним устройством. Работает без интернета после сохранения страницы как HTML.</p><div class="badges"><span>🧩 12 испытаний</span><span>🔍 3 раунда</span><span>🏆 Сертификат за 12/12</span></div></div><div class="artwork"><svg viewBox="0 0 330 280" role="img" aria-label="Объёмная иллюстрация: книга, колба и увеличительное стекло" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7cdff"/><stop offset=".55" stop-color="#af68d8"/><stop offset="1" stop-color="#6c2c9a"/></linearGradient>
 <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#e7c9a4"/></linearGradient>
