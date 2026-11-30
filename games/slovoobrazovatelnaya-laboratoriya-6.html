@@ -203,7 +203,13 @@ a.universal-workshop-return:hover{background:#fff0cf!important;box-shadow:0 6px 
 a.universal-workshop-return:focus-visible{outline:3px solid #6e36ac!important;outline-offset:3px!important}
 @media(max-width:520px){a.universal-workshop-return{font-size:12px!important;min-height:40px!important;padding:7px 10px!important;max-width:44vw!important}}
 @media print{a.universal-workshop-return{display:none!important}}
-</style></head><body><a class="universal-workshop-return" href="https://dolzenkoanna90-hash.github.io/anna-lesson-lab/" aria-label="Вернуться на главный экран Интерактивной мастерской">⌂ В мастерскую</a><main><div class="top"><a href="../">← На главную мастерской</a><span class="pill">Русский язык · 6 класс</span></div><header class="hero-shell"><div class="library-backdrop" aria-label="Объёмная иллюстрация сказочной библиотеки"></div><div class="scene"><div><span class="eyebrow">✨ Волшебная мастерская слов · 6 класс</span><h1>🔎 Словообразовательная лаборатория</h1><p>Кто создал слово? Три лабораторных испытания: <strong>найти производящее слово, установить способ образования и разоблачить ошибку.</strong> Играть можно вдвоём за одним устройством. Работает без интернета после сохранения страницы как HTML.</p><div class="badges"><span>🧩 18 испытаний</span><span>🔍 3 раунда</span><span>🏆 Сертификат за безошибочное прохождение</span></div></div><div class="artwork"><svg viewBox="0 0 330 280" role="img" aria-label="Объёмная иллюстрация: книга, колба и увеличительное стекло" xmlns="http://www.w3.org/2000/svg"><defs>
+
+/* wordlab-answer-audio: gentle distinct answer cues, no external files */
+.sound-toggle{font:700 .88rem/1.2 system-ui,sans-serif;cursor:pointer;min-height:44px;padding:10px 14px;border:2px solid #dcb06a;border-radius:20px;background:#fff8e6;color:#63347c;box-shadow:0 3px 8px #3f1b4840;white-space:nowrap;touch-action:manipulation}
+.sound-toggle:hover{background:#ffefd2}.sound-toggle:focus-visible{outline:3px solid #7142b9;outline-offset:3px}
+.top{flex-wrap:wrap}.top .sound-toggle{margin-left:auto}
+@media(max-width:580px){.top .sound-toggle{font-size:.77rem;min-height:40px;padding:8px 11px}.top .pill{font-size:.73rem}}
+</style></head><body><a class="universal-workshop-return" href="https://dolzenkoanna90-hash.github.io/anna-lesson-lab/" aria-label="Вернуться на главный экран Интерактивной мастерской">⌂ В мастерскую</a><main><div class="top"><a href="../">← На главную мастерской</a><span class="pill">Русский язык · 6 класс</span><button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Выключить звуковые сигналы">🔊 Звук включён</button></div><header class="hero-shell"><div class="library-backdrop" aria-label="Объёмная иллюстрация сказочной библиотеки"></div><div class="scene"><div><span class="eyebrow">✨ Волшебная мастерская слов · 6 класс</span><h1>🔎 Словообразовательная лаборатория</h1><p>Кто создал слово? Три лабораторных испытания: <strong>найти производящее слово, установить способ образования и разоблачить ошибку.</strong> Играть можно вдвоём за одним устройством. Работает без интернета после сохранения страницы как HTML.</p><div class="badges"><span>🧩 18 испытаний</span><span>🔍 3 раунда</span><span>🏆 Сертификат за безошибочное прохождение</span></div></div><div class="artwork"><svg viewBox="0 0 330 280" role="img" aria-label="Объёмная иллюстрация: книга, колба и увеличительное стекло" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7cdff"/><stop offset=".55" stop-color="#af68d8"/><stop offset="1" stop-color="#6c2c9a"/></linearGradient>
 <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#e7c9a4"/></linearGradient>
 <radialGradient id="potion"><stop stop-color="#ffdbfb"/><stop offset=".65" stop-color="#bf4fdc"/><stop offset="1" stop-color="#5c1f89"/></radialGradient>
@@ -417,10 +423,50 @@ const questions=[
   "e": "Синь ← синий: бессуффиксный способ; приставки нет."
  }
 ];
+
+/* Audio generated locally with the Web Audio API: offline and no media files. */
+let answerSoundsEnabled=true;
+let answerAudioContext=null;
+function playAnswerSound(correct){
+  if(!answerSoundsEnabled)return;
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    if(!answerAudioContext)answerAudioContext=new Ctx();
+    const ctx=answerAudioContext;
+    if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+    const now=ctx.currentTime+0.012;
+    function note(freq,start,duration,volume,type){
+      const o=ctx.createOscillator(),gain=ctx.createGain();
+      o.type=type;o.frequency.setValueAtTime(freq,start);
+      gain.gain.setValueAtTime(0.0001,start);
+      gain.gain.exponentialRampToValueAtTime(volume,start+0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+      o.connect(gain);gain.connect(ctx.destination);
+      o.start(start);o.stop(start+duration+0.02);
+    }
+    if(correct){
+      // Soft ascending two-note bell: recognition, not a loud alert.
+      note(659.25,now,0.19,0.085,"sine");
+      note(987.77,now+0.145,0.27,0.075,"sine");
+    }else{
+      // Gentle descending cue: noticeably lower, not alarming.
+      note(392.0,now,0.20,0.064,"triangle");
+      note(293.66,now+0.14,0.27,0.055,"sine");
+    }
+  }catch(_err){/* Some devices block sound; gameplay remains unaffected. */}
+}
+const answerSoundToggle=document.getElementById("sound-toggle");
+answerSoundToggle.addEventListener("click",()=>{
+  answerSoundsEnabled=!answerSoundsEnabled;
+  answerSoundToggle.setAttribute("aria-pressed",String(answerSoundsEnabled));
+  answerSoundToggle.setAttribute("aria-label",answerSoundsEnabled?"Выключить звуковые сигналы":"Включить звуковые сигналы");
+  answerSoundToggle.textContent=answerSoundsEnabled?"🔊 Звук включён":"🔇 Звук выключен";
+});
 let idx=0,score=0,locked=false;
 const $=id=>document.getElementById(id);
 function render(){const x=questions[idx];locked=false;$("zone").textContent=["Испытание 1. Найди производящее слово","Испытание 2. Определи способ","Испытание 3. Разоблачи ошибку"][x.z];$("count").textContent=(idx+1)+" / "+questions.length;$("question").textContent=x.q;const visual=[["🔎","Лес производящих слов","Найди исходное слово"],["🧪","Алхимия образования слов","Определи способ образования"],["🕵️","Кабинет словообразовательных ошибок","Исправь неверный разбор"]][x.z];$("round-icon").textContent=visual[0];$("round-name").textContent=visual[1];$("round-desc").textContent=visual[2];$("bar").style.width=(idx/questions.length*100)+"%";$("score").textContent="Баллы: "+score;$("feedback").textContent="Выберите ответ. После выбора появится объяснение.";$("next").disabled=true;$("next").textContent=idx===questions.length-1?"Завершить →":"Следующее задание →";$("tabs").innerHTML=["Исследуй","Определи","Исправь"].map((s,i)=>'<span class="'+(i===x.z?'active':'')+'">'+(i+1)+'. '+s+'</span>').join('');$("answers").innerHTML="";x.a.forEach((t,n)=>{let b=document.createElement("button");b.className="answer";b.textContent=(n+1)+". "+t;b.onclick=()=>choose(n);$("answers").appendChild(b)});}
-function choose(n){if(locked)return;locked=true;const x=questions[idx];const good=n===x.ok;if(good)score++;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===x.ok)b.classList.add("correct");else if(i===n)b.classList.add("incorrect")});$("feedback").innerHTML=(good?"✅ Верно! ":"🔍 Проверьте правило. ")+x.e;$("score").textContent="Баллы: "+score;$("next").disabled=false;}
+function choose(n){if(locked)return;locked=true;const x=questions[idx];const good=n===x.ok;playAnswerSound(good);if(good)score++;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===x.ok)b.classList.add("correct");else if(i===n)b.classList.add("incorrect")});$("feedback").innerHTML=(good?"✅ Верно! ":"🔍 Проверьте правило. ")+x.e;$("score").textContent="Баллы: "+score;$("next").disabled=false;}
 $("next").onclick=()=>{if(idx<questions.length-1){idx++;render();document.getElementById("zone").scrollIntoView({behavior:"smooth",block:"center"})}else{$("bar").style.width="100%";$("finish").classList.remove("hidden");const perfect=score===questions.length;$("perfect-award").classList.toggle("hidden",!perfect);$("retry-message").classList.toggle("hidden",perfect);$("result").textContent="Верных ответов: "+score+" из "+questions.length+". "+(perfect?"Вы прошли все испытания без ошибок!":"Сертификат за этот проход не выдаётся.");$("finish").scrollIntoView({behavior:"smooth"})}};
 $("create-certificate").onclick=()=>{if(score!==questions.length||idx!==questions.length-1||!locked)return;const name=$("student-name").value.trim();if(!name){$("student-name").focus();return}$("recipient").textContent=name;$("certificate").classList.remove("hidden");$("certificate").scrollIntoView({behavior:"smooth"})};
 $("print-certificate").onclick=()=>{if(score!==questions.length||$("certificate").classList.contains("hidden"))return;document.body.classList.add("cert-print");window.print();setTimeout(()=>document.body.classList.remove("cert-print"),2000)};
