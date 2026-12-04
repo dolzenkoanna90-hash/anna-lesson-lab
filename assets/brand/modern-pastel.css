@@ -399,3 +399,82 @@ body.modern-pastel-site{font:400 16px/1.58 Nunito,system-ui,-apple-system,'Segoe
  .modern-pastel-site #games>article.game-grid>.game-copy{padding:14px}
  .modern-pastel-site .rail{padding:9px 11px}
 }
+
+/* compact-game-cards-v3 — smaller game windows on desktop, touch-friendly on mobile. */
+@media(min-width:1360px){
+  .modern-pastel-site #games{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+}
+@media(min-width:900px) and (max-width:1359px){
+  .modern-pastel-site #games{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+}
+.modern-pastel-site #games>article.game-grid{
+  border-radius:17px;
+  min-width:0;
+}
+.modern-pastel-site #games>article.game-grid>.premium-cover,
+.modern-pastel-site #games>article.game-grid>div:first-child:not(.game-copy){
+  aspect-ratio:16/9!important;
+  min-height:0!important;
+}
+.modern-pastel-site #games>article.game-grid>.premium-cover img{
+  object-fit:cover;
+}
+.modern-pastel-site #games>article.game-grid>.game-copy{
+  padding:12px 14px 15px;
+}
+.modern-pastel-site #games>article.game-grid .game-copy h3{
+  font-size:clamp(1.05rem,1.35vw,1.34rem);
+  line-height:1.22;
+  margin:4px 0 6px;
+}
+.modern-pastel-site #games>article.game-grid .game-copy>p:not(.eyebrow):not(.note){
+  font-size:.81rem;
+  line-height:1.42;
+  margin:7px 0;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden;
+}
+.modern-pastel-site #games>article.game-grid .eyebrow{
+  font-size:.62rem;
+  line-height:1.4;
+  letter-spacing:.075em;
+}
+.modern-pastel-site #games>article.game-grid .numbers{
+  gap:9px;
+  padding-block:8px;
+  margin:8px 0;
+}
+.modern-pastel-site #games>article.game-grid .numbers b{
+  font-size:1.28rem;
+  margin-bottom:2px;
+}
+.modern-pastel-site #games>article.game-grid .actions{
+  gap:7px;
+  padding-top:10px;
+}
+.modern-pastel-site #games>article.game-grid .button{
+  font-size:.73rem;
+  padding:9px 10px;
+  min-height:39px;
+  border-radius:12px;
+}
+.modern-pastel-site #games>article.game-grid .note{
+  font-size:.71rem;
+  line-height:1.35;
+  margin:7px 0 0;
+}
+@media(min-width:561px) and (max-width:899px){
+  .modern-pastel-site #games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:560px){
+  .modern-pastel-site #games{grid-template-columns:1fr;gap:12px}
+  .modern-pastel-site #games>article.game-grid>.game-copy{padding:14px}
+  .modern-pastel-site #games>article.game-grid .game-copy h3{font-size:1.21rem}
+  .modern-pastel-site #games>article.game-grid .game-copy>p:not(.eyebrow):not(.note){
+    font-size:.86rem;
+    -webkit-line-clamp:4;
+  }
+  .modern-pastel-site #games>article.game-grid .button{min-height:44px}
+}
