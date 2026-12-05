@@ -1,0 +1,67 @@
+/* A row-major catalogue. Fit covers in a common frame without cropping their text. */
+.modern-pastel-site #games .game-cards-rows{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px;margin:17px 0 25px
+}
+.modern-pastel-site #games .game-cards-rows>.game-grid{
+ display:flex;flex-direction:column;min-width:0;margin:0!important;padding:0!important;overflow:hidden;
+ background:#fffdfa;border:1px solid #e6dac9;border-radius:20px;box-shadow:0 6px 18px #3a526a0a;scroll-margin-top:96px
+}
+.modern-pastel-site #games .game-cards-rows>.game-grid>:first-child{
+ width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;
+ border-radius:0!important;min-height:0!important;max-height:none!important;height:clamp(155px,15vw,218px)!important;
+ aspect-ratio:auto!important;background:#f1ecef!important;overflow:hidden;display:block
+}
+.modern-pastel-site #games .game-cards-rows>.game-grid>:first-child img{
+ display:block;width:100%!important;max-width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;
+ max-height:none!important;min-height:0!important;border-radius:0!important;aspect-ratio:auto!important;margin:0!important
+}
+.modern-pastel-site #games .game-cards-rows .game-copy{
+ padding:14px 16px 15px;display:grid;grid-template-rows:2.5em 2.4em 4.5em 46px minmax(46px,auto) auto;
+ gap:6px;flex:1;align-content:start;min-width:0
+}
+.modern-pastel-site #games .game-cards-rows .game-copy>*{min-width:0;margin:0}
+.modern-pastel-site #games .game-cards-rows .game-copy .eyebrow{grid-row:1;font-size:.68rem;line-height:1.35;align-self:start;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.modern-pastel-site #games .game-cards-rows .game-copy h3{grid-row:2;font-size:clamp(1.02rem,1.55vw,1.4rem);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+.modern-pastel-site #games .game-cards-rows .game-copy h3 br{display:none}
+.modern-pastel-site #games .game-cards-rows .game-copy>p:not(.eyebrow):not(.note){grid-row:3;line-height:1.45;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.modern-pastel-site #games .game-cards-rows .game-copy>.numbers{grid-row:4;display:flex;gap:9px;min-height:0;align-items:center;padding:3px 0;border-top:1px solid #e9dece;border-bottom:1px solid #e9dece;font-size:.72rem;line-height:1.1;flex-wrap:nowrap}
+.modern-pastel-site #games .game-cards-rows .game-copy>.numbers b{font-size:1.22rem}
+.modern-pastel-site #games .game-cards-rows .game-copy>.actions{grid-row:5;display:flex;align-items:flex-start;gap:6px;min-width:0;flex-wrap:wrap}
+.modern-pastel-site #games .game-cards-rows .actions :is(.button,button){min-height:44px;font-size:.77rem;line-height:1.18;padding:7px 10px;display:inline-flex;align-items:center;border-radius:9px;white-space:normal}
+.modern-pastel-site #games .game-cards-rows .game-copy>details{grid-row:6;font-size:.84rem;margin:0;padding:7px 0 0;border-top:1px solid #e9dece;line-height:1.4}
+.modern-pastel-site #games .game-cards-rows .game-copy>details>summary{cursor:pointer;color:#4f627d}
+@media(min-width:1180px){.modern-pastel-site #games .game-cards-rows .game-copy{grid-template-rows:1.8em 2.4em 4.5em 46px minmax(46px,auto) auto}}
+@media(max-width:940px){.modern-pastel-site #games .game-cards-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .modern-pastel-site #games .game-cards-rows{grid-template-columns:minmax(0,1fr);gap:12px}
+ .modern-pastel-site #games .game-cards-rows>.game-grid>:first-child{height:170px!important}
+ .modern-pastel-site #games .game-cards-rows .game-copy{grid-template-rows:2em 2.4em 4.5em 46px minmax(46px,auto) auto}
+ .modern-pastel-site #games .game-cards-rows .game-copy h3{font-size:1.19rem}
+}
+.modern-pastel-site #games .game-cards-rows>.game-grid{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(155px,15vw,218px) auto;
+ align-items:start;gap:0;min-height:0;
+}
+.modern-pastel-site #games .game-cards-rows>.game-grid>:first-child{height:100%!important;box-shadow:none!important}
+.modern-pastel-site #games .game-cards-rows>.game-grid>.game-copy{
+ box-sizing:border-box;padding:14px 15px;align-self:start;
+ grid-template-rows:29px 49px 65px 42px 44px minmax(27px,auto);gap:5px;
+}
+.modern-pastel-site #games .game-cards-rows .game-copy>p:not(.eyebrow):not(.note){padding:0;max-height:4.35em}
+.modern-pastel-site #games .game-cards-rows .game-copy>.actions{align-self:start}
+.modern-pastel-site #games .game-cards-rows .game-copy h3 br{display:contents}
+.modern-pastel-site #games .game-cards-rows .game-copy>details{align-self:start}
+.modern-pastel-site #games .game-cards-rows .game-copy>details>summary{margin:0;padding:0;min-height:0}
+@media(max-width:1180px){
+ .modern-pastel-site #games .game-cards-rows>.game-grid>.game-copy{
+ grid-template-rows:29px 46px 65px 42px 94px minmax(27px,auto)
+ }
+}
+@media(max-width:560px){
+ .modern-pastel-site #games .game-cards-rows>.game-grid{grid-template-rows:170px auto}
+}
+@media(min-width:370px) and (max-width:560px){
+ .modern-pastel-site #games .game-cards-rows>.game-grid>.game-copy{grid-template-rows:29px 46px 65px 42px 44px minmax(27px,auto)}
+}
+.modern-pastel-site #games .game-cards-rows{grid-auto-rows:1fr}
+.modern-pastel-site #games .game-cards-rows:has(details[open]){grid-auto-rows:auto}
