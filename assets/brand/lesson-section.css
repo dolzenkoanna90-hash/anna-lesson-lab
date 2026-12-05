@@ -1,0 +1,12 @@
+.modern-pastel-site .lesson-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;margin-block:16px}
+.modern-pastel-site .lesson-quick{display:grid;grid-template-columns:clamp(76px,10vw,128px) minmax(0,1fr);align-items:start;gap:14px;padding:13px;background:#fffbf6;border:1px solid #e4d8ca;border-radius:17px;scroll-margin-top:90px}
+.modern-pastel-site .lesson-quick .lesson-quick-cover{display:block;overflow:hidden;border-radius:10px}
+.modern-pastel-site .lesson-quick .lesson-quick-cover img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center}
+.modern-pastel-site .lesson-quick-copy{min-width:0}
+.modern-pastel-site .lesson-quick-copy .eyebrow{font-size:.7rem;line-height:1.35;margin:0 0 3px}
+.modern-pastel-site .lesson-quick-copy h2{font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.1;margin:0 0 5px}
+.modern-pastel-site .lesson-quick-copy p:not(.eyebrow){font-size:.9rem;line-height:1.4;margin:0 0 8px}
+.modern-pastel-site .lesson-quick-copy .actions{margin:0;gap:6px}
+.modern-pastel-site .lesson-quick-copy .button{padding:7px 10px;min-height:44px;border-radius:9px;font-size:.76rem;line-height:1.2}
+@media (max-width:900px){.modern-pastel-site .lesson-quick-grid{grid-template-columns:1fr}.modern-pastel-site .desktop-nav .multuroki-nav{display:none}}
+@media (max-width:520px){.modern-pastel-site .lesson-quick{gap:9px;padding:10px}.modern-pastel-site .lesson-quick-copy .button{flex:0 0 auto}}
