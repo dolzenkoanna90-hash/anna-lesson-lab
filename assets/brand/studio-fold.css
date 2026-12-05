@@ -1,6 +1,6 @@
 .modern-pastel-site #studio {
   padding-block: 16px 24px;
-  scroll-margin-top: 76px;
+  scroll-margin-top: 0;
 }
 #studio .studio-launch {
   display: grid;
