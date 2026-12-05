@@ -1,0 +1,27 @@
+.mini-studio-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(125px, 23vw, 232px);
+  align-items: center;
+  gap: clamp(12px, 3vw, 30px);
+  max-width: 860px;
+  padding: clamp(12px, 2vw, 20px);
+  margin: 0 0 20px;
+  border-radius: 22px;
+  border: 1px solid #d5c6e7;
+  background: linear-gradient(117deg, #fffdfa 0%, #fbf3ff 57%, #edf2ff 100%);
+  scroll-margin-top: 110px;
+}
+.mini-studio-head .eyebrow { margin: 0 0 .45rem; }
+.mini-studio-head h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); line-height: 1.12; margin: 0 0 .55rem; }
+.mini-studio-head .intro { font-size: 1rem; line-height: 1.5; margin: 0; }
+.mini-studio-image { display: block; min-width: 0; border-radius: 15px; border: 1px solid #e4cbe0; background: #fae7ee; }
+.mini-studio-image img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: inherit; }
+.mini-studio-image:focus-visible { outline: 3px solid #694a98; outline-offset: 3px; }
+#studio .mini-studio-head + .studio-grid { margin-top: 0; }
+#builderForm { scroll-margin-top: 110px; }
+@media (max-width: 550px) {
+  .mini-studio-head { grid-template-columns: minmax(0, 1fr) clamp(76px, 25vw, 117px); gap: 9px; border-radius: 16px; }
+  .mini-studio-head .eyebrow { font-size: .71rem; }
+  .mini-studio-head h2 { font-size: clamp(1.19rem, 4.7vw, 1.55rem); }
+  .mini-studio-image { border-radius: 9px; }
+}
