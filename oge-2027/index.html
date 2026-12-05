@@ -81,6 +81,7 @@
 .prompt-builder__result .hint{font-size:12px;line-height:1.5}
 @media(max-width:900px){.prompt-builder__layout{grid-template-columns:1fr}.prompt-builder__result textarea{min-height:290px}}
 @media(max-width:530px){.prompt-builder__heading{padding:19px}.prompt-builder__layout{padding:13px}.prompt-builder__two{grid-template-columns:1fr;gap:0}.prompt-builder__symbol{font-size:29px}}
+.dash{display:grid;gap:12px}.dash-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dash-kpi,.dash-box{background:#fff;border:1px solid #dfe9df;border-radius:14px;padding:12px 14px;min-width:0}.dash-kpi b{display:block;color:#105a47;font-size:clamp(20px,4vw,27px);line-height:1.15}.dash-kpi span,.dash-muted{display:block;color:#486359;font-size:13px;line-height:1.45}.dash-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-box h3{margin:0 0 7px;font-size:16px}.dash-box p{margin:0 0 9px}.dash-box .button{white-space:normal;max-width:100%;margin-top:5px}.dash-list{list-style:none;padding:0;margin:0}.dash-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e8eee8}.dash-row:last-child{border:0}.dash-row strong{font-size:13px}.dash-row span{flex:none;color:#486359;font-size:13px}.dash-details{border:1px solid #dfe9df;border-radius:14px;padding:9px 13px;background:#fff}.dash-details summary{cursor:pointer;color:#105a47;font-weight:800}.dash-details .dash-list{margin-top:6px}.dash-note{font-size:12px;color:#486359;margin:0}.dash-reset{justify-self:start;margin:5px 0}.dash-count{font-variant-numeric:tabular-nums}@media(max-width:580px){.dash-split{grid-template-columns:1fr}.dash-kpi{padding:9px 7px}.dash-kpi span{font-size:11px;overflow-wrap:anywhere}.dash{gap:9px}.dash-box{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -103,7 +104,17 @@
 <div class="quiz-card" id="summary" hidden><div style="font-size:55px">🏆</div><h3 class="section-title" style="margin:10px 0">Тренировка завершена!</h3><p id="summaryText"></p><div class="actions"><button class="button dark" id="summaryAgain">Ещё одна тренировка</button><button class="button secondary" id="summaryErrors">Разобрать ошибки</button></div></div>
 <div class="callout"><strong>Это учебный тренажёр, не демонстрационный вариант ФИПИ.</strong> Задания составлены специально для сайта и проверяют отдельные навыки. Официальные критерии и баллы ОГЭ здесь не имитируются. Изложение, сочинение и устные ответы требуют отдельной экспертной проверки.</div>
 </section>
-<section class="panel" id="progress"><h2 class="section-title">Ваш путь к экзамену</h2><p class="subtitle">Результаты сохраняются только в этом браузере. Если открыть сайт на другом устройстве, прогресс не перенесётся автоматически.</p><div class="grid" id="progressStats"></div><h3 style="margin-top:28px">Освоение тем</h3><div class="topic-grid" id="topicBars"></div><div class="actions"><button class="button dark" id="progressErrors">Повторить ошибки →</button><button class="button secondary small" id="resetProgress">Сбросить прогресс</button></div></section>
+<section class="panel" id="progress"><h2 class="section-title">Мой прогресс</h2><div class="dash">
+<div class="dash-kpis" aria-label="Итоги подготовки" id="progressStats"></div>
+<div class="dash-split">
+<section class="dash-box" aria-labelledby="dashDoneHeading"><h3 id="dashDoneHeading">Что уже пройдено</h3><div id="dashDone"></div></section>
+<section class="dash-box" aria-labelledby="dashMissHeading"><h3 id="dashMissHeading">Где были ошибки</h3><div id="dashMiss"></div></section>
+</div>
+<section class="dash-box" aria-labelledby="dashNextHeading"><h3 id="dashNextHeading">Что повторить</h3><p id="dashNextText" class="dash-muted"></p><button class="button dark small" type="button" id="progressErrors"></button></section>
+<details class="dash-details"><summary>Посмотреть все темы</summary><ul class="dash-list" id="topicBars"></ul></details>
+<p class="dash-note">Панель учитывает ответы во встроенной тренировке Навигатора. Прогресс хранится только в этом браузере, без регистрации.</p>
+<button type="button" class="button secondary small dash-reset" id="resetProgress">Сбросить прогресс</button>
+</div></section>
 <section class="panel" id="theory"><h2 class="section-title">Короткие объяснения</h2><p class="subtitle">Восемь опорных блоков для повторения. Читайте правило, затем закрепляйте его на практике.</p><div class="theory" id="theoryGrid"></div><div class="callout"><strong>Для развёрнутых ответов:</strong> изучите официальные требования к изложению и сочинению по действующей спецификации ФИПИ. Автоматическая проверка на этом сайте относится только к тренировочным тестам с выбором ответа.</div></section>
 <section class="panel" id="ai">
 <h2 class="section-title">Мой репетитор по русскому языку</h2>
@@ -246,10 +257,10 @@ const $=function(s){return document.getElementById(s);};
 const getTopic=function(id){return TOPICS.find(function(t){return t.id===id;});};
 const KEY='anna_oge2027_progress_v1';
 let state={stats:{},mistakes:[]};
-try{let saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved.stats==='object'&&Array.isArray(saved.mistakes))state=saved;}catch(e){}
+try{let saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.stats&&typeof saved.stats==='object'&&Array.isArray(saved.mistakes))state=saved;}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 const knownAnswers=new Set(TASKS.map(function(t){return t.id;}));
-state.mistakes=state.mistakes.filter(function(id){return knownAnswers.has(id);});
+state.mistakes=Array.from(new Set(state.mistakes.filter(function(id){return knownAnswers.has(id);})));
 function nav(name){document.querySelectorAll('.tab').forEach(function(b){let on=b.dataset.panel===name;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id===name);});if(name==='progress')drawProgress();if(name==='theory')drawTheory();window.scrollTo({top:document.querySelector('.page').getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'});}
 document.querySelectorAll('[data-panel]').forEach(function(b){b.addEventListener('click',function(){nav(b.dataset.panel);});});
 $('heroStart').onclick=function(){nav('training');$('startButton').focus();};$('heroAI').onclick=function(){nav('ai');};
@@ -283,10 +294,49 @@ $('hintButton').onclick=function(){if(!session||session.answered)return;let t=se
 $('nextButton').onclick=function(){if(!session||!session.answered)return;session.index++;if(session.index>=session.tasks.length){finish();}else renderQuestion();};
 function finish(){$('quizArea').hidden=true;$('summary').hidden=false;$('quizBar').style.width='100%';$('summaryText').textContent='Верно: '+session.good+' из '+session.tasks.length+'. Ошибок: '+session.bad+'. Это тренировочный результат, не экзаменационный балл. Продолжайте повторять темы, в которых были ошибки.';updateStats();}
 function restore(){$('trainingSetup').hidden=false;$('quizArea').hidden=true;$('summary').hidden=true;session=null;$('setupNote').textContent='Выберите тему и сложность. Можно также повторить ошибочные задания.';}
-$('startButton').onclick=function(){start(false,false);};$('repeatButton').onclick=function(){start(true,false);};$('randomButton').onclick=function(){start(false,true);};$('summaryAgain').onclick=restore;$('summaryErrors').onclick=function(){restore();start(true,false);};$('progressErrors').onclick=function(){nav('training');$('topicSelect').value='all';$('levelSelect').value='all';start(true,false);};
-function drawProgress(){let attempts=allAttempts(),right=Object.keys(state.stats).reduce(function(n,k){return n+(state.stats[k].right||0);},0);let pct=attempts?Math.round(right*100/attempts):0;
-$('progressStats').innerHTML='<div class="card"><div class="stat-num">'+attempts+'</div><div class="stat-label">Всего ответов</div></div><div class="card"><div class="stat-num">'+pct+'%</div><div class="stat-label">Доля правильных ответов</div></div><div class="card"><div class="stat-num">'+state.mistakes.length+'</div><div class="stat-label">Вопросов для повторения</div></div>';
-$('topicBars').replaceChildren();TOPICS.forEach(function(topic){let questions=TASKS.filter(function(q){return q.topic===topic.id;});let got=questions.filter(function(q){return state.stats[q.id]&&state.stats[q.id].mastered;}).length;let tile=document.createElement('article');tile.className='topic-card';let row=document.createElement('div');row.className='topic-row';let icon=document.createElement('span');icon.className='topic-emoji';icon.textContent=topic.icon;let body=document.createElement('div');let h=document.createElement('h3');h.textContent=topic.name;let small=document.createElement('small');small.textContent=got+' из '+questions.length+' вопросов решено верно';body.append(h,small);row.append(icon,body);let bar=document.createElement('div');bar.className='bar';let fill=document.createElement('span');fill.style.width=(100*got/questions.length)+'%';bar.append(fill);tile.append(row,bar);$('topicBars').append(tile);});}
+$('startButton').onclick=function(){start(false,false);};$('repeatButton').onclick=function(){start(true,false);};$('randomButton').onclick=function(){start(false,true);};$('summaryAgain').onclick=restore;$('summaryErrors').onclick=function(){restore();start(true,false);};function dashElement(tag,className,value){const el=document.createElement(tag);if(className)el.className=className;if(value!=null)el.textContent=value;return el;}
+function dashRows(target,rows,empty,format){
+ const parent=$(target);parent.replaceChildren();
+ if(!rows.length){parent.append(dashElement('p','dash-muted',empty));return;}
+ const list=parent.tagName==='UL'?parent:dashElement('ul','dash-list');
+ rows.forEach(function(row){const item=dashElement('li','dash-row');item.append(dashElement('strong','',row.topic.name),dashElement('span','dash-count',format(row)));list.append(item);});
+ if(list!==parent)parent.append(list);
+}
+let dashRecommendation=null;
+function drawProgress(){
+ const remaining=new Set(state.mistakes);
+ const groups=TOPICS.map(function(topic){
+  const list=TASKS.filter(q=>q.topic===topic.id);
+  return {topic,total:list.length,seen:list.filter(q=>state.stats[q.id]).length,done:list.filter(q=>state.stats[q.id]?.mastered).length,errors:list.filter(q=>remaining.has(q.id)).length};
+ });
+ const attempted=groups.filter(g=>g.seen>0);
+ const completed=groups.filter(g=>g.total>0&&g.done===g.total);
+ const misses=groups.filter(g=>g.errors).sort((a,b)=>b.errors-a.errors);
+ const verified=groups.reduce((n,g)=>n+g.done,0);
+ const stats=$('progressStats');stats.replaceChildren();
+ [[completed.length+' / '+groups.length,'Тем освоено'],[verified+' / '+TASKS.length,'Заданий решено'],[remaining.size,'Заданий с ошибками']].forEach(function(v){
+  const card=dashElement('div','dash-kpi');card.append(dashElement('b','dash-count',v[0]),dashElement('span','',v[1]));stats.append(card);
+ });
+ dashRows('dashDone',attempted.slice().sort((a,b)=>Number(b.done===b.total)-Number(a.done===a.total)||b.done-a.done).slice(0,3),'Здесь появятся темы после первых ответов.',g=>g.done+' / '+g.total+' верно');
+ dashRows('dashMiss',misses.slice(0,3),attempted.length?'Неразобранных ошибок нет.':'Начните тренировку: ошибки появятся здесь.',g=>String(g.errors));
+ dashRows('topicBars',groups,'',g=>g.done===g.total&&g.total?'Освоено':g.seen?g.done+' / '+g.total+' верно':'Не начато');
+ const next=$('dashNextText'),button=$('progressErrors');
+ if(misses.length){
+  dashRecommendation={topic:misses[0].topic.id,repeat:true};
+  next.textContent='Начните с темы «'+misses[0].topic.name+'»: в ней больше всего неразобранных ошибок.';button.textContent='Повторить ошибки →';
+ }else{
+  const open=attempted.find(g=>g.done<g.total)||groups.find(g=>!g.seen&&g.total);
+  dashRecommendation={topic:open?open.topic.id:'all',repeat:false};
+  next.textContent=!attempted.length?'Ответьте на первые задания, чтобы увидеть свою картину подготовки.':open?'Продолжите с темы «'+open.topic.name+'».':'Все темы освоены. Проверьте себя на смешанной тренировке.';
+  button.textContent=!attempted.length?'Начать тренировку →':open?'Тренироваться по теме →':'Смешанная тренировка →';
+ }
+}
+$('progressErrors').onclick=function(){
+ if(!dashRecommendation)return;
+ const r=dashRecommendation;
+ restore();$('topicSelect').value=r.topic;$('levelSelect').value='all';nav('training');start(r.repeat,false);
+ if(!$('quizArea').hidden){const h=$('questionText');h.tabIndex=-1;h.focus({preventScroll:true});}
+};
 function drawTheory(){if($('theoryGrid').children.length)return;TOPICS.forEach(function(topic){let card=document.createElement('article');card.className='theory-item';let h=document.createElement('h3');h.textContent=topic.icon+' '+topic.name;let p=document.createElement('p');p.textContent=topic.theory;let b=document.createElement('button');b.className='button small secondary';b.textContent='Проверить тему →';b.onclick=function(){nav('training');$('topicSelect').value=topic.id;$('levelSelect').value='all';start(false,false);};card.append(h,p,b);$('theoryGrid').append(card);});}
 $('resetProgress').onclick=function(){if(!window.confirm('Удалить сохранённые ответы и ошибки на этом устройстве?'))return;state={stats:{},mistakes:[]};persist();
 /* One shared set of reviewed tasks, hints and stored mistakes for student and standard training. */
@@ -365,6 +415,7 @@ $('pbDownload').onclick=function(){
 };
 
 updateStats();drawProgress();
+if(location.hash==='#progress')nav('progress');
 })();
 </script>
 </body></html>
