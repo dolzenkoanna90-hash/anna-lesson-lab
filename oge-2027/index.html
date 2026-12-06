@@ -82,6 +82,71 @@
 @media(max-width:900px){.prompt-builder__layout{grid-template-columns:1fr}.prompt-builder__result textarea{min-height:290px}}
 @media(max-width:530px){.prompt-builder__heading{padding:19px}.prompt-builder__layout{padding:13px}.prompt-builder__two{grid-template-columns:1fr;gap:0}.prompt-builder__symbol{font-size:29px}}
 .dash{display:grid;gap:12px}.dash-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dash-kpi,.dash-box{background:#fff;border:1px solid #dfe9df;border-radius:14px;padding:12px 14px;min-width:0}.dash-kpi b{display:block;color:#105a47;font-size:clamp(20px,4vw,27px);line-height:1.15}.dash-kpi span,.dash-muted{display:block;color:#486359;font-size:13px;line-height:1.45}.dash-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-box h3{margin:0 0 7px;font-size:16px}.dash-box p{margin:0 0 9px}.dash-box .button{white-space:normal;max-width:100%;margin-top:5px}.dash-list{list-style:none;padding:0;margin:0}.dash-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e8eee8}.dash-row:last-child{border:0}.dash-row strong{font-size:13px}.dash-row span{flex:none;color:#486359;font-size:13px}.dash-details{border:1px solid #dfe9df;border-radius:14px;padding:9px 13px;background:#fff}.dash-details summary{cursor:pointer;color:#105a47;font-weight:800}.dash-details .dash-list{margin-top:6px}.dash-note{font-size:12px;color:#486359;margin:0}.dash-reset{justify-self:start;margin:5px 0}.dash-count{font-variant-numeric:tabular-nums}@media(max-width:580px){.dash-split{grid-template-columns:1fr}.dash-kpi{padding:9px 7px}.dash-kpi span{font-size:11px;overflow-wrap:anywhere}.dash{gap:9px}.dash-box{padding:10px 12px}}
+
+/* Compact density across the Navigator; interaction and persistent data stay unchanged. */
+:root{--shadow:0 6px 20px rgba(4,46,33,.08)}
+body{line-height:1.43}
+.top .shell{min-height:49px}.top .nav{gap:9px}
+.hero{min-height:0;padding:17px 0 24px;border-bottom-width:3px;background-size:auto,auto 100%}
+.hero>.shell{width:min(590px,calc(100% - 32px));padding:15px 20px;border-width:3px;border-radius:20px;box-shadow:0 6px 16px #061c1860}
+.hero .eyebrow{padding:3px 8px;font-size:10px;border-radius:10px}
+.hero h1{font-size:clamp(29px,4vw,47px);margin:7px 0 6px;line-height:1.04}
+.hero h1 em{font-size:clamp(19px,2.4vw,29px)}
+.hero p{font-size:.92rem;margin:6px 0;line-height:1.4}
+.hero .pills{margin:8px 0;gap:4px}.hero .pill{padding:3px 7px;font-size:10px}
+.hero .actions{margin-top:8px}
+.page{margin-top:-9px}.tabs{gap:3px;padding:4px;border-radius:13px}
+.tab,.button,.button.small{font-size:.875rem;min-height:44px;padding:7px 11px;border-radius:10px}
+.button{box-shadow:0 2px 0 #7c5b2e44}.button.secondary{box-shadow:0 2px 0 #255b2a1c}
+.actions{gap:6px;margin-top:8px}
+.panel{padding:14px 0 23px}.section-title{font-size:clamp(21px,2.3vw,30px);margin-bottom:4px}.subtitle{margin:0 0 10px}
+.grid,.topic-grid,.theory,.steps{gap:9px}.card,.topic-card,.theory-item,.step{border-radius:14px;padding:12px}
+.card h3,.theory-item h3,.step h3{margin:4px 0;font-size:1.03rem}
+.card p,.theory-item p{margin:5px 0}.theory-item ul{margin:5px 0;padding-left:17px}.theory-item li{margin:3px 0}
+.card .giant{font-size:24px}
+.training-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:9px}
+.training-stats .card{padding:8px 9px;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:5px;align-items:center}
+.training-stats .giant{font-size:16px}.training-stats .stat-num{font-size:clamp(16px,2.2vw,24px);white-space:nowrap;line-height:1.1}
+.training-stats .stat-label{grid-column:1/-1;font-size:.73rem;line-height:1.25;margin:3px 0 0}
+.filters{gap:8px;margin:8px 0}.filter-label{margin-bottom:3px}.filter-control{min-height:44px;padding:6px 9px;border-radius:9px;font-size:.95rem}
+#weekly-trainers{margin:12px 0}#weekly-trainers .callout{margin:7px 0;padding:8px 10px}
+.callout{padding:9px 11px;margin:10px 0;border-radius:3px 10px 10px 3px}.callout p{margin:4px 0 7px}
+.quiz-card{padding:12px;border-radius:15px;min-height:0;margin:10px 0}
+.progress-track{height:8px;margin:7px 0 11px}.quiz-q{font-size:clamp(18px,2.5vw,25px);margin-bottom:10px}
+.answer-grid{gap:7px}.answer{min-height:50px;font-size:.94rem;padding:7px 9px;gap:8px;border-radius:10px}.answer .letter{width:26px;height:26px;border-radius:7px}
+.feedback{margin-top:8px;padding:7px 10px;border-radius:10px}.quiz-bottom{margin-top:8px}
+.dash,.dash-split{gap:8px}.dash-kpi,.dash-box{padding:8px 10px}.dash-details{padding:6px 10px}
+.student-mentor-hero,.ai-hero{min-height:0;padding:10px 12px;gap:10px;border-radius:15px}
+.student-mentor-hero h3,.ai-hero h3{font-size:clamp(18px,2.2vw,25px);margin:4px 0}
+.student-mentor-hero p,.ai-hero p{margin:4px 0}.student-mentor-hero img,.ai-robot{width:clamp(75px,13vw,132px);margin:0}
+.student-mentor-panel,.teacher-tools{padding:12px;margin-top:10px;border-radius:14px}
+.student-mentor-message,.student-mentor-actions{margin:7px 0}.student-mentor-message{padding:9px 11px;line-height:1.4}
+.teacher-tools h3{font-size:20px}.teacher-tools summary,.teacher-tools__inner,.prompt-head{padding:9px 12px}
+.steps{margin:8px 0}.step:before{width:27px;height:27px;border-radius:8px}
+.prompt-builder{margin-top:12px;border-radius:15px}
+.prompt-builder__heading,.prompt-builder__layout{padding:11px 13px;gap:9px}
+.prompt-builder__heading h3{font-size:clamp(19px,2.6vw,27px);margin:4px 0}
+.prompt-builder__heading p{margin:5px 0 0}.prompt-builder__symbol{font-size:27px}
+.prompt-builder__form label{margin-bottom:7px}.prompt-builder__two{gap:8px}
+.prompt-builder__form select,.prompt-builder__form input:not([type=checkbox]),.prompt-builder__form textarea,.prompt-builder__result textarea{padding:7px 9px;margin-top:3px;border-radius:8px}
+.prompt-builder__form select,.prompt-builder__form input:not([type=checkbox]){min-height:44px}
+.prompt-builder__form textarea{min-height:70px}.prompt-builder__result{padding:9px 11px}
+.prompt-builder__result textarea,.prompt-box textarea{min-height:200px}.prompt-builder__buttons{margin:8px 0;gap:6px}
+.sources{gap:6px}.sources a{min-height:44px;align-items:center;padding:7px 10px}.footer{padding:11px 0}
+@media(max-width:900px){.filters .button{grid-column:auto}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}
+@media(max-width:650px){
+ .shell{width:calc(100% - 22px)}.top .shell{padding:5px 0;align-items:center}
+ .hero{padding:53px 0 15px;background-size:cover,auto 250px;background-position:center,right top}
+ .hero>.shell{width:calc(100% - 22px);padding:11px 12px;border-radius:15px}
+ .hero h1{font-size:30px}
+ .hero .actions .button{padding-inline:7px}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{font-size:.8rem;padding:5px 4px;white-space:normal}
+ .tab:last-child{grid-column:1/-1}
+ .panel{padding-block:11px 17px}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .button{grid-column:1/-1}
+ .training-stats .card{padding:6px}.training-stats .giant{display:none}.training-stats .stat-num{grid-column:1/-1}
+ .student-mentor-hero{flex-wrap:nowrap}.student-mentor-hero img{width:74px}
+}
 </style>
 </head>
 <body>
@@ -90,18 +155,19 @@
 <main class="shell page">
 <nav class="tabs" aria-label="Разделы сайта"><button class="tab active" data-panel="training" aria-selected="true">🎯 Тренировка</button><button class="tab" data-panel="progress" aria-selected="false">📈 Мой прогресс</button><button class="tab" data-panel="theory" aria-selected="false">📖 Теория</button><button class="tab" data-panel="ai" aria-selected="false">🤖 Мой репетитор</button><button class="tab" data-panel="teacher" aria-selected="false">🎓 Учителю</button></nav>
 <section class="panel active" id="training">
-<section id="weekly-trainers" class="card" aria-labelledby="weeklyTitle" style="margin-bottom:22px">
+
+
+<h2 class="section-title">Проверь знания на практике</h2><p class="subtitle">Выберите тему и сложность. Задания идут по одному; после ответа увидите объяснение.</p>
+<div class="grid training-stats"><div class="card"><div class="giant" aria-hidden="true">🎯</div><div class="stat-num" id="metricAttempts">0</div><div class="stat-label">Ответов дано</div></div><div class="card"><div class="giant">💎</div><div class="stat-num" id="metricMastered">0 / 48</div><div class="stat-label">Вопросов решено верно</div></div><div class="card"><div class="giant">🌱</div><div class="stat-num" id="metricTopics">0 / 8</div><div class="stat-label">Тем начато</div></div></div>
+<div class="card" id="trainingSetup"><label class="eyebrow" for="topicSelect">Параметры тренировки</label><div class="filters"><div><label class="filter-label" for="topicSelect">Тема</label><select class="filter-control" id="topicSelect"><option value="all">Все темы</option></select></div><div><label class="filter-label" for="levelSelect">Сложность</label><select class="filter-control" id="levelSelect"><option value="all">Любая</option><option value="1">Базовая</option><option value="2">Средняя</option><option value="3">Повышенная</option></select></div><button class="button dark" id="startButton">Начать 10 вопросов →</button></div><div class="actions"><button class="button secondary small" id="repeatButton">↻ Повторить ошибки</button><button class="button secondary small" id="randomButton">🎲 Случайная подборка</button></div><p class="hint" id="setupNote" aria-live="polite">В каждой теме — 6 авторских заданий. Для общей тренировки выбираются до 10.</p></div>
+<div class="quiz-card" id="quizArea" hidden><div class="quiz-top"><span id="taskMeta">Задание 1 / 10</span><span id="taskCounter">Верных ответов: 0</span></div><div class="progress-track"><div class="progress-fill" id="quizBar" style="width:0"></div></div><h3 class="quiz-q" id="questionText"></h3><div class="answer-grid" id="answers"></div><div class="feedback" id="feedback" hidden aria-live="polite"></div><div class="quiz-bottom"><button class="button secondary small" id="hintButton">💡 Подсказка</button><button class="button dark" id="nextButton" disabled>Следующее задание →</button></div></div>
+<div class="quiz-card" id="summary" hidden><div style="font-size:55px">🏆</div><h3 class="section-title" style="margin:10px 0">Тренировка завершена!</h3><p id="summaryText"></p><div class="actions"><button class="button dark" id="summaryAgain">Ещё одна тренировка</button><button class="button secondary" id="summaryErrors">Разобрать ошибки</button></div></div>
+<section id="weekly-trainers" class="card" aria-labelledby="weeklyTitle">
 <h2 id="weeklyTitle" class="section-title">Тематические тренажёры ОГЭ</h2>
 <p class="subtitle">Новые тренировки по экзаменационным умениям: объяснения, повтор ошибок и ключи для учителя. Откройте на сайте или скачайте отдельный HTML для работы без интернета.</p>
 <article class="callout"><span class="eyebrow">Задание 12 · Лексический анализ · Выпуск 01</span><h3>Фразеологизмы в контексте</h3><p>15 новых заданий: значение выражения, точные границы и форма, поиск в тексте. Три ступени сложности, автопроверка, повтор трудных заданий, печать ключей.</p><div class="actions"><a class="button dark" href="trainers/frazeologizmy-01.html">Открыть тренажёр</a><a class="button secondary" href="trainers/frazeologizmy-01.html" download="OGE_2027_01_Frazeologizmy.html">Скачать HTML</a></div></article>
 <p class="hint">Это авторская тематическая тренировка, не полный экзаменационный вариант. Результат этого тренажёра отображается внутри него отдельно от основной подборки.</p>
 </section>
-
-<h2 class="section-title">Проверь знания на практике</h2><p class="subtitle">Выберите тему и сложность. Задания идут по одному; после ответа увидите объяснение.</p>
-<div class="grid" style="margin-bottom:20px"><div class="card"><div class="giant">🎯</div><div class="stat-num" id="metricAttempts">0</div><div class="stat-label">Ответов дано</div></div><div class="card"><div class="giant">💎</div><div class="stat-num" id="metricMastered">0 / 48</div><div class="stat-label">Вопросов решено верно</div></div><div class="card"><div class="giant">🌱</div><div class="stat-num" id="metricTopics">0 / 8</div><div class="stat-label">Тем начато</div></div></div>
-<div class="card" id="trainingSetup"><label class="eyebrow" for="topicSelect">Параметры тренировки</label><div class="filters"><div><label class="filter-label" for="topicSelect">Тема</label><select class="filter-control" id="topicSelect"><option value="all">Все темы</option></select></div><div><label class="filter-label" for="levelSelect">Сложность</label><select class="filter-control" id="levelSelect"><option value="all">Любая</option><option value="1">Базовая</option><option value="2">Средняя</option><option value="3">Повышенная</option></select></div><button class="button dark" id="startButton">Начать 10 вопросов →</button></div><div class="actions"><button class="button secondary small" id="repeatButton">↻ Повторить ошибки</button><button class="button secondary small" id="randomButton">🎲 Случайная подборка</button></div><p class="hint" id="setupNote" aria-live="polite">В каждой теме — 6 авторских заданий. Для общей тренировки выбираются до 10.</p></div>
-<div class="quiz-card" id="quizArea" hidden><div class="quiz-top"><span id="taskMeta">Задание 1 / 10</span><span id="taskCounter">Верных ответов: 0</span></div><div class="progress-track"><div class="progress-fill" id="quizBar" style="width:0"></div></div><h3 class="quiz-q" id="questionText"></h3><div class="answer-grid" id="answers"></div><div class="feedback" id="feedback" hidden aria-live="polite"></div><div class="quiz-bottom"><button class="button secondary small" id="hintButton">💡 Подсказка</button><button class="button dark" id="nextButton" disabled>Следующее задание →</button></div></div>
-<div class="quiz-card" id="summary" hidden><div style="font-size:55px">🏆</div><h3 class="section-title" style="margin:10px 0">Тренировка завершена!</h3><p id="summaryText"></p><div class="actions"><button class="button dark" id="summaryAgain">Ещё одна тренировка</button><button class="button secondary" id="summaryErrors">Разобрать ошибки</button></div></div>
 <div class="callout"><strong>Это учебный тренажёр, не демонстрационный вариант ФИПИ.</strong> Задания составлены специально для сайта и проверяют отдельные навыки. Официальные критерии и баллы ОГЭ здесь не имитируются. Изложение, сочинение и устные ответы требуют отдельной экспертной проверки.</div>
 </section>
 <section class="panel" id="progress"><h2 class="section-title">Мой прогресс</h2><div class="dash">
