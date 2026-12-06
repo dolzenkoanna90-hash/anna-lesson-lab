@@ -9,6 +9,31 @@
 #prompts .prompt p{margin-bottom:3px;font-size:.88rem}
 #prompts .prompt summary{padding:7px 9px;min-height:44px}
 @media (max-width:620px){.modern-pastel-site #prompts{scroll-margin-top:84px}#prompts .prompt-intro{grid-template-columns:minmax(0,1fr) 70px;gap:7px;padding:8px}#prompts .prompt-intro .intro{font-size:.84rem}}
+</style><style id="catalog-card-compact-v2">
+/* Catalogue: consistent medium cards, no unused vertical slots on phones. */
+.modern-pastel-site #games .game-cards-rows{--card-cover:clamp(124px,12vw,176px);gap:14px}
+.modern-pastel-site #games .game-cards-rows>.game-grid{grid-template-rows:var(--card-cover) minmax(0,1fr);border-radius:16px}
+.modern-pastel-site #games .game-cards-rows>.game-grid>.game-copy{
+ padding:10px 12px 9px;gap:4px;grid-template-rows:24px 37px 54px 27px minmax(44px,auto) minmax(30px,auto);
+}
+.modern-pastel-site #games .game-cards-rows .game-copy h3{font-size:clamp(1rem,1.42vw,1.29rem);min-height:0;line-height:1.04}
+.modern-pastel-site #games .game-cards-rows .game-copy h3 br{display:none}
+.modern-pastel-site #games .game-cards-rows .game-copy>p:not(.eyebrow):not(.note){font-size:.875rem;line-height:1.28;max-height:3.85em}
+.modern-pastel-site #games .game-cards-rows .game-copy>.numbers{gap:7px;line-height:1.1;padding:2px 0;flex-wrap:wrap}
+.modern-pastel-site #games .game-cards-rows .game-copy>.numbers>span{display:inline-flex;align-items:baseline;gap:3px}
+.modern-pastel-site #games .game-cards-rows .game-copy>.numbers b{display:inline;font-size:1rem}
+.modern-pastel-site #games .game-cards-rows .actions :is(.button,button){padding:6px 8px;min-height:44px}
+.modern-pastel-site #games .game-cards-rows .game-copy>details{padding:3px 0 0}
+.modern-pastel-site #games .game-cards-rows .game-copy>details>summary{min-height:26px;line-height:1.35;padding:3px 0}
+@media(min-width:561px) and (max-width:1180px){
+ .modern-pastel-site #games .game-cards-rows>.game-grid>.game-copy{grid-template-rows:26px 37px 54px 27px minmax(44px,auto) minmax(30px,auto)}
+}
+@media(max-width:560px){
+ .modern-pastel-site #games .game-cards-rows{--card-cover:142px;grid-auto-rows:auto;gap:10px}
+ .modern-pastel-site #games .game-cards-rows>.game-grid>.game-copy{display:flex;flex-direction:column;gap:5px;padding:9px 11px 10px}
+ .modern-pastel-site #games .game-cards-rows .game-copy h3{font-size:1.12rem;line-height:1.12}
+ .modern-pastel-site #games .game-cards-rows .game-copy>.numbers{min-height:24px}
+}
 </style></head><body class="modern-pastel-site">
 <header class="nav" id="top">
   <div class="nav-inner shell">
