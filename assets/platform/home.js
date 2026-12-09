@@ -1,0 +1,1 @@
+(() => {'use strict';function reveal(){if(!location.hash)return;try{const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));const fold=target?.closest('details.legacy-games-fold');if(fold){fold.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}}catch{}}window.addEventListener('hashchange',reveal);reveal();})();

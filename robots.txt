@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /anna-lesson-lab/
+Sitemap: https://dolzenkoanna90-hash.github.io/anna-lesson-lab/sitemap.xml

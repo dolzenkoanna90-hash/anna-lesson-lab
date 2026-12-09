@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-vpr-progress]').forEach(n=>{try{const s=JSON.parse(localStorage.getItem('aya-vpr-progress-'+n.dataset.vprProgress));if(s)n.textContent=(s.done?'Последняя тренировка: ':'Сохранённая попытка: ')+s.correct+' из '+s.total+' с первой попытки, ошибок для повторения: '+s.remaining;}catch{}});

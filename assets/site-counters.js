@@ -58,13 +58,16 @@
     }catch{}finally{reading=false;}
   }
   async function increment(key){
+    if(location.hostname!=='dolzenkoanna90-hash.github.io')return false;
     try{
-      const res=await fetch(base+'/rpc/increment_counter',{method:'POST',headers,body:JSON.stringify({p_key:key}),keepalive:true});
+      const res=await fetch(base+'/rpc/'+(window.LAB_CONFIG?.analytics?'increment_platform_counter':'increment_counter'),{method:'POST',headers,body:JSON.stringify(window.LAB_CONFIG?.analytics?{p_key:key,p_source:counterSource(),p_session:counterSession()}:{p_key:key}),keepalive:true});
       if(!res.ok)throw Error('HTTP '+res.status);
       show(key,Number(await res.json()));
       return true;
     }catch{return false;}
   }
+  function counterSource(){const q=new URLSearchParams(location.search);const source=(q.get('utm_source')||'').toLowerCase();if(source==='instagram')return 'instagram';try{const h=new URL(document.referrer).hostname;if(/(^|\.)(instagram\.com|l\.instagram\.com)$/.test(h))return 'instagram';if(/(^|\.)(google\.[a-z.]+|yandex\.[a-z]+)$/.test(h))return 'search';if(h&&h!==location.hostname)return 'referral';}catch{}return 'direct';}
+  function counterSession(){try{let id=sessionStorage.getItem('aya-session-id');if(!id){id=crypto.randomUUID();sessionStorage.setItem('aya-session-id',id);}return id;}catch{return '';}}
   const lastClicks=new Map();
   document.addEventListener('click',e=>{
     const a=e.target.closest?.('a[download]');
