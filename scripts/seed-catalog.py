@@ -35,7 +35,7 @@ for c in p.cards:
  if id not in topics:continue
  eyebrow=next((x[2] for x in c['texts'] if x[1]=='eyebrow'),'');title=next(x[2] for x in c['texts'] if x[0]=='h3')
  subject='Литература' if 'Литература' in eyebrow else 'Русский язык'
- grades=[5] if '5 класс' in eyebrow else [6] if '6 класс' in eyebrow else [9] if '9 класс' in eyebrow else [5,6] if '5–6' in eyebrow else []
+ grades=[5,6] if '5–6' in eyebrow else [5] if '5 класс' in eyebrow else [6] if '6 класс' in eyebrow else [9] if '9 класс' in eyebrow else []
  if id in ['folklore-6','styles-6','lexical-detective']:grades=[6]
  if id=='folklore-6':subject='Литература'
  if id=='oge':grades=[9];title='Навигатор ОГЭ-2027'
