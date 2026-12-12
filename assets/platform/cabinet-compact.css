@@ -1,0 +1,64 @@
+
+/* Компактный кабинет · только оформление, данные и скрипты не затрагиваются. */
+body.cabinet-compact{font-size:15px;line-height:1.45}
+.cabinet-compact .header-inner{min-height:70px;gap:12px}
+.cabinet-compact .brand img{width:53px;height:44px}
+.cabinet-compact .site-nav{gap:4px 12px;font-size:.81rem}
+.cabinet-compact .site-nav a{min-height:40px}
+.cabinet-compact .hero-small{padding:18px 0 8px}
+.cabinet-compact .hero-small h1{font-size:clamp(1.7rem,3vw,2.4rem);margin:4px 0}
+.cabinet-compact .hero-small .eyebrow{margin:0}
+.cabinet-compact .hero-small .intro{font-size:.92rem;max-width:900px;margin:5px 0}
+.cabinet-compact main>.section{margin:13px 0}
+.cabinet-compact main>.section>h2{margin:0 0 9px}
+.cabinet-compact h2{font-size:clamp(1.28rem,2.1vw,1.64rem);margin:0 0 12px}
+.cabinet-compact .panel{padding:16px;border-radius:17px}
+.cabinet-compact .two-col{gap:14px;align-items:start}
+.cabinet-compact .field-stack{gap:9px}
+.cabinet-compact label{gap:3px;font-size:.84rem}
+.cabinet-compact label :is(input,select,textarea){margin-top:0;font-size:.92rem;padding:8px 10px;min-height:44px}
+.cabinet-compact textarea{min-height:70px}
+.cabinet-compact button{min-height:44px;padding:8px 12px;font-size:.86rem}
+.cabinet-compact .actions{gap:7px}
+.cabinet-compact .panel p{margin:4px 0 10px}
+.cabinet-compact .planner-list{gap:7px;margin:9px 0 0}
+.cabinet-compact .planner-list li{padding:10px 12px;border-radius:11px}
+.cabinet-compact #saved.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cabinet-compact #saved .material-card{border-radius:14px}
+.cabinet-compact #saved .card-cover{aspect-ratio:16/9}
+.cabinet-compact #saved .card-body{gap:5px;padding:11px}
+.cabinet-compact #saved .card-body h2,.cabinet-compact #saved .card-body h3{font-size:1.04rem}
+.cabinet-compact #collectionList{margin:8px 0!important}
+.cabinet-compact #recent.actions{margin:6px 0 0}
+.cabinet-compact #cloudAccount,.cabinet-compact #cloudSync{margin-block:13px}
+.cabinet-compact #cloudAccount .field-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cabinet-compact #cloudAccount .field-stack>.actions{grid-column:1/-1}
+.cabinet-compact .status{min-height:0}
+.cabinet-compact main>p#localStatus:empty,
+.cabinet-compact :is(#authStatus,#syncStatus):empty{display:none}
+.cabinet-compact .site-footer{padding-block:15px}
+@media(min-width:850px){
+ .cabinet-compact #planForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .cabinet-compact #planForm>label:nth-child(3),
+ .cabinet-compact #planForm>label:nth-child(4),
+ .cabinet-compact #planForm>button{grid-column:1/-1}
+}
+@media(max-width:950px){
+ .cabinet-compact #saved.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cabinet-compact .hero-small{padding-top:14px}
+}
+@media(max-width:620px){
+ body.cabinet-compact{font-size:15px}
+ .cabinet-compact .header-inner{min-height:0;padding:9px 0}
+ .cabinet-compact .brand img{width:45px;height:39px}
+ .cabinet-compact .site-nav{gap:1px 10px;margin-top:4px}
+ .cabinet-compact .site-nav a{min-height:39px;font-size:.8rem}
+ .cabinet-compact .panel{padding:12px;border-radius:14px}
+ .cabinet-compact .hero-small{padding:12px 0 5px}
+ .cabinet-compact .hero-small h1{font-size:1.8rem}
+ .cabinet-compact main>.section{margin:11px 0}
+ .cabinet-compact .two-col{gap:10px}
+ .cabinet-compact #saved.grid{grid-template-columns:1fr;gap:9px}
+ .cabinet-compact #cloudAccount .field-stack{grid-template-columns:1fr}
+ .cabinet-compact #cloudAccount .field-stack>.actions{grid-column:1}
+}
