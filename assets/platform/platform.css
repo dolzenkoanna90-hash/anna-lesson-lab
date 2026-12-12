@@ -4,3 +4,8 @@
 
 /* Keep native selects within narrow grid columns. */
 label{min-width:0}label input,label select,label textarea{width:100%;min-width:0}.filter-footer .check input{width:20px;flex-shrink:0}.check{min-width:0}.toolbar>*{min-width:0}.facts dd{overflow-wrap:anywhere}
+
+/* Original filenames remain readable on narrow screens. */
+.download-list .download-row{gap:16px;align-items:start}.download-list .download-row>div{min-width:0}.original-filename{overflow-wrap:anywhere;max-width:65ch}.filters input[type=number]{width:100%;min-height:44px;font:inherit;padding:10px;border:1px solid #abbdd3;border-radius:12px}
+
+@media(max-width:540px){.facts{grid-template-columns:minmax(0,1fr);gap:4px}.facts dt{overflow-wrap:anywhere}.facts dd{margin-bottom:12px}.passport-cover{height:auto;max-height:300px;aspect-ratio:16/10;object-fit:contain}}

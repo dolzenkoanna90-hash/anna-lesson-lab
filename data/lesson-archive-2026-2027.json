@@ -1,0 +1,2722 @@
+{
+  "importedAt": "2026-12-12",
+  "sources": {
+    "5": "ZIP-архив, прикреплённый к исходному чату",
+    "6": "Окончательная папка 6 класса с рабочего стола; ZIP в перенесённых вложениях отсутствует",
+    "9": "ZIP-архив, прикреплённый к исходному чату"
+  },
+  "originals": [
+    {
+      "path": "downloads/lessons/2026-2027/5/skazki-5/ec6da13ce4c0b899.docx",
+      "filename": " 5 класс Сказки народов России и мира Виды сказок.docx",
+      "sha256": "ec6da13ce4c0b899f756d69e350b8912124832ab742ed1aaee28839c4560d8f2",
+      "bytes": 3856059,
+      "catalogId": "skazki-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/skazki-5/34710af68f83c449.pdf",
+      "filename": "5 класс. Урок 8. Сказки народов России и народов мира Сказки о животных волшебные бытовые.pdf",
+      "sha256": "34710af68f83c449aeb74053b283c237d5570e7d4efb41dd9386e90988041a02",
+      "bytes": 21608759,
+      "catalogId": "skazki-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/arion-5/734293398a4c9595.docx",
+      "filename": " 5 класс_ Геродот. Легенда об Арионе.docx",
+      "sha256": "734293398a4c9595ba59c0dd810eeda7bfafd4a34e9ff3432ac5f414f2dc2902",
+      "bytes": 2666326,
+      "catalogId": "arion-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/pushkin-tsarevna-5/58d64dbb889dd701.docx",
+      "filename": " Пушкин Сказкао мертвой царевне 5 кл .docx",
+      "sha256": "58d64dbb889dd701e8d8dcc0f3e5850f21cf5eb9fd423096c81088e75ab30dd1",
+      "bytes": 32651,
+      "catalogId": "pushkin-tsarevna-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/pushkin-tsarevna-5/aa2e2aa1f427c882.pptx",
+      "filename": "Пушкин Сказка о мертвой царевне.pptx",
+      "sha256": "aa2e2aa1f427c88249b8e9627d4e09cfc2939ef0ab9cbe887b66def69d7e7148",
+      "bytes": 1123651,
+      "catalogId": "pushkin-tsarevna-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/malye-zhanry-5/ac37b6bed8f36e85.docx",
+      "filename": "5 класс Фольклор. Малые жанры.docx",
+      "sha256": "ac37b6bed8f36e85882cf55c777068f04f8257408a5cfcb53b5fa299e504389a",
+      "bytes": 2315346,
+      "catalogId": "malye-zhanry-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/malye-zhanry-5/108c5c79981c8cfa.mp4",
+      "filename": "Видео.  5 кл Фольклор Малые жанры пословицы поговорки загадки.mp4",
+      "sha256": "108c5c79981c8cfad0728f7b9a1667ad1d9ff4221bf3f0d55b62f3acfaaa8730",
+      "bytes": 15038583,
+      "catalogId": "malye-zhanry-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/gerakl-5/9085c26382e6f36f.docx",
+      "filename": "5 класс Яблоки Гесперид и подвиги Геракла .docx",
+      "sha256": "9085c26382e6f36f2faaef73ba615ab3574e459e212f8e249b0e9a1e4d7d4aa4",
+      "bytes": 2314640,
+      "catalogId": "gerakl-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/rody-zhanry-5/a5a63f5ee9012cb8.docx",
+      "filename": "5_кл_Роды_и_жанры_литературы.docx",
+      "sha256": "a5a63f5ee9012cb84603498fc23fdb8649b08cd1127776bb7b4c93ec4c0e0324",
+      "bytes": 36251,
+      "catalogId": "rody-zhanry-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/ezop-lafonten-5/1de151b181405e90.docx",
+      "filename": "5_кл_Эзоп_Лафонтен.docx",
+      "sha256": "1de151b181405e902a82a15dfd4069ceac0ad242d909a501665577e86fc96cc5",
+      "bytes": 39051,
+      "catalogId": "ezop-lafonten-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/basnopistsy-5/ea4dc29a81ccee16.docx",
+      "filename": "Gem _ Русские баснописцы XVIII века (5 класс).docx",
+      "sha256": "ea4dc29a81ccee166e54f17cf8e5d49049800cff05eddebc86d506314febf5d3",
+      "bytes": 3570712,
+      "catalogId": "basnopistsy-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/basnopistsy-5/68d2759c2413ccb0.pptx",
+      "filename": "Русские баснописцы XVIII века.pptx",
+      "sha256": "68d2759c2413ccb0b44a2b1133ac6a1a206c33beaf3ffbc71723250e11c9570c",
+      "bytes": 755033,
+      "catalogId": "basnopistsy-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/basnopistsy-5/255045020b236232.pptx",
+      "filename": "Русские_баснописцы_5_класс_готовая.pptx",
+      "sha256": "255045020b23623231ebc75bfc86da8921828709fb491b8eb8b6419c7286f33a",
+      "bytes": 2050327,
+      "catalogId": "basnopistsy-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/basnopistsy-5/d6ab8941a9048140.docx",
+      "filename": "Урок_5_класс_Сумароков_Кокушка_Дмитриев_Муха.docx",
+      "sha256": "d6ab8941a90481405875c6d04daf3254196d27df9876405efbd98a5663e7a3cf",
+      "bytes": 43678,
+      "catalogId": "basnopistsy-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/detskiy-folklor-5/09cb5dfe4feffc1a.mp4",
+      "filename": "Видео. Колыбельные песни пестушки приговорки скороговорки.mp4",
+      "sha256": "09cb5dfe4feffc1aa7cd4e51881557769ef8216bc29d17c2ed5a5bbb44999fa0",
+      "bytes": 19332978,
+      "catalogId": "detskiy-folklor-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/gogol-syuzhet-5/bafdf133a1180795.pptx",
+      "filename": "Гоголь Ночь перед Рождеством.pptx",
+      "sha256": "bafdf133a1180795048ef667fa1eff0cfc66529ad2cad6e99f8e2dc83c6d7db2",
+      "bytes": 787675,
+      "catalogId": "gogol-syuzhet-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/byliny-6/b3425c836a7897e9.pdf",
+      "filename": "Ключ ответов к тестированию. Литература 6 класс. Урок 6. Былины (не менее двух) Например «Илья Муромец и.pdf",
+      "sha256": "b3425c836a7897e966820aefa26aa2746f4c83c051d3909054342109abf368af",
+      "bytes": 557794,
+      "catalogId": "byliny-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/byliny-6/043cf359cf622db1.pdf",
+      "filename": "Тестирование 28 вариантов. Литература 6 класс. Урок 6. Былины (не менее двух) Например «Илья Муромец и.pdf",
+      "sha256": "043cf359cf622db1083a6bf5d3f6f9facda3fd8a1f2aac763bf191c768b83c33",
+      "bytes": 523841,
+      "catalogId": "byliny-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/byliny-6/51015556964ff434.docx",
+      "filename": "6 класс Былины Илья Муромец и Садко.docx",
+      "sha256": "51015556964ff434965bd31770325ba5104390fca12c348b9d2eb3a7591fdfc5",
+      "bytes": 3697683,
+      "catalogId": "byliny-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/byliny-6/6350c24e1d184499.docx",
+      "filename": "Конспект урока по литературе 6 класс Былины Илья Муромец и Садко.docx",
+      "sha256": "6350c24e1d1844995d7e5cdf7edb2b16adb76f980e4f386686c6263125117a25",
+      "bytes": 15613,
+      "catalogId": "byliny-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/mify-5/af172315ef3458dd.docx",
+      "filename": "Конспект урока_ Легенды и мифы Древней Греции. Понятие о мифе.docx",
+      "sha256": "af172315ef3458dd5a6294dd33a5c5266dc4276b27f77cee638cd17986356d79",
+      "bytes": 4522559,
+      "catalogId": "mify-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/mify-5/13bdb6c463ea24b1.pptx",
+      "filename": "Легенды и мифы Древней Греции.pptx",
+      "sha256": "13bdb6c463ea24b1ac166ba684781cfc0a242d437118937cec747824ac044c70",
+      "bytes": 792840,
+      "catalogId": "mify-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/literatura-kontrol-5/a222cc6c2447091b.doc",
+      "filename": "Контрольная_работа_по_литературе_за_I_полугодие_5_класс.doc",
+      "sha256": "a222cc6c2447091b1d5e1f45ade349218031e4a3a4f17349ebd5246fc74a337c",
+      "bytes": 59392,
+      "catalogId": "literatura-kontrol-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Контрольная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/kniga-5/973576730e46b5bf.docx",
+      "filename": "Лит_5_класс_Книга_в_жизни_человека.docx",
+      "sha256": "973576730e46b5bf51f97c0d7a55a109a895b7ebd250aace21b356be67b679e7",
+      "bytes": 32278,
+      "catalogId": "kniga-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/literatura-vvedenie-5/4c609a3320192ab9.pptx",
+      "filename": "Литература 5 класс — Введение, Мифы и Сказки.pptx",
+      "sha256": "4c609a3320192ab915baf2a4bfa065af5bbc94ac1c4aa0e76446456227e79caf",
+      "bytes": 2051610,
+      "catalogId": "literatura-vvedenie-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/pushkin-priroda-5/b33ce050b392535a.pptx",
+      "filename": "Пушкин Образ природы в поэзии.pptx",
+      "sha256": "b33ce050b392535a0b6bec3a2bbeb1862be0da76caffaed292d90dacb660dfba",
+      "bytes": 3231091,
+      "catalogId": "pushkin-priroda-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/pushkin-proverochnaya-5/a28998a07181dfef.docx",
+      "filename": "Пушкин_5_класс_ответы_и_критерии.docx",
+      "sha256": "a28998a07181dfef0fee618137756d6cd003b6b6eb58572939ca035bc9080fca",
+      "bytes": 38598,
+      "catalogId": "pushkin-proverochnaya-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/pushkin-proverochnaya-5/bdd6217006b8f734.docx",
+      "filename": "Пушкин_5_класс_проверочная_4_варианта.docx",
+      "sha256": "bdd6217006b8f7349b885336b2b10b041304c8b76710015ffe378abb6dff4608",
+      "bytes": 32523,
+      "catalogId": "pushkin-proverochnaya-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/mumu-prezentatsiya-5/c240c7db9f0fc331.pptx",
+      "filename": "Тургенев — Муму.pptx",
+      "sha256": "c240c7db9f0fc331d0086b1d98eb873af45df381850d227d8ab8f118fee889a7",
+      "bytes": 1431760,
+      "catalogId": "mumu-prezentatsiya-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/borodino-5/6270451eac1eafb8.pptx",
+      "filename": "Урок_27_Бородино_презентация_конспект_реализм.pptx",
+      "sha256": "6270451eac1eafb8d7c8cc62b443b1e1c0998fefb54bcf9cc0da36be316ec504",
+      "bytes": 1410689,
+      "catalogId": "borodino-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/borodino-5/b0ffa68b21b138e4.docx",
+      "filename": "Урок_27_Лермонтов_Бородино_конспект.docx",
+      "sha256": "b0ffa68b21b138e498d9482041f72d1d36318b66add4edd1ed26e4fd217be382",
+      "bytes": 31139,
+      "catalogId": "borodino-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/gogol-yazyk-5/4486d522971e1618.pptx",
+      "filename": "Урок_30_Гоголь_Ночь_перед_Рождеством.pptx",
+      "sha256": "4486d522971e1618ea27dcf29bb4a5254cad5b416de8dc58b2f1c3db8d0d0e80",
+      "bytes": 3000928,
+      "catalogId": "gogol-yazyk-5",
+      "grade": 5,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/bogatstvo-yazyka-5/2efcc2135b7bc7ed.docx",
+      "filename": " 5 кл Богатство_и_выразительность_русского_языка_5_класс.docx",
+      "sha256": "2efcc2135b7bc7edae9d860ccf5e7985c4b55a832d33dcb4728ae4832d48af5c",
+      "bytes": 32482,
+      "catalogId": "bogatstvo-yazyka-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/bogatstvo-yazyka-5/0f83eed4c2baeade.mov",
+      "filename": "Видео. Русский язык 5 класс. Урок 1. Богатство и выразительность русского языка.mov",
+      "sha256": "0f83eed4c2baeadeb34185388624ff93200a37bc3cd48f7c9f44b366d6fb9341",
+      "bytes": 14429847,
+      "catalogId": "bogatstvo-yazyka-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/rechevaya-deyatelnost-5/d42dbd685c42d130.docx",
+      "filename": "5 кл Виды речевой деятельности (5 класс).docx",
+      "sha256": "d42dbd685c42d13085e4524d723703f53400d3a43efb23810c4793eaaacf0457",
+      "bytes": 4517695,
+      "catalogId": "rechevaya-deyatelnost-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/rechevaya-deyatelnost-5/073548adc1004890.mp4",
+      "filename": "Видео. Русский язык 5 класс. Урок 11. Виды речевой деятельности говорение слушание чтение письмо.mp4",
+      "sha256": "073548adc100489097ac28789cd223090b8074e9d84f4b9e86f6edc95321552b",
+      "bytes": 15947001,
+      "catalogId": "rechevaya-deyatelnost-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/leksicheskaya-sochetaemost-5/5e1453cf8d2e415d.docx",
+      "filename": "5 кл Лексическая сочетаемость.docx",
+      "sha256": "5e1453cf8d2e415d0e2c708227f3e49378bea3cb4b570d1a9725ec1b93ef1731",
+      "bytes": 2929622,
+      "catalogId": "leksicheskaya-sochetaemost-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/monolog-dialog-polilog-5/c190126f5d0c8d79.docx",
+      "filename": "5 кл Монолог, диалог, полилог .docx",
+      "sha256": "c190126f5d0c8d7972a97d2e76572bea5abfa2b29e9af64efa1785b1fafb62e0",
+      "bytes": 3182403,
+      "catalogId": "monolog-dialog-polilog-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/povestvovanie-5/9394d7998c7cb118.pptx",
+      "filename": "5 кл Повествование как тип речи. Рассказ.pptx",
+      "sha256": "9394d7998c7cb1188cd2e1c089627e6c6f32eb25cecbcf57760e516fe60ce934",
+      "bytes": 6819900,
+      "catalogId": "povestvovanie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/povestvovanie-5/0bcd5bfe65c1f043.docx",
+      "filename": "5_кл_Повествование_Рассказ_Практикум.docx",
+      "sha256": "0bcd5bfe65c1f043a55e962167d21633f610b758a0ae5deb6ff4bd83e47e0305",
+      "bytes": 30009,
+      "catalogId": "povestvovanie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/sintaksis-povtorenie-5/ae345a434cce4e78.docx",
+      "filename": "5 кл Повторение. Синтаксис .docx",
+      "sha256": "ae345a434cce4e787d48abda9662d0e3eddf3aee735414983b8f314f2ec54b2e",
+      "bytes": 3860512,
+      "catalogId": "sintaksis-povtorenie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/morfemika-povtorenie-5/27f6695da1efc965.docx",
+      "filename": "5 кл Повторение“Морфемика. Орфографияdocx.docx",
+      "sha256": "27f6695da1efc96520165cf1ba6e266bf1f172c1e65fa62bb80978b92ce9251c",
+      "bytes": 2927464,
+      "catalogId": "morfemika-povtorenie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/neizmenyaemye-pristavki-5/39a497951ed5d19d.docx",
+      "filename": "5 кл Правописание неизменяемых на письме приставок».docx",
+      "sha256": "39a497951ed5d19d0c2397dcaae69eb778c6889dbc9504350d79f0cc6a84ebcb",
+      "bytes": 11056,
+      "catalogId": "neizmenyaemye-pristavki-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/audirovanie-5/5a00334109f27187.docx",
+      "filename": "5 класс Виды аудирования (.docx",
+      "sha256": "5a00334109f27187c2c84b41dc15bdee6ef01d7f1964abce3a912c86a98698da",
+      "bytes": 3659023,
+      "catalogId": "audirovanie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/tekst-5/add891f753f85fb3.docx",
+      "filename": "5 клсс Понятие о тексте .docx",
+      "sha256": "add891f753f85fb3f5829f9251a3e444305dbb228e8d5dc8fc172c9649f9c517",
+      "bytes": 4288808,
+      "catalogId": "tekst-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/tekst-5/6760830ea8bcbdd3.pdf",
+      "filename": "тест Понятие о тексте, 5 класс.pdf",
+      "sha256": "6760830ea8bcbdd3cb6bc7f2cfda1dbb9e028b4433b1e47d155dd5c244cdaf0e",
+      "bytes": 115520,
+      "catalogId": "tekst-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/orfoepiya-5/b30a2c71efbd9645.docx",
+      "filename": "5_класс_Орфоэпия.docx",
+      "sha256": "b30a2c71efbd964548ab52a983a1e88ed8ef400e4d6f489557bbdf851b1a4de4",
+      "bytes": 31847,
+      "catalogId": "orfoepiya-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/plan-teksta-5/acf869ffa2d5a6aa.docx",
+      "filename": "5_класс_Простой_и_сложный_план.docx",
+      "sha256": "acf869ffa2d5a6aa5dcf5f8f22c20120539df0fc997d13ccb59fe145857e09de",
+      "bytes": 31695,
+      "catalogId": "plan-teksta-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/tipy-rechi-5/a73d7ed5dc60bb14.docx",
+      "filename": "5_класс_Типы_речи.docx",
+      "sha256": "a73d7ed5dc60bb14011fbf4d0584e6d16cd4de891453e09a2218f9c318ee0cea",
+      "bytes": 30923,
+      "catalogId": "tipy-rechi-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/tipy-rechi-5/14fb250421a0165e.docx",
+      "filename": "5_класс_Типы_речи_Практикум.docx",
+      "sha256": "14fb250421a0165ec495d6ad24272cbf7229d93d0b63b498018ee79d6d58ec13",
+      "bytes": 29324,
+      "catalogId": "tipy-rechi-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/tipy-rechi-5/fdbd8f5b2e20d09d.pptx",
+      "filename": "Типы речи  повест описание рассуждение5 кл.pptx",
+      "sha256": "fdbd8f5b2e20d09ddac823faf01875693e24fd5881982e853c7ec228cea5c54a",
+      "bytes": 4782669,
+      "catalogId": "tipy-rechi-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/pristavki-z-s-5/5a750e46ea5dab24.docx",
+      "filename": "Konspekt_pristavki_Z_S_5klass.docx",
+      "sha256": "5a750e46ea5dab24901c4245528c257468d2f72cec2b55dfd0079863757a18df",
+      "bytes": 12332,
+      "catalogId": "pristavki-z-s-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/leksika-zadaniya-5/43062d692f257898.pptx",
+      "filename": "«Лексика»\" 5-6 кл задания.pptx",
+      "sha256": "43062d692f257898363a2974f61736db3a010cc7d7ce9e1230c07092e963684b",
+      "bytes": 601371,
+      "catalogId": "leksika-zadaniya-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/chtenie-5/8dd55ebbfc03f718.docx",
+      "filename": "Виды чтения (5 класс).docx",
+      "sha256": "8dd55ebbfc03f7188977dd8448620bc9d617ed4d36c40b831a6373a5db76a713",
+      "bytes": 4269046,
+      "catalogId": "chtenie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/tolstoy-sochinenie-5/fddaed672931c319.docx",
+      "filename": "Конспект_урока_38_Русский_язык_5_класс.docx",
+      "sha256": "fddaed672931c319b7573e394c6fd058234f42124c03d8da540ed738029418c2",
+      "bytes": 41675,
+      "catalogId": "tolstoy-sochinenie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/tolstoy-sochinenie-5/0d602124c7e31954.docx",
+      "filename": "Сочинение по картине Ф. Толстого \"Цветы, фрукты, птица\".docx",
+      "sha256": "0d602124c7e319540078200db6cc29f2d3c65705fda9d9f4bc521c5a6f2e540b",
+      "bytes": 25113,
+      "catalogId": "tolstoy-sochinenie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/tolstoy-sochinenie-5/f36675705e757b5d.pptx",
+      "filename": "Сочинение по картине Ф.П.Толстого \"Цветы, фрукты, птица\".pptx",
+      "sha256": "f36675705e757b5d80fdda4f2bc350b51be1db84fb63b602065ec354203f4e1e",
+      "bytes": 905379,
+      "catalogId": "tolstoy-sochinenie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/fonetika-povtorenie-5/5305bd480da2c91a.docx",
+      "filename": "Конспект_урока_43_Русский_язык_5_класс.docx",
+      "sha256": "5305bd480da2c91a505585677f904d84bf281e794a12b090a7c1b8aa55886aa8",
+      "bytes": 40547,
+      "catalogId": "fonetika-povtorenie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/morfema-5/42b92475a12843e1.docx",
+      "filename": "Конспект_урока_44_Русский_язык_5_класс.docx",
+      "sha256": "42b92475a12843e16ce2682af36745508f0a19fd0e82668b0c4117201203f79a",
+      "bytes": 41203,
+      "catalogId": "morfema-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/sushchestvitelnoe-kontrol-5/275c4c65a56b380f.doc",
+      "filename": "Контрольная работа_ \"Имя существительное\" 5 класс (2).doc",
+      "sha256": "275c4c65a56b380fd667dc5f074e17e4525f3c4e0784191f0002228545d50e27",
+      "bytes": 70144,
+      "catalogId": "sushchestvitelnoe-kontrol-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Контрольная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/morfemika-kontrol-5/8fc69ef7f319302c.docx",
+      "filename": "Контрольная_Морфемика_Орфография_5_класс_4_варианта.docx",
+      "sha256": "8fc69ef7f319302c06b49b08c2b87db8fffe297f4546a09c8206403ccc0116c7",
+      "bytes": 31313,
+      "catalogId": "morfemika-kontrol-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Контрольная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/morfemika-kontrol-5/8b28c6ccc5c7c0bc.docx",
+      "filename": "Контрольная_Морфемика_Орфография_5_класс_ответы_критерии.docx",
+      "sha256": "8b28c6ccc5c7c0bc970d49825ae68e16e0ed357357b5e8698ef2cf162c3f4f1a",
+      "bytes": 38717,
+      "catalogId": "morfemika-kontrol-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/lingvistika-5/ac0d01000e335fb7.pptx",
+      "filename": "Лингвистика как наука 5 кл.pptx",
+      "sha256": "ac0d01000e335fb71861e4d3b3c9bc3ea8c4a5a64b323fbcd85975d4b0634c1b",
+      "bytes": 15022441,
+      "catalogId": "lingvistika-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/morfemnyy-analiz-5/62220bcd5951c24f.docx",
+      "filename": "Морфемный_анализ_слова_5_класс.docx",
+      "sha256": "62220bcd5951c24f896da1dcc0db18ef7a3272c7e858338f913d274390e475ca",
+      "bytes": 34381,
+      "catalogId": "morfemnyy-analiz-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/sostav-slova-5/3a15c877bac4ae06.docx",
+      "filename": "Повторение. Состав слова .docx",
+      "sha256": "3a15c877bac4ae065b28fe9ef92987f8fdc0fb0c5c34b8b384988342bd1b9f2e",
+      "bytes": 23411,
+      "catalogId": "sostav-slova-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/sostav-slova-5/de187eac762b23ff.docx",
+      "filename": "Повторение. Состав слова.docx",
+      "sha256": "de187eac762b23ff43cebff68c3924f8a475773459edf4a83fcd636d8769fd4f",
+      "bytes": 22662,
+      "catalogId": "sostav-slova-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/sostav-slova-5/7cbd73ad7d3b1215.docx",
+      "filename": "Урок_ Повторение. Состав слова (5 класс).docx",
+      "sha256": "7cbd73ad7d3b1215e3c93764c8a5022a7374f5eb103df54a598a9314104babb0",
+      "bytes": 2905119,
+      "catalogId": "sostav-slova-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/o-yo-shipyashchie-5/0ec50aa1b9a8663a.docx",
+      "filename": "Правописание_О_Ё_после_шипящих_в_корне_5_класс.docx",
+      "sha256": "0ec50aa1b9a8663adc7a36c866480fef596e0db3be34f666121f9f9bde082b06",
+      "bytes": 35974,
+      "catalogId": "o-yo-shipyashchie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/y-i-pristavki-5/b499255d5fb4fca2.docx",
+      "filename": "Правописание_Ы_И_после_приставок_5_класс.docx",
+      "sha256": "b499255d5fb4fca21640c7cf9ed7d0f8792b350eba21cc299431f344df492f5c",
+      "bytes": 2927975,
+      "catalogId": "y-i-pristavki-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/morfemnyy-les-5/b216cf45452dcdd9.html",
+      "filename": "Тайна_Морфемного_леса_5_класс.html",
+      "sha256": "b216cf45452dcdd9c31d31a5550722995f56def1c4568c88319cec6ff50e4b2b",
+      "bytes": 358061,
+      "catalogId": "morfemnyy-les-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Интерактивная игра"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/morfemika-test-5/898f1887a8bc937b.docx",
+      "filename": "Тест Морфемика5_класс_4_варианта.docx",
+      "sha256": "898f1887a8bc937b820985ac5078718305a6b1b10030649e3cf879ff4a4a7f43",
+      "bytes": 38199,
+      "catalogId": "morfemika-test-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/morfemika-test-5/b4c6a8b03b1c80b4.docx",
+      "filename": "Тест ключи Морфемика5_класс_ответы_и_критерии.docx",
+      "sha256": "b4c6a8b03b1c80b47c4b3e0f868de49edd6458f2e9d76cb9ab3578b960e717dd",
+      "bytes": 38086,
+      "catalogId": "morfemika-test-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/korni-test-5/1c1138485eae3679.pdf",
+      "filename": "Тест Ответы Правопис в корне 5 кл.pdf",
+      "sha256": "1c1138485eae36791c54f3758a79de53c7749ea2a0e93a2657a1bbd8593fa4d5",
+      "bytes": 37981,
+      "catalogId": "korni-test-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/korni-test-5/3f48768151819d8d.pdf",
+      "filename": "Тест Правописание в корне 5 кл  .pdf",
+      "sha256": "3f48768151819d8d7c15ee2fa920b7b019ca77f8fa160c6b3fece10aa0ffa0d5",
+      "bytes": 36532,
+      "catalogId": "korni-test-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "materials/ustny-rasskaz-5/Kartinki_dlya_rasskaza.jpg",
+      "filename": "Kartinki_dlya_rasskaza.jpg",
+      "sha256": "728d3467b37b852b08aaa85ccf41aecd7d4698be5e5a913c2b5c812d2edadda9",
+      "bytes": 774901,
+      "catalogId": "ustny-rasskaz-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Иллюстрация"
+    },
+    {
+      "path": "materials/ustny-rasskaz-5/Plan_uroka.html",
+      "filename": "Plan_uroka.html",
+      "sha256": "04e1fbfbab6bafa7da6700db54fb2b689962762a43f31163db32ccc605f53eb3",
+      "bytes": 13987,
+      "catalogId": "ustny-rasskaz-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "materials/ustny-rasskaz-5/Plan_uroka_45_min_i_zadaniya.docx",
+      "filename": "Plan_uroka_45_min_i_zadaniya.docx",
+      "sha256": "3bd11c403143dba3eafb9668cae91909a097277aafa29f6e61fde71111ff32b7",
+      "bytes": 41223,
+      "catalogId": "ustny-rasskaz-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/ustny-rasskaz-5/57abe57d2ba10623.html",
+      "filename": "Ustny_Rasskaz_5.html",
+      "sha256": "57abe57d2ba106236340f456d7ac11bf2d58f42e97e03a14f07c690bf5742711",
+      "bytes": 1143794,
+      "catalogId": "ustny-rasskaz-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Интерактивная игра"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/cheredovanie-5/2b18fef4ec139ffc.docx",
+      "filename": "Чередование_звуков_в_морфемах_5_класс.docx",
+      "sha256": "2b18fef4ec139ffcc0a1bfc4de7ba007738f48adcd726df83d086ba85db579f7",
+      "bytes": 41468,
+      "catalogId": "cheredovanie-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/y-i-ts-5/a26cbee73497be24.docx",
+      "filename": "Ы_И_после_Ц_5_класс.docx",
+      "sha256": "a26cbee73497be2490040adb2a36c866840ba81cb71be29bdb38ac2dbfa70e58",
+      "bytes": 2928640,
+      "catalogId": "y-i-ts-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/koltsov-6/21cc2389ad5da6a7.pptx",
+      "filename": "6 кл Кольцов Косарь и Соловей.pptx",
+      "sha256": "21cc2389ad5da6a724353c330927cf5659ffb74b23ed055d1ece1e4d9d2a7d3c",
+      "bytes": 10926896,
+      "catalogId": "koltsov-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/trehslozhnye-razmery-6/897c205289411804.pptx",
+      "filename": "6 кл Трехсложные размеры.pptx",
+      "sha256": "897c205289411804266253dbb1e28b27b8f79a6f3d5f75d53f01f8e196e5d707",
+      "bytes": 2704391,
+      "catalogId": "trehslozhnye-razmery-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/tyutchev-6/1992feafdaeb4ad1.pptx",
+      "filename": "6 кл Тютчев Коршун.pptx",
+      "sha256": "1992feafdaeb4ad1b8b4a482b3c98039573fac4e3845c68f2ec50d615ad03e70",
+      "bytes": 6813065,
+      "catalogId": "tyutchev-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/roland-6/1d0c2663f3886153.docx",
+      "filename": "6_класс_Песнь_о_Роланде.docx",
+      "sha256": "1d0c2663f3886153782c722ae7ffa36cbd8b9968c0ca2daaac0adeebabd1bd62",
+      "bytes": 34731,
+      "catalogId": "roland-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/narodnaya-pesnya-6/dc328e33c14caa05.docx",
+      "filename": "6_класс_Русская_народная_песня.docx",
+      "sha256": "dc328e33c14caa057d15271f02b1b45013dd8c70f2d96b1345062120c2158372",
+      "bytes": 35999,
+      "catalogId": "narodnaya-pesnya-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/narodnaya-pesnya-6/462df94adfd820a8.docx",
+      "filename": "Конспект_урока_6_класс_Русская_народная_песня.docx",
+      "sha256": "462df94adfd820a8e00a64618feb2543c9cbea6597500d4abcd2b3a2bf88bbc7",
+      "bytes": 42097,
+      "catalogId": "narodnaya-pesnya-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/dubrovsky-10-13-6/5d12f0d3b046bd3c.pptx",
+      "filename": "Dubrovsky_10-13_NEW_ONLY_corrected.pptx",
+      "sha256": "5d12f0d3b046bd3ce0843ec2f2c0d6871bf0e149258f78283e168b1ebb89aeea",
+      "bytes": 3217642,
+      "catalogId": "dubrovsky-10-13-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/dubrovsky-14-19-6/8857806ef3d6f127.pptx",
+      "filename": "Dubrovsky_14-19_UNCROPPED.pptx",
+      "sha256": "8857806ef3d6f127448ddb8d18960fec09f97a47a8a3c22115a7c63185bf5341",
+      "bytes": 5712109,
+      "catalogId": "dubrovsky-14-19-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/dubrovsky-7-9-6/9ead16066bbd050a.pptx",
+      "filename": "Dubrovsky_7_9_Cinematic_Visual.pptx",
+      "sha256": "9ead16066bbd050a5690933477b3fef344c32eced7b7722a73aeaf6ea93c1f46",
+      "bytes": 24271112,
+      "catalogId": "dubrovsky-7-9-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/vereskovyy-med-6/05358e4f3d4bcece.docx",
+      "filename": "Вересковый_мёд_6_класс.docx",
+      "sha256": "05358e4f3d4bcece514e40bc17cd9db61dfbd7f1f4dc3e5af8a83f624ddc4079",
+      "bytes": 41304,
+      "catalogId": "vereskovyy-med-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/gomer-6/cde82612faee3233.mp4",
+      "filename": "Видео. 6кл. Урок 2. Античная литература Гомер Поэмы «Илиада» и «Одиссея».mp4",
+      "sha256": "cde82612faee3233b84fe288ac7847b5c9488794b8743cb5edd3b155b8dcc26e",
+      "bytes": 22733071,
+      "catalogId": "gomer-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/gomer-6/c13671ccd2c6d1be.pdf",
+      "filename": "Презентация. Литература 6 класс. Урок 2. Античная литература Гомер Поэмы «Илиада» и «Одиссея».pdf",
+      "sha256": "c13671ccd2c6d1be1b11da2e7127aff2c6bac1c420a9f87dc466f39abdea723d",
+      "bytes": 17292220,
+      "catalogId": "gomer-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/illiada-6/d515393f6e9fea36.mp4",
+      "filename": "Видео. 6кл. Урок 3. Гомер Поэма «Илиада» Образы Ахилла и Гектора.mp4",
+      "sha256": "d515393f6e9fea3603d598363b51762e9539a9f4bff21002d0b90a6c3989bc91",
+      "bytes": 10227060,
+      "catalogId": "illiada-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/odisseya-6/750c8ea76104df63.mp4",
+      "filename": "Видео. 6кл. Урок 4. Развитие речи Гомер Поэма «Одиссея» (фрагменты) Образ Одиссея.mp4",
+      "sha256": "750c8ea76104df63c18d3478936022e79077a4d75f366048f7ec663b9c490fb6",
+      "bytes": 15084487,
+      "catalogId": "odisseya-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/bunny-game/c618a92da9b2e69a.html",
+      "filename": "Зайчик_Пушкин_6_класс.html",
+      "sha256": "c618a92da9b2e69a0b5674dc6f806c7c95bfc5a649e2f8b54d9d3587b4552081",
+      "bytes": 26302,
+      "catalogId": "bunny-game",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Интерактивная игра"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/bear-pushkin-archive-6/1eae058f69d85878.html",
+      "filename": "Игра_Мишка_Пушкин_литература_6_класс.html",
+      "sha256": "1eae058f69d85878aca34ef386a23f6af90262e3a350d88aed85c2fe282d2cf7",
+      "bytes": 453287,
+      "catalogId": "bear-pushkin-archive-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Интерактивная игра"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/volga-mikula-6/c4f5be79c8fe6659.pdf",
+      "filename": "Ключ ответов к тест Вольга и Микула  Тематика русских былин Традиции в.pdf",
+      "sha256": "c4f5be79c8fe665913d9055e4ac2999a8d460b3606904d7418c09f15ce06b361",
+      "bytes": 567963,
+      "catalogId": "volga-mikula-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/volga-mikula-6/b20e1b2826ee0d34.pdf",
+      "filename": "Тест Лит6 класс. Вольга и Микула Селянович Тематика русских былин Традиции в изображении.pdf",
+      "sha256": "b20e1b2826ee0d341cc6865c5e9657d7c5b68b5dcb642a00cfe7ffbf607bf0c7",
+      "bytes": 523767,
+      "catalogId": "volga-mikula-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/lermontov-lirika-6/00e15f2d447f51f6.pptx",
+      "filename": "Лермонтов 6 кл стихи анализ .pptx",
+      "sha256": "00e15f2d447f51f6a0f0e6faf7afa3f6d589246b2dce98de6196e5b657619581",
+      "bytes": 8058482,
+      "catalogId": "lermontov-lirika-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/lermontov-zhizn-6/18875c0bb2f8b57f.pptx",
+      "filename": "Лермонтов 6 кл.pptx",
+      "sha256": "18875c0bb2f8b57f123c1134c66dc420475639aacdb98a7ab53b534b85f79a7c",
+      "bytes": 8151315,
+      "catalogId": "lermontov-zhizn-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/literatura-vvedenie-6/7fa014af7f0479f6.pdf",
+      "filename": "Литер 6 класс. Урок 1. Введение в курс литературы.pdf",
+      "sha256": "7fa014af7f0479f6a845661e4057e5a834cd8bd96ab5a424848ed05fb4902fb2",
+      "bytes": 17225336,
+      "catalogId": "literatura-vvedenie-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/pushkin-uznik-6/7c3d0924b7c3fc56.pptx",
+      "filename": "Пушкин Узник.pptx",
+      "sha256": "7c3d0924b7c3fc5655c6cdba5ed9c434406db72933d5a90cdbef13325d66e78f",
+      "bytes": 8189826,
+      "catalogId": "pushkin-uznik-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/pushkin-uznik-6/42f55e4d4206096f.docx",
+      "filename": "Пушкин_Узник_конспект_урока_6_класс.docx",
+      "sha256": "42f55e4d4206096f09bc191ddccf7947f82ed02e8314602dbe4d9648ece740bd",
+      "bytes": 46204,
+      "catalogId": "pushkin-uznik-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/pushkin-proverochnaya-6/f18ab06ae86ee1e5.docx",
+      "filename": "Пушкин_6_класс_ответы_и_критерии.docx",
+      "sha256": "f18ab06ae86ee1e547e065a8a73474e00d83f3888c0e77cdede720665a630a61",
+      "bytes": 39356,
+      "catalogId": "pushkin-proverochnaya-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/pushkin-proverochnaya-6/e7223a9efd2f4429.docx",
+      "filename": "Пушкин_6_класс_проверочная_4_варианта.docx",
+      "sha256": "e7223a9efd2f44290220cb5d31375012c1649f29428e8dcdd19a385abcd61e37",
+      "bytes": 32500,
+      "catalogId": "pushkin-proverochnaya-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/dubrovsky-vvedenie-6/e08cca499869433b.pptx",
+      "filename": "Пушкин_Дубровский_урок_6_класс_живописные_герои.pptx",
+      "sha256": "e08cca499869433b7561c3cffcdd30bfc96f1a41b149040dae465d2c6515704f",
+      "bytes": 11442977,
+      "catalogId": "dubrovsky-vvedenie-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/dubrovsky-sochinenie-6/4964af07c2767150.pptx",
+      "filename": "Сочинение Дубровский 6 кл.pptx",
+      "sha256": "4964af07c276715033bb1efd2a5b18cfb22e153ac08b18beccafefa9e34202aa",
+      "bytes": 69271,
+      "catalogId": "dubrovsky-sochinenie-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/folklor-6/09d4fb612f321edd.html",
+      "filename": "УНТ 6 кл.html",
+      "sha256": "09d4fb612f321edda44ed5852294b976425423ff7cb0e381119ca6be138c7efa",
+      "bytes": 33879,
+      "catalogId": "folklor-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Интерактивное задание"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/folklor-6/f2b82bbf79978b8c.pdf",
+      "filename": "Фольклор - 2 варианта - ответы и критерии для учителя.pdf",
+      "sha256": "f2b82bbf79978b8ca2440794097e94f87fe8992dd140e9d624d30ff36f0f3f0a",
+      "bytes": 80864,
+      "catalogId": "folklor-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/folklor-6/436734a829cb7598.pdf",
+      "filename": "Фольклор - вариант 1 - 10 заданий.pdf",
+      "sha256": "436734a829cb7598bdbbdc1d3fabf6145206cd5abce15a23785229d3773564c6",
+      "bytes": 84258,
+      "catalogId": "folklor-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/folklor-6/26fb3ebc938097c2.pdf",
+      "filename": "Фольклор - вариант 2 - 10 заданий.pdf",
+      "sha256": "26fb3ebc938097c227f202d90b5d7e97f3b972bcdc6ee9363474c90673261846",
+      "bytes": 84165,
+      "catalogId": "folklor-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/shiller-6/aa29250ab044cd5c.docx",
+      "filename": "Шиллер_Кубок_Перчатка_6_класс.docx",
+      "sha256": "aa29250ab044cd5cd84cc55b01988ff4a0f1f347fb1433ea24e2b8e0c99e0496",
+      "bytes": 42662,
+      "catalogId": "shiller-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/yamb-horey-6/1ba75d40a3456d67.pptx",
+      "filename": "Ямб и Хорей 6 класс.pptx",
+      "sha256": "1ba75d40a3456d672a04fa23d7d69158701cf67ae82a52ceec768ef32183f3b3",
+      "bytes": 72901,
+      "catalogId": "yamb-horey-6",
+      "grade": 6,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/b-tverdy-znaki-6/b54e233546b051b4.docx",
+      "filename": "Конспект урока русского языка в 6 классе.docx",
+      "sha256": "b54e233546b051b42fbd7f06a18984503840b2f19664f492a8178c2721f4c8cb",
+      "bytes": 15755,
+      "catalogId": "b-tverdy-znaki-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/b-tverdy-znaki-6/39ea90a71cf6de3d.docx",
+      "filename": "Конспект урока_ Повторение. Употребление Ь и Ъ знаков (6 класс).docx",
+      "sha256": "39ea90a71cf6de3d7ae913e995c917aa7500c76ec329db48af92201894a13bbd",
+      "bytes": 3854142,
+      "catalogId": "b-tverdy-znaki-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/b-tverdy-znaki-6/433a620c3061c0d7.docx",
+      "filename": "Рабочий_лист_Ь_Ъ_6класс.docx",
+      "sha256": "433a620c3061c0d7944f9fd59dd5438406fbad8a9f543708d8e29b0c84df47d5",
+      "bytes": 12411,
+      "catalogId": "b-tverdy-znaki-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Рабочий лист"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/b-tverdy-znaki-6/172e8e7fdfe951ca.png",
+      "filename": "Употреб ь и ъ знака.png",
+      "sha256": "172e8e7fdfe951ca00feb836955863e104e314dbca1c66510adafc3bf211fdfe",
+      "bytes": 1702462,
+      "catalogId": "b-tverdy-znaki-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/korni-povtorenie-6/b951da5d1ac81b7d.docx",
+      "filename": "Конспект урока_ Повторение. Правописание корней (6 класс).docx",
+      "sha256": "b951da5d1ac81b7d866ef1dd16a4e4a77fbfe3d142c5c7727b914464d90fdb25",
+      "bytes": 4267387,
+      "catalogId": "korni-povtorenie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/ne-chasti-rechi-6/b00c7e132e7bdb97.docx",
+      "filename": "6 кл Повторение. Правописание НЕ с глаголами, существительными, прилагательными.docx",
+      "sha256": "b00c7e132e7bdb97de2df57b6780360e01c7dd6b366c51984378d9fe3c5f1e24",
+      "bytes": 2824113,
+      "catalogId": "ne-chasti-rechi-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/ne-chasti-rechi-6/a80656ab9a66a17f.docx",
+      "filename": "6 класс Правописание НЕ с глаголами, существительными, прилагательными.docx",
+      "sha256": "a80656ab9a66a17f0c0570df282086a9f52d48c429738707e944f980a25ef33d",
+      "bytes": 20681,
+      "catalogId": "ne-chasti-rechi-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/etimologiya-6/dc44378e34ae7af6.docx",
+      "filename": "6 кл Этимология.docx",
+      "sha256": "dc44378e34ae7af6ec54259a883515ab6e6477a2bb3cee322477cd09f204c836",
+      "bytes": 31984,
+      "catalogId": "etimologiya-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/monolog-povestvovanie-6/a1e3a8df12383c07.docx",
+      "filename": "6 класс   Монолог-повествование.docx",
+      "sha256": "a1e3a8df12383c0724578644bf6034605f3fcd44d9c11849c74c42d381dba9ab",
+      "bytes": 2309718,
+      "catalogId": "monolog-povestvovanie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/monolog-dialog-6/71a3d4aaf7ad351d.docx",
+      "filename": "6 класс Монолог и диалог. Практикум.docx",
+      "sha256": "71a3d4aaf7ad351db9d3241ff31a63359e54a02806f0c6dedadc73f5ffa80cc3",
+      "bytes": 3399907,
+      "catalogId": "monolog-dialog-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/monolog-dialog-6/0e537898c608d40e.docx",
+      "filename": "Конспект урока. Монолог и диалог. Практикум (6 класс).docx",
+      "sha256": "0e537898c608d40ebc8765af20b75c00ad99c425665661dbbdb59cb09b878962",
+      "bytes": 691098,
+      "catalogId": "monolog-dialog-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/monolog-rassuzhdenie-6/98369cee9b3ba2cf.docx",
+      "filename": "6 класс Монолог-рассуждение.docx",
+      "sha256": "98369cee9b3ba2cfe4d8e2f93cbd24f5179b344f14e1b92e8b6b896047915ff9",
+      "bytes": 4520093,
+      "catalogId": "monolog-rassuzhdenie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/lingvisticheskoe-soobshchenie-6/21883f52ddac12f2.docx",
+      "filename": "6 класс Сообщение на лингвистическую тему.docx",
+      "sha256": "21883f52ddac12f2e6ae45aaaa77320cbe5928adf94db04203db61b59a27fd1f",
+      "bytes": 4520557,
+      "catalogId": "lingvisticheskoe-soobshchenie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/monolog-opisanie-6/a76f95892585f120.docx",
+      "filename": "6 класс. Монолог-описание.docx",
+      "sha256": "a76f95892585f120ff92494e1cc9045838855d076dd09947f9eb19058d9db7b3",
+      "bytes": 2823690,
+      "catalogId": "monolog-opisanie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/zaimstvovannye-slova-6/4cf784adda660115.docx",
+      "filename": "6_кл_Заимствованные_слова.docx",
+      "sha256": "4cf784adda6601153796770ce08321c36e35aabfb5ff8f7f67b2e28cbeddd773",
+      "bytes": 38234,
+      "catalogId": "zaimstvovannye-slova-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/zaimstvovannye-slova-6/d1fdfd8e23f2ecf2.html",
+      "filename": "Заимствованные_слова_6_класс_игра.html",
+      "sha256": "d1fdfd8e23f2ecf276c220b647bef619f1331cf9b9b5a3f4190615a9bf3262fd",
+      "bytes": 49009,
+      "catalogId": "zaimstvovannye-slova-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Интерактивная игра"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/delovoy-stil-6/43a3817ccff717c7.docx",
+      "filename": "6_кла_Официально_деловой_стиль.docx",
+      "sha256": "43a3817ccff717c76cbdc6161bb3f1810df13cb87133731c48154e099d178e9d",
+      "bytes": 38453,
+      "catalogId": "delovoy-stil-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/zayavlenie-raspiska-6/9b7d0ea4646efb97.docx",
+      "filename": "6_класс_Заявление_и_расписка.docx",
+      "sha256": "9b7d0ea4646efb97b5dc72fa7ad2eecf6fe1750b782632ef1ddd7bdb5850caca",
+      "bytes": 35474,
+      "catalogId": "zayavlenie-raspiska-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/zayavlenie-raspiska-6/0c15b988417b6084.docx",
+      "filename": "Ответы_28_вариантов_Заявление_и_расписка.docx",
+      "sha256": "0c15b988417b60840ba3354273345eea9bb144eb17dbc32181bbdba78cd17b4d",
+      "bytes": 42410,
+      "catalogId": "zayavlenie-raspiska-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/zayavlenie-raspiska-6/4a8626a4f34a8558.docx",
+      "filename": "Тест_28_вариантов_Заявление_и_расписка.docx",
+      "sha256": "4a8626a4f34a855878f40a327bd683f04d937710f8f2a50c74930343755a243c",
+      "bytes": 46595,
+      "catalogId": "zayavlenie-raspiska-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/pererabotka-teksta-6/79e1458bda804c2f.docx",
+      "filename": "6_класс_Информационная_переработка_текста.docx",
+      "sha256": "79e1458bda804c2fb84e22b163fb43ae008e9e0672e3f8d34696347a355da8e1",
+      "bytes": 36212,
+      "catalogId": "pererabotka-teksta-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/pererabotka-teksta-6/82f4ed9a631eea3d.docx",
+      "filename": "Конспект_урока_6_класс_Информационная_переработка_текста.docx",
+      "sha256": "82f4ed9a631eea3dccc4c04fd39be8207b0de22a6f474d5a1b9d7b93fb14181d",
+      "bytes": 42314,
+      "catalogId": "pererabotka-teksta-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/osobennosti-tipov-rechi-6/5cfa122ba86856d7.docx",
+      "filename": "6_класс_Особенности_типов_речи.docx",
+      "sha256": "5cfa122ba86856d78e4278aa69488f6860245076cfb663fa95710df22fedb581",
+      "bytes": 36560,
+      "catalogId": "osobennosti-tipov-rechi-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/osobennosti-tipov-rechi-6/fd1c4a82a7485479.docx",
+      "filename": "Конспект_урока_6_класс_Особенности_типов_речи.docx",
+      "sha256": "fd1c4a82a7485479ee2e2788d30b787fd0473b47f294b6c46ba772c8f2d06638",
+      "bytes": 42788,
+      "catalogId": "osobennosti-tipov-rechi-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/tipy-rechi-povtorenie-6/cf4a73499aa56e98.docx",
+      "filename": "Конспект_6_класс_Типы_речи.docx",
+      "sha256": "cf4a73499aa56e98cbdf8e34bd90453c830b5219a005806bdd3e1574f6dad01d",
+      "bytes": 40195,
+      "catalogId": "tipy-rechi-povtorenie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/frazeologizmy-rol-6/c56b1c8fdf5e3cb3.docx",
+      "filename": "Konspekt_Frazeologizmy_Rol_v_Tekste_6_klass.docx",
+      "sha256": "c56b1c8fdf5e3cb39ecfac7287d8d73c2cdabe353963ff590d10c17c3edcf923",
+      "bytes": 42636,
+      "catalogId": "frazeologizmy-rol-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/sochinenie-priroda-6/ac47f40ce6f3c832.docx",
+      "filename": "Konspekt_Sochinenie_opisanie_po_uchebniku_6_klass.docx",
+      "sha256": "ac47f40ce6f3c832b88cd93ff9403c8c0019ce919a33c4c326a52719e070df93",
+      "bytes": 41638,
+      "catalogId": "sochinenie-priroda-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/sochinenie-priroda-6/c0030e901eb94441.png",
+      "filename": "Plan_Sochineniya_Nachala_Abzatsev_6_klass.png",
+      "sha256": "c0030e901eb94441a3f44cf38807f437aeea83e8e39ff5d344f6602445ce5bb2",
+      "bytes": 1113729,
+      "catalogId": "sochinenie-priroda-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/sochinenie-priroda-6/eec4416e5346d3b1.docx",
+      "filename": "Сочинение 6 класс описание природы и местности .docx",
+      "sha256": "eec4416e5346d3b14cda447686e2c99a02461a8f28557f9dd7905215402ac388",
+      "bytes": 35099,
+      "catalogId": "sochinenie-priroda-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/frazeologizmy-muzey-6/6c7b2026943fabaf.pptx",
+      "filename": "Muzey_frazeologizmov_6_klass_obnovlennyi.pptx",
+      "sha256": "6c7b2026943fabafe3b8442cae073eaa47e61b5de108e94e137e6192b459ed8c",
+      "bytes": 1737748,
+      "catalogId": "frazeologizmy-muzey-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/plan-teksta-6/0fde00c5f4268114.docx",
+      "filename": "Plan_teksta_6klass.docx",
+      "sha256": "0fde00c5f42681147fc9c388a13a6cd6e0e263b5f5b134957cf7c3e8f8a77ece",
+      "bytes": 22954,
+      "catalogId": "plan-teksta-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/plan-teksta-6/015017f74952f46c.pdf",
+      "filename": "тест План текста, 6 класс.pdf",
+      "sha256": "015017f74952f46c27396d1a47feb70ae92141c6d7277e1ef14f6fa02f3b73a0",
+      "bytes": 138816,
+      "catalogId": "plan-teksta-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/vidy-dialoga-6/f9757edfbf78c2a5.docx",
+      "filename": "Виды диалога (6 класс).docx",
+      "sha256": "f9757edfbf78c2a5c17fb3d3b14b976e3fd72296717c5eb29dbfb8300ad6e680",
+      "bytes": 4519293,
+      "catalogId": "vidy-dialoga-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/vidy-dialoga-6/11a3682b62c61648.docx",
+      "filename": "Конспект урока_ Виды диалога (6 класс).docx",
+      "sha256": "11a3682b62c61648236e20ce77a0f658ec01c93b564fb0ec7ced28140457690e",
+      "bytes": 11434,
+      "catalogId": "vidy-dialoga-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/zhargonizmy-6/c9d9c25df9bf652a.pptx",
+      "filename": "Жаргонизмы 6 класс.pptx",
+      "sha256": "c9d9c25df9bf652a4d2ed213dfbc428f11adca6c28ea4d3e1903780e227f2d46",
+      "bytes": 4714439,
+      "catalogId": "zhargonizmy-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksikologiya-praktika-6/28ba6ade5b754489.docx",
+      "filename": "Задания Лексикология Фразеологизмы6_klass_30_minut.docx",
+      "sha256": "28ba6ade5b754489bf31ad05f658c604b4a92aa979973a3ccaa25fa6a864f46f",
+      "bytes": 32396,
+      "catalogId": "leksikologiya-praktika-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Практические задания"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/word-keepers-6/1b4bfb17a698841d.docx",
+      "filename": "Игра_Лексика_Архаизмы_Историзмы_Неологизмы_6класс.docx",
+      "sha256": "1b4bfb17a698841d1a68cf9d92c51d54dc1eb709bcdf6da20f09fb9506ea08ff",
+      "bytes": 16212,
+      "catalogId": "word-keepers-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Практические задания"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/word-keepers-6/c9adc6b82f5b2cc6.html",
+      "filename": "Машина_времени_Лексика.html",
+      "sha256": "c9adc6b82f5b2cc6abc2b726356a0d34b3eec84a55b4762c6ab675f280973a8c",
+      "bytes": 24252,
+      "catalogId": "word-keepers-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Интерактивная игра"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/chislitelnoe-6/7961673ca3a47e97.pptx",
+      "filename": "Имя числительное как часть речи.pptx",
+      "sha256": "7961673ca3a47e97eba541669ab547ff6b3d457dfbf0b687d38fb60682451254",
+      "bytes": 4180515,
+      "catalogId": "chislitelnoe-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/slovoobrazovanie-6/894ac13dcee4d783.pptx",
+      "filename": "Книга словообразования · Русский язык, 6 класс.pptx",
+      "sha256": "894ac13dcee4d783425569be124a3c5efa7eba252bac7323c3fe29ec3a31985d",
+      "bytes": 14421675,
+      "catalogId": "slovoobrazovanie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/slovoobrazovanie-6/f316cfb6534ab8e0.docx",
+      "filename": "Конспект_Способы_словообразования_Виды_морфем_6_класс.docx",
+      "sha256": "f316cfb6534ab8e06f83227113d9e6a8ba9f8205dcf81af7f2a92222dda6bf6a",
+      "bytes": 37088,
+      "catalogId": "slovoobrazovanie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksika-kontrol-6/d1fbcfbc0a567012.docx",
+      "filename": "Контр раб Лексика_6_класс_Ключи_и_критерии.docx",
+      "sha256": "d1fbcfbc0a56701240c5a7435cd9be6df0b8044480cec236a2ef3c090798b015",
+      "bytes": 41133,
+      "catalogId": "leksika-kontrol-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksika-kontrol-6/4e3085fc7b3c2dee.docx",
+      "filename": "Контр_раб_Лексика_6_класс_4_варианта.docx",
+      "sha256": "4e3085fc7b3c2dee27fcd046c2b1d518584d162f5ace06dd08a24375c8ed391c",
+      "bytes": 52464,
+      "catalogId": "leksika-kontrol-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Контрольная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksika-aktiv-passiv-6/3fd88682f6d567b5.docx",
+      "filename": "Лексика пас и актив арх истор_6_класс.docx",
+      "sha256": "3fd88682f6d567b5664ee3e111428a1d774c892d3e6337a52f1742a421c8451f",
+      "bytes": 35323,
+      "catalogId": "leksika-aktiv-passiv-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksika-aktiv-passiv-6/d2e0f8d3febc807e.docx",
+      "filename": "Ответы_и_критерии_6класс_Лексика.docx",
+      "sha256": "d2e0f8d3febc807e4b2d2bd0701d891ec02609e2eb9b5133f85463c6a6463ad9",
+      "bytes": 31602,
+      "catalogId": "leksika-aktiv-passiv-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksika-aktiv-passiv-6/f98e72a83a3138a1.docx",
+      "filename": "Рабочий_лист_6класс_Лексика.docx",
+      "sha256": "f98e72a83a3138a1f0a34c5409ff90a1d103d6081ccd43426352024e088e86e2",
+      "bytes": 30894,
+      "catalogId": "leksika-aktiv-passiv-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Рабочий лист"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksika-rabochiy-list-6/568540c8d610dddb.docx",
+      "filename": "Лексика_6_класс_рабочий_лист.docx",
+      "sha256": "568540c8d610dddb2496e402009e4f0d9a4c757042cd12380129e316ddab5701",
+      "bytes": 41480,
+      "catalogId": "leksika-rabochiy-list-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Рабочий лист"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksika-rabochiy-list-6/55336693ed98a104.pdf",
+      "filename": "Тест Лексика 6 кл.pdf",
+      "sha256": "55336693ed98a104f6b747644a8dac1b8749458a8afa412f596b49267c53824b",
+      "bytes": 66465,
+      "catalogId": "leksika-rabochiy-list-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/leksikologiya-kultura-6/d000ebcef4cab495.docx",
+      "filename": "Лексикология_Культура_речи_6_класс.docx",
+      "sha256": "d000ebcef4cab495c042b23324b8d626655abe337843e165c6ecdffd42746d34",
+      "bytes": 46488,
+      "catalogId": "leksikologiya-kultura-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/morfemika-slovoobrazovanie-6/0670395c7e6644ee.docx",
+      "filename": "Морфемика_и_словообразование_6_класс.docx",
+      "sha256": "0670395c7e6644eec3806473630c3b14dec5104fda6633225802febfdd14ba36",
+      "bytes": 42851,
+      "catalogId": "morfemika-slovoobrazovanie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/morfemnyy-slovoobrazovatelnyy-analiz-6/4804f26b0f48c822.docx",
+      "filename": "Морфемный_и_словообразовательный_анализ.docx",
+      "sha256": "4804f26b0f48c8221eac1e8d0564f5ea2fd6241983f1b5fc6181d5e309c6c6fc",
+      "bytes": 40977,
+      "catalogId": "morfemnyy-slovoobrazovatelnyy-analiz-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/polnoglasie-6/87f5085c845a6fd7.pptx",
+      "filename": "Полногласие_12_слайдов_3D.pptx",
+      "sha256": "87f5085c845a6fd7dfbc180fab25f1d934215a0c06eccdc71bdc207a2eb3e724",
+      "bytes": 18129369,
+      "catalogId": "polnoglasie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/polnoglasie-6/bda29800f67a07ae.pptx",
+      "filename": "Полногласные_и_неполногласные_сочетания_6_класс.pptx",
+      "sha256": "bda29800f67a07ae0795f6a5364d56b46c7c141c00e7d859d29cf57f3a2445c6",
+      "bytes": 2007269,
+      "catalogId": "polnoglasie-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/gosudarstvennyy-yazyk-6/9c5679979e3bd7ab.pptx",
+      "filename": "Презентация - Русский язык.pptx",
+      "sha256": "9c5679979e3bd7ab23fb1884a602bd7112005926ce278c84f95fa0e95a833e44",
+      "bytes": 4795177,
+      "catalogId": "gosudarstvennyy-yazyk-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/tekst-raznovidnosti-6/f55a15de6d71a042.pdf",
+      "filename": "Русский язык - Текст и разновидности языка - вариант 1.pdf",
+      "sha256": "f55a15de6d71a042dd4bb4b4fee580ee88367e8ae24d9677163d04fae29f5a5b",
+      "bytes": 83633,
+      "catalogId": "tekst-raznovidnosti-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/tekst-raznovidnosti-6/399d77609d652fc7.pdf",
+      "filename": "Русский язык - Текст и разновидности языка - вариант 2.pdf",
+      "sha256": "399d77609d652fc7ea94fcfe766cbca2351453d79c4bd074a6d3d320c5103d15",
+      "bytes": 83286,
+      "catalogId": "tekst-raznovidnosti-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/tekst-raznovidnosti-6/0c5e80fd3efd842e.pdf",
+      "filename": "Русский язык - Текст и разновидности языка - ответы для учителя.pdf",
+      "sha256": "0c5e80fd3efd842e0192aa410df193200dc0d15bda107bbd09c8884a200554d5",
+      "bytes": 84908,
+      "catalogId": "tekst-raznovidnosti-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/analiz-teksta-6/a6d56b0c541725ab.pdf",
+      "filename": "Смысловой анализ текста Контрол тест .pdf",
+      "sha256": "a6d56b0c541725ab1ef3f2a2b214d21119ee8d746f45598c1b28f6a05f7c1e85",
+      "bytes": 48776,
+      "catalogId": "analiz-teksta-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/6/frazeologizmy-stilistika-6/6e716c7d9aff3b96.docx",
+      "filename": "Фразеологизмы стилист окрашенные 6_klass.docx",
+      "sha256": "6e716c7d9aff3b964bf3ac9294622a2d21a1a3c1de33573dc5bf81acd0740168",
+      "bytes": 42300,
+      "catalogId": "frazeologizmy-stilistika-6",
+      "grade": 6,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/5/plastov-leto-5/f29defc7d7125033.ppt",
+      "filename": "сочинение-описание по картине Пластова \"Летом\"\" (5 класс).ppt",
+      "sha256": "f29defc7d712503387d3dce3ebfaf15b1cb847c31f07d0a45bb6e04229931b3c",
+      "bytes": 1368576,
+      "catalogId": "plastov-leto-5",
+      "grade": 5,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/analiz-liriki-9/e2166d1eea345e55.docx",
+      "filename": "Анализ лирики 9 кл.docx",
+      "sha256": "e2166d1eea345e55adefbc772edfa87b1570a86a62742d9346ce42c6e9c60366",
+      "bytes": 37116,
+      "catalogId": "analiz-liriki-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/pushkin-zhizn-9/c5b49acaea959be3.pptx",
+      "filename": " 9 кл Пушкин жизнь  и творчество новаторство .pptx",
+      "sha256": "c5b49acaea959be30bd8e1fd882a15f9a19a40bcd0970b288eca22cdd9a0b5a8",
+      "bytes": 843135,
+      "catalogId": "pushkin-zhizn-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-igoreve-9/34402485b4de31da.docx",
+      "filename": " 9 класс_ Слово о полку Игореве.docx",
+      "sha256": "34402485b4de31da623166708e9601a19a6e7d790f7fb35c071eae72dbc4103b",
+      "bytes": 2527366,
+      "catalogId": "slovo-igoreve-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-igoreve-9/e6a5e00591a6eb1b.pdf",
+      "filename": "Презентация. Литература 9 класс. Урок 2. «Слово о полку Игореве» Литература Древней Руси История открытия «Слова о.pdf",
+      "sha256": "e6a5e00591a6eb1b734cd63af1322d2b12b4e5ea483cbc303c3e4a1b97bbbf92",
+      "bytes": 8380859,
+      "catalogId": "slovo-igoreve-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-igoreve-9/115e45940d11cb41.pdf",
+      "filename": "Презентация. Литература 9 класс. Урок 3. «Слово о полку Игореве» Центральные образы образ автора в «Слове о полку.pdf",
+      "sha256": "115e45940d11cb41442485ab05090747c781b0b0ef36c3daaf2d2def469077a3",
+      "bytes": 16729697,
+      "catalogId": "slovo-igoreve-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-igoreve-9/b68ec5538a4416cf.docx",
+      "filename": "ответы на вопросы к Слову....docx",
+      "sha256": "b68ec5538a4416cf2c0b36431cbab2a90ce83356c1fcd3fbd8fc23e963e3cf23",
+      "bytes": 19172,
+      "catalogId": "slovo-igoreve-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/lomonosov-oda-9/adff69f1bd3016b5.pdf",
+      "filename": "7cbd21442e483c3a4747ac829ded63ec3207e0579b2dfa21e86066dd59c993b4.pdf",
+      "sha256": "adff69f1bd3016b5cfc34bca0f6711cebbe2d3aa41ec45dc09ce9c28a0ab2649",
+      "bytes": 547065,
+      "catalogId": "lomonosov-oda-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Текст произведения"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/lomonosov-oda-9/b24c3217c81b466f.docx",
+      "filename": "9 класс М В Ломоносов Ода 1747 года.docx",
+      "sha256": "b24c3217c81b466f55262732c6425c97d4427347d369cade74ba7907a1dfc715",
+      "bytes": 5737966,
+      "catalogId": "lomonosov-oda-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/lomonosov-oda-9/4e9984e50060e395.png",
+      "filename": "Снимок экрана 2026-09-13 в 21.13.27.png",
+      "sha256": "4e9984e50060e3950b0c8dcafd7244e64798549414266e5ce07d2f9643dd812e",
+      "bytes": 797846,
+      "catalogId": "lomonosov-oda-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/lomonosov-oda-9/f01b0e2eaf763b51.png",
+      "filename": "Снимок экрана 2026-09-13 в 21.14.35.png",
+      "sha256": "f01b0e2eaf763b517b2d632051f5cf2bbb14cde529367ba8c21b77546c490d02",
+      "bytes": 759253,
+      "catalogId": "lomonosov-oda-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/lomonosov-oda-9/bb0a5cb2b94c0e68.png",
+      "filename": "Снимок экрана 2026-09-13 в 21.15.33.png",
+      "sha256": "bb0a5cb2b94c0e68fe1a7b3b0e740d5a2f0f932824b9ec0fbdbc8466cc748e9a",
+      "bytes": 1089915,
+      "catalogId": "lomonosov-oda-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/lomonosov-oda-9/24efab3a703edf71.png",
+      "filename": "Снимок экрана 2026-09-13 в 21.33.40.png",
+      "sha256": "24efab3a703edf71d56ed139822c1865036a36c07b7d1d6183894438dd04def8",
+      "bytes": 422430,
+      "catalogId": "lomonosov-oda-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/derzhavin-pamyatnik-9/b55c7e1ccb340f02.docx",
+      "filename": "9 кл Державин Памятник.docx",
+      "sha256": "b55c7e1ccb340f02f38363db3cd2ee2fb668d91b2722de86bf9800c59d014bc2",
+      "bytes": 24343,
+      "catalogId": "derzhavin-pamyatnik-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/derzhavin-pamyatnik-9/59deb84bdba58772.docx",
+      "filename": "Раб лист Державин 9 кл.docx",
+      "sha256": "59deb84bdba587721bef8cf178185a434898e2bcd6ed97b73710a775ee747e54",
+      "bytes": 16725,
+      "catalogId": "derzhavin-pamyatnik-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Рабочий лист"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/karamzin-9/4fdeb7fc895e2438.docx",
+      "filename": "9_класс_Сентиментализм_Карамзин.docx",
+      "sha256": "4fdeb7fc895e2438f26721cf500790f47ff3f853c2826d8e89da35e0ac5c367c",
+      "bytes": 35753,
+      "catalogId": "karamzin-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-iv-9/d00de1e537754e84.docx",
+      "filename": "Answers_Act4.docx",
+      "sha256": "d00de1e537754e84892cb4104b76b7cf6872f3d9317204265c386b1f16b8fc49",
+      "bytes": 38227,
+      "catalogId": "gore-uma-iv-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-iv-9/d7f75770bfa4b1d8.pptx",
+      "filename": "Gore_ot_uma_IV_final_13_slides.pptx",
+      "sha256": "d7f75770bfa4b1d88905d894b02ace59fb0b3d08ab12a1af0042baec0059c8bf",
+      "bytes": 8368435,
+      "catalogId": "gore-uma-iv-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-iv-9/dd5aebab8b2947ca.docx",
+      "filename": "Test_Gore_ot_uma_IV_15.docx",
+      "sha256": "dd5aebab8b2947ca4cd9ddf9691f6453cbcf0f6bcebf208f51d1729fc5854614",
+      "bytes": 39148,
+      "catalogId": "gore-uma-iv-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-i-ii-9/fbb716a26dff0cf4.pdf",
+      "filename": "Gore_ot_uma_15_slaidov.pdf",
+      "sha256": "fbb716a26dff0cf4d2b0ac99a902f881c1db01768a497a812463158601dc4a27",
+      "bytes": 2641252,
+      "catalogId": "gore-uma-i-ii-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-i-ii-9/ff123c0704f505b6.pptx",
+      "filename": "Горе от ума 1 и 2 действ.pptx",
+      "sha256": "ff123c0704f505b61d552ccc9ad0eeed29a2c6318594ff714eb42d06983dcd63",
+      "bytes": 1682796,
+      "catalogId": "gore-uma-i-ii-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-i-ii-9/b8d57a3fd4fa34bf.pdf",
+      "filename": "Ответы Горе от ума 1 и 2 действие.pdf",
+      "sha256": "b8d57a3fd4fa34bff417d358fcd406fb4ebd6ffaec0d0f45bbdd21030999be50",
+      "bytes": 53395,
+      "catalogId": "gore-uma-i-ii-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-i-ii-9/961018b03e875cb1.docx",
+      "filename": "Ответы_учителю_Горе_от_ума_I_II_вариант_1.docx",
+      "sha256": "961018b03e875cb113891c6d14a33e5e3306956fd9f11a9ce8b29594cfe88bb4",
+      "bytes": 32083,
+      "catalogId": "gore-uma-i-ii-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-i-ii-9/60330a88384edd3c.pdf",
+      "filename": "Тест Горе от ума 1и 2 действие.pdf",
+      "sha256": "60330a88384edd3cb99a939486160d9930eaf713f848f6c707f4bdbf98f54482",
+      "bytes": 51919,
+      "catalogId": "gore-uma-i-ii-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-i-ii-9/8d2dc991e1d119cf.docx",
+      "filename": "Тест_Горе_от_ума_I_II_вариант_1.docx",
+      "sha256": "8d2dc991e1d119cf63f520b2a58ef517603a2c9e2730d6310cde5e7d090c493b",
+      "bytes": 32358,
+      "catalogId": "gore-uma-i-ii-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/poety-pushkinskoy-epohi-9/171d45f3a2dfb3a9.pptx",
+      "filename": "Pushkinskaya_epoha_poety_REVISED_19_slides.pptx",
+      "sha256": "171d45f3a2dfb3a984086555bbeaa7cad5e6763c73f600b6bc45c5ed058437d7",
+      "bytes": 244655,
+      "catalogId": "poety-pushkinskoy-epohi-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/poety-pushkinskoy-epohi-9/6622be764a853849.pptx",
+      "filename": "Поэзия пушкинской эпохи.pptx",
+      "sha256": "6622be764a853849bb7f6c63f7a7d3a824cfccd6e77597386e02a5e0115730d6",
+      "bytes": 211471,
+      "catalogId": "poety-pushkinskoy-epohi-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/pushkin-mihaylovskoe-9/80e37a8dae262b9c.pptx",
+      "filename": "А. С. Пушкин. Лирика Михайловского периода.pptx",
+      "sha256": "80e37a8dae262b9c5f5aecd725b4269962326bc098f49efb7f432dd7bc92504e",
+      "bytes": 2317878,
+      "catalogId": "pushkin-mihaylovskoe-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/pushkin-lyubov-9/cd114046ba6bfd42.pptx",
+      "filename": "А. С. Пушкин. Любовная лирика .pptx",
+      "sha256": "cd114046ba6bfd42e9128935dbba059cf50b71f5ac21b51ad7ccd841abb3569f",
+      "bytes": 4119362,
+      "catalogId": "pushkin-lyubov-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/gore-uma-iii-9/25324cc432d5139f.pptx",
+      "filename": "Гое от ума 3 действие.pptx",
+      "sha256": "25324cc432d5139f5c538d5350ce9a1f09219b70bb6098dc482a98a23ccaacd4",
+      "bytes": 2197835,
+      "catalogId": "gore-uma-iii-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/literatura-vvedenie-9/08d4f9e00d0dfc3b.pdf",
+      "filename": "Литер 9 класс. Введение.pdf",
+      "sha256": "08d4f9e00d0dfc3b47c3f259ebe1c5cd7ec7e576c019a44bf26224df429e63a9",
+      "bytes": 11296935,
+      "catalogId": "literatura-vvedenie-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-sochinenie-9/a4d3e247e777668b.pdf",
+      "filename": "План-конспект. Литература 9 класс. Урок 5. Развитие речи Подготовка к домашнему сочинению по «Слову о полку Игореве».pdf",
+      "sha256": "a4d3e247e777668baff44b933d61fc7e03337abbd9d8b6287cdb9cacdc6d41a6",
+      "bytes": 274431,
+      "catalogId": "slovo-sochinenie-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-sochinenie-9/8a7fc3e7550358cd.pdf",
+      "filename": "Презентация. Литература 9 класс. Урок 5. Развитие речи Подготовка к домашнему сочинению по «Слову о полку Игореве».pdf",
+      "sha256": "8a7fc3e7550358cd89d627f2ce565b3f5b0d16f8c185600d852d800bd78301f3",
+      "bytes": 9089202,
+      "catalogId": "slovo-sochinenie-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-sochinenie-9/d87c9d759d3d4fbd.docx",
+      "filename": "📌 Итоговая структура для ученика.docx",
+      "sha256": "d87c9d759d3d4fbde6ff05fa7d02dcdf9c30d7df33408cd93cb831be898740db",
+      "bytes": 23716,
+      "catalogId": "slovo-sochinenie-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/pushkin-yuzhnaya-lirika-9/0b6d22addcd0e6b8.pptx",
+      "filename": "Пушкин Южная ссылка лирика.pptx",
+      "sha256": "0b6d22addcd0e6b8ce0459e467cbd953de7eda848e0f63d73499f9adb2663e9a",
+      "bytes": 2654430,
+      "catalogId": "pushkin-yuzhnaya-lirika-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/pushkin-poet-poeziya-9/a2aa6e6a9c97b123.pptx",
+      "filename": "Пушкин_Тема_поэта_и_поэзии.pptx",
+      "sha256": "a2aa6e6a9c97b12347c818716bbbbc607801c5083e5f8f7f21117c7f4d8f7e21",
+      "bytes": 3993360,
+      "catalogId": "pushkin-poet-poeziya-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-obrazy-video-9/59388673c618dcba.mp4",
+      "filename": "Видео. Литература 9 класс. Урок 3. «Слово о полку Игореве» Центральные образы образ автора в «Слове о полку Игореве».mp4",
+      "sha256": "59388673c618dcba3668ab404d6f05e047f96a829ac8f8b1824bf2a8cb88d4f4",
+      "bytes": 16380282,
+      "catalogId": "slovo-obrazy-video-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slovo-poetika-video-9/5cca5f923ba92cc6.mp4",
+      "filename": "Видео. Литература 9 класс. Урок 4. Поэтика «Слова о полку Игореве» Идейно-художественное значение «Слова о полку.mp4",
+      "sha256": "5cca5f923ba92cc6af33d4f1d4f37231dbb37f823c8fb6a60bd5af88752d39bf",
+      "bytes": 16931034,
+      "catalogId": "slovo-poetika-video-9",
+      "grade": 9,
+      "subject": "Литература",
+      "type": "Видеоурок"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/ssp-kontrol-9/5295e363f6019d16.docx",
+      "filename": "Ответы_и_критерии_ССП_9_класс.docx",
+      "sha256": "5295e363f6019d16703880d8d343f3124b619dd9aa68737a9a4d0ec5ef7f53e9",
+      "bytes": 41173,
+      "catalogId": "ssp-kontrol-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/ssp-kontrol-9/3746d21fac86a3d0.docx",
+      "filename": "Контрольная_ССП_9_класс_4_варианта.docx",
+      "sha256": "3746d21fac86a3d0c13aba57dcebbafcd6c116d5ba260e6c4ffc9a64d11596c5",
+      "bytes": 30539,
+      "catalogId": "ssp-kontrol-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Контрольная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/svyaz-predlozheniy-9/db76268deb48594c.docx",
+      "filename": "9 кл ПовторениеСредства связи в предложении и тексте.docx",
+      "sha256": "db76268deb48594c464e48825276630c54b24bafe5bdd0f3d86c673ec874c3d0",
+      "bytes": 5663400,
+      "catalogId": "svyaz-predlozheniy-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/tekst-proverochnaya-9/a1417d283af656df.docx",
+      "filename": "9 кл Проверочный тест — Текст как речевое произведение — 4 варианта.docx",
+      "sha256": "a1417d283af656df5d7c44d6ac3aca8646d8bde22c566240b3dd60c8e51834ec",
+      "bytes": 34495,
+      "catalogId": "tekst-proverochnaya-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Проверочная работа"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/tekst-proverochnaya-9/883e973bb183f8b9.docx",
+      "filename": "Ответы для учителя — Текст как речевое произведение.docx",
+      "sha256": "883e973bb183f8b9d4fa64dc459a5e6cb28424cb860307ebe292493c56d4a1ba",
+      "bytes": 40744,
+      "catalogId": "tekst-proverochnaya-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Ответы и критерии"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slavyanskie-yazyki-9/10674ba7db0d347e.docx",
+      "filename": "9 класс. Русский язык среди славянских языков.docx",
+      "sha256": "10674ba7db0d347e7fd3c04479020ec98aba117b5ed3d68989bfce09978d0c7a",
+      "bytes": 20209,
+      "catalogId": "slavyanskie-yazyki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/slavyanskie-yazyki-9/f8bd54a0048cd8ce.docx",
+      "filename": "9_класс_Русский_язык_и_славянские_языки.docx",
+      "sha256": "f8bd54a0048cd8ce341fabc62fbaa2c13def20200e6ed76ad7adde96cd1e997e",
+      "bytes": 32662,
+      "catalogId": "slavyanskie-yazyki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/rechevaya-deyatelnost-9/1bb3c309347ef98e.docx",
+      "filename": "9_класс_Виды_речевой_деятельности.docx",
+      "sha256": "1bb3c309347ef98ef9dbaf18c1073870cb1084c9d9c703e341d703f5e6629db5",
+      "bytes": 32754,
+      "catalogId": "rechevaya-deyatelnost-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/korni-pristavki-9/f601fa0207426fbc.docx",
+      "filename": "9_класс_Правописание_корней_и_приставок.docx",
+      "sha256": "f601fa0207426fbcdb5312077ee5ad2bd110cc865835c5cc885426a47bedf7dd",
+      "bytes": 29506,
+      "catalogId": "korni-pristavki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/tekst-9/e73122a5573dc8fa.docx",
+      "filename": "9_класс_Текст_как_речевое_произведение.docx",
+      "sha256": "e73122a5573dc8fab77be1e0b41252e66337a7ffbe202d8bc418eff0f8965df1",
+      "bytes": 32419,
+      "catalogId": "tekst-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/sobesedovanie-proekt-9/5093ab56a74500bb.jpeg",
+      "filename": "Итоговое собеседование 2027.jpeg",
+      "sha256": "5093ab56a74500bb6248f8212f167f2a54312e18ab97f1043440feef4f8daff9",
+      "bytes": 396776,
+      "catalogId": "sobesedovanie-proekt-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/sobesedovanie-proekt-9/7573b864c502d7e3.pptx",
+      "filename": "Итоговое_собеседование_2027.pptx",
+      "sha256": "7573b864c502d7e3670e83321d57bf8939321f472f9fa344f3e414510068a882",
+      "bytes": 1768286,
+      "catalogId": "sobesedovanie-proekt-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/sobesedovanie-proekt-9/7565a2519584d3d3.pdf",
+      "filename": "Протокол_собеседование_2027_с_памяткой.pdf",
+      "sha256": "7565a2519584d3d3f0173a784586f0c21746f0a988769d1946d3e32330723e4f",
+      "bytes": 84161,
+      "catalogId": "sobesedovanie-proekt-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Бланк оценивания"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/sobesedovanie-proekt-9/4e4316aff9f3a653.pdf",
+      "filename": "РУ-9_ДЕМО_итоговое_собеседование.pdf",
+      "sha256": "4e4316aff9f3a653387f2b6ff9891a1af6cbc88fc661dfc6ccf06ca383f15854",
+      "bytes": 1025639,
+      "catalogId": "sobesedovanie-proekt-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Демоверсия"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/oge-demo-proekt-9/1db946d4a90e897b.pdf",
+      "filename": "РУ-9 ОГЭ 2027_ДЕМО.pdf",
+      "sha256": "1db946d4a90e897b4c07dea14a7f7f529358462346ce1d6c1bdee4a2f41e23a2",
+      "bytes": 626078,
+      "catalogId": "oge-demo-proekt-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Демоверсия"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/natsionalnyy-yazyk-9/88f6037a2abac03f.pptx",
+      "filename": "Рус яз как нац язык русск народа.pptx",
+      "sha256": "88f6037a2abac03f6b3b5945f4f0b5ccc5600afb2d69b0b059f032aa0c3a02cc",
+      "bytes": 3147681,
+      "catalogId": "natsionalnyy-yazyk-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/mezhnatsionalnyy-yazyk-9/ebd8d090dfd34b4d.pptx",
+      "filename": "Рус яз как язык межнац общения.pptx",
+      "sha256": "ebd8d090dfd34b4d251a44d7930f9c5dc51cc3623da63b65d6a9fc1bbe1e45bd",
+      "bytes": 3343868,
+      "catalogId": "mezhnatsionalnyy-yazyk-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/ssp-praktikum-9/1d326e15e2020b4b.docx",
+      "filename": "ССП_Практикум_9_классdocx.docx",
+      "sha256": "1d326e15e2020b4ba2061b4214d813a01831c068f62c7d5cc7853a79b44f2cc0",
+      "bytes": 35581,
+      "catalogId": "ssp-praktikum-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Конспект урока"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/sochinenie-rassuzhdenie-9/72786f8470cd46a9.pptx",
+      "filename": "Соч рассужд. Практикум pptx.pptx",
+      "sha256": "72786f8470cd46a904c1a45ffeccbd68e72f05f7c11c8ccc5bd552fffd876769",
+      "bytes": 280219,
+      "catalogId": "sochinenie-rassuzhdenie-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Презентация"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/68ffc1d4154a6aa6.jpg",
+      "filename": "a1cd2edd8e85b50eb430e1b1c797b6f47b2b209b8cd773b286c9dfbd6639aef0.jpg",
+      "sha256": "68ffc1d4154a6aa6d223a52c6607132e76370f11c73faa9ce5bab17648c514fa",
+      "bytes": 387969,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/910fa309cfff8524.jpg",
+      "filename": "e027c7979ed4367f522f93e1973834d76fa7aad2b012ed61d51122edd6183f23.jpg",
+      "sha256": "910fa309cfff852472589e8870b695c15a86817682ea5dc1f25b1188bdbf6298",
+      "bytes": 487135,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/e479c6a1cf83fb41.png",
+      "filename": "Снимок экрана 2026-09-10 в 22.27.56.png",
+      "sha256": "e479c6a1cf83fb411f4b58af150a478ac71b7e109384491ee7b69f858994e7f8",
+      "bytes": 283980,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/dc67c0f96622c35f.webp",
+      "filename": "безуд гласная в корне.webp",
+      "sha256": "dc67c0f96622c35f0945106bc6ca8e19466d6b66364690815b2ae1941485187f",
+      "bytes": 101286,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/23f94d9c44215b8a.webp",
+      "filename": "закрепление суфф.webp",
+      "sha256": "23f94d9c44215b8ac0c3333523b47693f7346b544ddb25d728b7900640ecef52",
+      "bytes": 56564,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/725bbd6b7399bbc9.jpg",
+      "filename": "испоьзуй окно.jpg",
+      "sha256": "725bbd6b7399bbc9f9c9dfee5ddb2383a103d71c4dc7b26cd144d652e03417b9",
+      "bytes": 307743,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/e30e4daa45344fec.webp",
+      "filename": "краткая форма прил и прич.webp",
+      "sha256": "e30e4daa45344feca03d3327f4f6a690a982279dcdf87d87f3085ff758f8863e",
+      "bytes": 41192,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/3d0a92ca266621bb.jpg",
+      "filename": "н и нн.jpg",
+      "sha256": "3d0a92ca266621bbb49dacf5d1face64b611a977d6eb6aa155c7f25d90df2132",
+      "bytes": 606360,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/b15bcc1fd2d77a77.webp",
+      "filename": "приставки запомнить.webp",
+      "sha256": "b15bcc1fd2d77a77d2f769cd3a36dbd59138f3b294138b201168871b84f3f41f",
+      "bytes": 137702,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/8c825b6df378797b.jpg",
+      "filename": "суффикс глаг2.jpg",
+      "sha256": "8c825b6df378797bbe13411801325306b4a098e9a95cfc30b405e776d155f506",
+      "bytes": 391397,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/d77846105c398638.jpg",
+      "filename": "суффикс ова ева.jpg",
+      "sha256": "d77846105c3986387d4df63fe31eeadb24169546bf93a550fd9380321761f007",
+      "bytes": 400665,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/91fa1cd158a9c337.jpg",
+      "filename": "суффиксы глаголов.jpg",
+      "sha256": "91fa1cd158a9c33713e9d628dc82e2df0e4faa0316b5a423ddd959da77b0a80b",
+      "bytes": 323111,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    },
+    {
+      "path": "downloads/lessons/2026-2027/9/orfografiya-pamyatki-9/f3168b16a73ab8ff.jpg",
+      "filename": "суффиксы наречий.jpg",
+      "sha256": "f3168b16a73ab8ff5f11c14353207616470945062b44d139fc8db36a813f6a92",
+      "bytes": 392742,
+      "catalogId": "orfografiya-pamyatki-9",
+      "grade": 9,
+      "subject": "Русский язык",
+      "type": "Памятка"
+    }
+  ],
+  "previousRoutes": [
+    {
+      "id": "sud-nad-chatskim-9",
+      "url": "materials/sud-nad-chatskim-9/",
+      "downloads": []
+    },
+    {
+      "id": "ustny-rasskaz-5",
+      "url": "materials/ustny-rasskaz-5/",
+      "downloads": [
+        "materials/ustny-rasskaz-5/Ustny_Rasskaz_5_Teacher_Kit.zip"
+      ]
+    },
+    {
+      "id": "snowman-orthography-5",
+      "url": "games/snowman-orthography-5.html",
+      "downloads": [
+        "games/snowman-orthography-5.html"
+      ]
+    },
+    {
+      "id": "ice-gifts-24",
+      "url": "games/ice-gifts-24.html",
+      "downloads": [
+        "games/ice-gifts-24.html"
+      ]
+    },
+    {
+      "id": "mumu-usadba-5",
+      "url": "games/mumu-usadba-5.html",
+      "downloads": [
+        "games/mumu-usadba-5.html"
+      ]
+    },
+    {
+      "id": "word-keepers-6",
+      "url": "games/word-keepers-6.html",
+      "downloads": [
+        "downloads/word-keepers-6.zip"
+      ]
+    },
+    {
+      "id": "lexikon-keeper-5",
+      "url": "games/lexikon-keeper-5.html",
+      "downloads": [
+        "downloads/lexikon-offline.zip"
+      ]
+    },
+    {
+      "id": "slovoobrazovatelnaya-laboratoriya-6",
+      "url": "games/slovoobrazovatelnaya-laboratoriya-6.html",
+      "downloads": [
+        "games/slovoobrazovatelnaya-laboratoriya-6.html"
+      ]
+    },
+    {
+      "id": "night-before-christmas-5",
+      "url": "games/night-before-christmas-5.html",
+      "downloads": [
+        "games/night-before-christmas-5.html"
+      ]
+    },
+    {
+      "id": "bunny-game",
+      "url": "games/bunny-pushkin.html",
+      "downloads": [
+        "downloads/bunny-pushkin-6.zip"
+      ]
+    },
+    {
+      "id": "fairy-game",
+      "url": "games/bunny-fairy-tales.html",
+      "downloads": [
+        "downloads/pushkin-fairy-tales-5.zip"
+      ]
+    },
+    {
+      "id": "folklore-6",
+      "url": "games/folklore-6.html",
+      "downloads": [
+        "games/folklore-6.html"
+      ]
+    },
+    {
+      "id": "styles-6",
+      "url": "games/styles-6.html",
+      "downloads": [
+        "games/styles-6.html"
+      ]
+    },
+    {
+      "id": "syntax-detective-game",
+      "url": "games/syntax-detective-5.html",
+      "downloads": [
+        "games/syntax-detective-5.html"
+      ]
+    },
+    {
+      "id": "morfemika-game",
+      "url": "games/morfemika-5.html",
+      "downloads": [
+        "games/morfemika-5.html"
+      ]
+    },
+    {
+      "id": "oge",
+      "url": "oge-2027/",
+      "downloads": []
+    },
+    {
+      "id": "lexical-detective",
+      "url": "games/lexical-detective.html",
+      "downloads": [
+        "games/lexical-detective.html"
+      ]
+    },
+    {
+      "id": "ustny-plan",
+      "url": "materials/ustny-rasskaz-5/Plan_uroka.html",
+      "downloads": [
+        "materials/ustny-rasskaz-5/Plan_uroka_45_min_i_zadaniya.docx",
+        "materials/ustny-rasskaz-5/Plan_uroka.html"
+      ]
+    },
+    {
+      "id": "pushkin-memo",
+      "url": "downloads/pushkin-fairy-tales-5.pdf",
+      "downloads": [
+        "downloads/pushkin-fairy-tales-5.pdf"
+      ]
+    },
+    {
+      "id": "gogol-teacher",
+      "url": "games/night-before-christmas-5-teacher.html",
+      "downloads": [
+        "games/night-before-christmas-5-teacher.html",
+        "games/night-before-christmas-5-keys.html"
+      ]
+    },
+    {
+      "id": "frazeologizmy-oge",
+      "url": "oge-2027/trainers/frazeologizmy-01.html",
+      "downloads": [
+        "oge-2027/trainers/frazeologizmy-01.html"
+      ]
+    },
+    {
+      "id": "trainer-builder",
+      "url": "trainer-builder/",
+      "downloads": []
+    },
+    {
+      "id": "prompt-builder",
+      "url": "prompt-builder/",
+      "downloads": []
+    },
+    {
+      "id": "prompts",
+      "url": "index.html#prompts",
+      "downloads": []
+    },
+    {
+      "id": "trainer-demo",
+      "url": "assets/create-trainer-demo.mp4",
+      "downloads": [
+        "assets/create-trainer-demo.mp4"
+      ]
+    },
+    {
+      "id": "trainer-example",
+      "url": "examples/moy-trenazher.html",
+      "downloads": [
+        "examples/moy-trenazher.html"
+      ]
+    },
+    {
+      "id": "ryzhiy",
+      "url": "multuroki/#ryzhiy",
+      "downloads": [
+        "multuroki/media/ryzhiy.mp4",
+        "multuroki/worksheets/ryzhiy.html",
+        "multuroki/practice/ryzhiy.html"
+      ]
+    },
+    {
+      "id": "zamok",
+      "url": "multuroki/#zamok",
+      "downloads": [
+        "multuroki/media/zamok.mp4",
+        "multuroki/worksheets/zamok.html",
+        "multuroki/practice/zamok.html"
+      ]
+    },
+    {
+      "id": "spotlight-animals",
+      "url": "spotlight-2/animals.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-birthday",
+      "url": "spotlight-2/birthday.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-blends",
+      "url": "spotlight-2/blends.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-days",
+      "url": "spotlight-2/days.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-food-practice",
+      "url": "spotlight-2/food-practice.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-food",
+      "url": "spotlight-2/food.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-home",
+      "url": "spotlight-2/home.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-letters",
+      "url": "spotlight-2/letters.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-months",
+      "url": "spotlight-2/months.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-numbers-1-10",
+      "url": "spotlight-2/numbers-1-10.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-rooms",
+      "url": "spotlight-2/rooms.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-school",
+      "url": "spotlight-2/school.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-toys",
+      "url": "spotlight-2/toys.html",
+      "downloads": []
+    },
+    {
+      "id": "spotlight-yummy",
+      "url": "spotlight-2/yummy.html",
+      "downloads": []
+    },
+    {
+      "id": "vpr-5",
+      "url": "vpr/trainers/5.html",
+      "downloads": [
+        "vpr/trainers/5.html"
+      ]
+    },
+    {
+      "id": "vpr-6",
+      "url": "vpr/trainers/6.html",
+      "downloads": [
+        "vpr/trainers/6.html"
+      ]
+    },
+    {
+      "id": "vpr-7",
+      "url": "vpr/trainers/7.html",
+      "downloads": [
+        "vpr/trainers/7.html"
+      ]
+    },
+    {
+      "id": "vpr-8",
+      "url": "vpr/trainers/8.html",
+      "downloads": [
+        "vpr/trainers/8.html"
+      ]
+    }
+  ]
+}
