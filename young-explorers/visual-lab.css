@@ -1,0 +1,32 @@
+.vl{max-width:1040px;margin:auto;color:var(--text)}
+.vl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.vl-head p{max-width:58ch;margin:.35rem 0 1rem}
+.vl h2,.vl h3,.vl h4{line-height:1.2;margin:0 0 .6rem}
+.vl p{line-height:1.55}
+.vl-pick,.vl-steps,.vl-options{display:flex;flex-wrap:wrap;gap:.55rem}
+.vl-pick{margin:0 0 .9rem}
+.vl button,.vl-jump{min-height:44px;max-width:100%;white-space:normal;font-size:1rem;text-align:left;line-height:1.25}
+.vl button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--bg)}
+.vl-card{border:1px solid var(--edge);background:var(--card,var(--panel));border-radius:1.1rem;padding:clamp(.9rem,3vw,1.65rem)}
+.vl-card>p{margin:.25rem 0 1rem}
+.vl-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
+.vl-model{width:100%;height:auto;display:block;border-radius:.75rem}
+.vl-steps{margin-top:.65rem}
+.vl-reading,.vl-check,.vl-do{padding:1rem;border:1px solid var(--edge);border-radius:.8rem}
+.vl-reading strong{font-size:1.25rem;color:var(--mint)}
+.vl-reading p,.vl-check p,.vl-do p{margin:.4rem 0}
+.vl-reading small{font-size:.875rem;color:var(--muted)}
+.vl-check,.vl-do{margin-top:1rem}
+.vl-check .vl-feedback:empty{display:none}
+.vl-feedback{font-weight:650}
+.vl .vl-correct{outline:2px solid var(--mint);outline-offset:1px}
+.vl .vl-wrong{outline:2px solid #d88734;outline-offset:1px}
+.vl-starter{border-inline-start:3px solid var(--mint);padding-inline-start:.65rem}
+.vl-jump{display:block;color:var(--mint);margin:.1rem 0}
+.textbook-work>.vl-jump{grid-area:model;justify-self:start}
+.textbook-work:has(>.vl-jump){grid-template-areas:'tabs tabs' 'model model' 'task images' 'actions actions'}
+.lesson>.vl-jump{margin:0 18px 14px;max-width:calc(100% - 36px)}
+.vl-print{display:none}
+.vl button:focus-visible,.vl-jump:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:600px){.vl-layout{grid-template-columns:1fr}.vl button,.vl-jump{font-size:.94rem}.textbook-work:has(>.vl-jump){grid-template-areas:'tabs' 'model' 'task' 'images' 'actions'}}
+@media print{.vl button,.vl-jump,.vl-steps{display:none!important}.vl-print{display:block}.vl-card,.vl-reading,.vl-check,.vl-do{color:#111;background:white;box-shadow:none}.vl-reading strong{color:#111}}
