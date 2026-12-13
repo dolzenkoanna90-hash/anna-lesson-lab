@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080B17">
+  <meta name="description" content="Интерактивная экспедиция по природным зонам России: изучай, экспериментируй и проверяй знания. Окружающий мир, 4 класс.">
+  <title>Экспедиция по природным зонам России — 4 класс</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071b2c;--panel:#102d42;--edge:#31566a;--text:#eff9fb;--muted:#afcad6;--mint:#9ef5ce;--aqua:#62e6f0;--yellow:#ffd788;--coral:#ffae9b;--sky1:#69bacf;--sky2:#caedf0;--ground1:#44796e;--ground2:#2c584f}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 6% -8%,#1a5065 0,transparent 36%),radial-gradient(ellipse at 94% 8%,#143c55 0,transparent 42%),var(--bg);color:var(--text);line-height:1.45}
+    button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}button:disabled{opacity:.6;cursor:default}
+    .shell{max-width:1240px;margin:auto;padding:24px 24px 52px}.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:31px}.brand{font-size:17px;letter-spacing:.03em;font-weight:850;display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#c5ffe7;color:#0c3641;font-size:22px;box-shadow:0 7px 25px #0003}.pill{border:1px solid #527284;border-radius:100px;padding:8px 14px;color:#d8edef;background:#15394b;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:25px;align-items:center;margin-bottom:24px}.eyebrow{color:var(--mint);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:850;margin:0 0 11px}.hero h1{font-size:clamp(33px,4.8vw,67px);line-height:1.02;letter-spacing:-.055em;margin:0 0 14px;font-weight:950}.hero h1 em{font-style:normal;color:var(--mint)}.sub{font-size:16px;max-width:590px;color:#c4dae2;margin:0}.hero-art{position:relative;min-height:210px;display:flex;align-items:center;justify-content:center}.globe{width:214px;height:214px;border-radius:50%;border:1px solid #6db6b9;background:radial-gradient(circle at 29% 22%,#a4eff5 0 7%,#308aa4 8% 44%,#1e597b 72%);box-shadow:0 0 0 15px #9ef5ce0b,0 0 0 41px #9ef5ce08,0 18px 65px #0005;position:relative;overflow:hidden;transform:rotate(-14deg)}.continent{position:absolute;inset:27px 37px 29px 35px;background:#7fdfb8;clip-path:polygon(25% 0,51% 9%,70% 2%,86% 18%,96% 28%,81% 41%,92% 54%,67% 58%,57% 76%,39% 69%,36% 91%,15% 71%,22% 48%,3% 33%);opacity:.95}.orbit{position:absolute;border:2px dashed #8ae3d788;left:5%;width:90%;height:110px;border-radius:50%;transform:rotate(-25deg)}.orbit span{font-size:27px;position:absolute;right:15px;top:-16px}.stamp{position:absolute;right:10px;bottom:7px;transform:rotate(10deg);padding:9px 13px;border:1px solid #8fdec3;border-radius:12px;background:#0b3143eb;font-weight:850;color:var(--mint);font-size:13px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;background:#102d40a6;border:1px solid #315468;border-radius:19px;padding:7px;width:fit-content;margin-bottom:24px}.tab{border:0;background:transparent;color:#c4d8de;padding:13px 18px;border-radius:13px;font-weight:820;transition:background .2s}.tab[aria-selected=true]{background:var(--mint);color:#082c32;box-shadow:0 5px 20px #9ef5ce26}.tab:hover:not([aria-selected=true]){background:#254d60}.panel{display:none}.panel.active{display:block}.explorer{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px}.card{background:linear-gradient(145deg,#133449,#0d293b);border:1px solid #32586b;border-radius:23px;box-shadow:0 10px 30px #00121a35}.route-menu{padding:18px}.section-title{font-size:19px;font-weight:900;margin:0 0 5px;letter-spacing:-.02em}.overline{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--mint);font-weight:850}.hint{font-size:13px;color:#b3cdd7;margin:0 0 15px}.zones{display:grid;gap:8px}.zone-btn{border:1px solid #31576c;background:#12364a;color:#d3e8ed;text-align:left;display:flex;gap:12px;align-items:center;padding:11px 10px;border-radius:14px;font-size:14px;font-weight:780;transition:transform .15s,border-color .15s,background .15s}.zone-btn:hover{transform:translateX(3px);border-color:#78c9bc}.zone-btn.selected{border-color:var(--mint);background:#245a5d;color:white;box-shadow:inset 3px 0 var(--mint)}.zone-btn .dot{width:28px;height:28px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;background:#ffffff1a;font-size:17px}.zone-btn small{margin-left:auto;color:#a2c1c8;font-size:11px}
+    .main-col{min-width:0;display:grid;gap:18px}.scene-card{overflow:hidden}.scene-top{padding:17px 21px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.scene-label{font-size:12px;color:var(--mint);font-weight:850;letter-spacing:.1em;text-transform:uppercase}.scene-title{font-size:clamp(24px,3.5vw,35px);margin:2px 0 0;line-height:1.1;letter-spacing:-.03em}.scene-index{background:#1e4b5a;color:#c2f8e6;border-radius:100px;padding:7px 12px;font-size:12px;font-weight:850;white-space:nowrap}
+    .landscape{height:258px;position:relative;overflow:hidden;background:linear-gradient(to bottom,var(--sky1),var(--sky2));isolation:isolate;transition:background .45s}.sun{position:absolute;right:17%;top:22px;width:72px;height:72px;background:#fff4a8;border-radius:100%;box-shadow:0 0 0 14px #fff6be32,0 0 55px 20px #fff9d16b;transition:opacity .3s,transform .3s}.cloud{position:absolute;z-index:3;width:120px;height:31px;top:47px;left:20%;background:#f2fdffb8;border-radius:40px;filter:drop-shadow(0 10px 8px #214a5a25);animation:drift 11s ease-in-out infinite alternate}.cloud:before{content:"";position:absolute;width:55px;height:52px;background:inherit;border-radius:50%;left:25px;bottom:9px}.cloud:after{content:"";position:absolute;width:44px;height:39px;background:inherit;border-radius:50%;right:19px;bottom:8px}.cloud.two{left:auto;right:7%;top:91px;transform:scale(.65);animation-delay:-4s}.hill-back{position:absolute;inset:auto -10% -80px;height:180px;background:var(--ground1);border-radius:45% 55% 0 0/60% 65% 0 0;transform:rotate(-3deg);transition:background .4s}.hill-front{position:absolute;inset:auto -6% -135px;height:230px;background:var(--ground2);border-radius:65% 35% 0 0/62% 50% 0 0;transform:rotate(3deg);transition:background .4s}.landscape:after{content:"";position:absolute;bottom:0;left:0;right:0;height:27px;background:linear-gradient(transparent,#00101a29);z-index:5}.scene-icon{position:absolute;z-index:6;font-size:clamp(38px,7vw,64px);line-height:1;filter:drop-shadow(0 7px 3px #00232d44);animation:bob 4s ease-in-out infinite}.plant-a{left:10%;bottom:31px}.plant-b{left:27%;bottom:62px;animation-delay:-1s}.plant-c{left:72%;bottom:53px;animation-delay:-2s}.animal{right:18%;bottom:34px;font-size:clamp(50px,9vw,81px);animation-delay:-.5s}.rain{position:absolute;inset:0;pointer-events:none;z-index:7;opacity:0;background:repeating-linear-gradient(106deg,transparent 0 36px,#e5faffaa 37px 39px,transparent 40px 62px);background-size:155px 70px;animation:rainfall .42s linear infinite;transition:opacity .2s}.scene-footer{padding:15px 21px 17px;display:flex;gap:12px;align-items:center;color:#d1e6e7;font-size:13px}.scene-footer strong{color:var(--mint)}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fact{padding:17px 16px;background:#16394b;border:1px solid #31586a;border-radius:17px;min-height:133px}.fact .emoji{font-size:24px;margin-bottom:6px}.fact h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mint);margin:0 0 7px}.fact p{font-size:14px;margin:0;color:#edf9f9;line-height:1.45}.explain{padding:17px 20px;border:1px solid #3a686b;background:linear-gradient(90deg,#174953,#163b4a);border-radius:17px;display:flex;gap:12px;align-items:flex-start}.explain .em{font-size:25px}.explain strong{display:block;color:#b5ffe0;margin-bottom:4px}.explain p{margin:0;color:#d6eeef;font-size:14px}
+    .lab{padding:21px}.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px}.lab h2{font-size:21px;margin:0;letter-spacing:-.03em}.lab-badge{font-size:11px;color:#bee9ee;border:1px solid #477281;border-radius:100px;padding:7px 10px}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.slider-top{display:flex;justify-content:space-between;gap:7px;margin-bottom:8px}.slider-top span{font-size:13px;color:#d5e9eb;font-weight:800}.slider-top output{color:var(--mint);font-size:12px;font-weight:800}.slider-wrap input{width:100%;accent-color:#9ef5ce;cursor:pointer}.preset-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.preset{border:1px solid #5d8992;background:#204b59;color:#e9f8f7;padding:9px 12px;border-radius:12px;font-size:12px;font-weight:800}.preset:hover{background:#2a6270}.disclaimer{color:#a8c5ce;font-size:11px;margin:13px 0 0}
+    .mode-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 19px}.mode-head h2{font-size:clamp(29px,4vw,43px);margin:6px 0 6px;letter-spacing:-.05em;line-height:1.1}.mode-head p{color:var(--muted);margin:0}.progress-pill{border-radius:20px;padding:13px 17px;background:#163c4e;border:1px solid #426377;font-weight:900;color:var(--mint);white-space:nowrap}.quiz-card,.order-card{padding:clamp(21px,4vw,34px)}.track{height:9px;border-radius:30px;background:#295061;overflow:hidden;margin-bottom:22px}.track span{display:block;width:0;height:100%;border-radius:30px;background:linear-gradient(90deg,#6de3f1,#acffd1);transition:width .3s}.question-tag{color:var(--mint);text-transform:uppercase;font-size:12px;font-weight:850;letter-spacing:.15em}.question{font-size:clamp(23px,3vw,32px);font-weight:900;line-height:1.18;margin:9px 0 24px;max-width:760px;letter-spacing:-.035em}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.answer{min-height:64px;text-align:left;background:#1a4153;border:1px solid #436878;border-radius:15px;color:#eff7fa;padding:14px 17px;font-weight:780;transition:transform .12s,background .12s}.answer:not(:disabled):hover{transform:translateY(-2px);background:#255c68}.answer.correct{border-color:#a6f0c9;background:#1d6653}.answer.wrong{border-color:#ffad99;background:#713b44}.feedback{display:none;gap:10px;margin-top:18px;padding:15px 17px;border-radius:14px;background:#245366;color:#e9ffff}.feedback.show{display:flex}.feedback b{display:block;margin-bottom:3px}.feedback p{margin:0;font-size:14px}.actions{display:flex;justify-content:flex-end;margin-top:19px}.primary{border:0;border-radius:14px;background:var(--mint);color:#052d31;font-weight:950;padding:13px 21px;box-shadow:0 7px 16px #9ef5ce1a}.primary:hover{background:#c6ffe7}.primary[hidden],.feedback[hidden]{display:none}.result{text-align:center;padding:24px 10px}.result .medal{font-size:70px}.result h3{font-size:37px;letter-spacing:-.04em;margin:9px 0}.result p{color:#cae2e8;max-width:490px;margin:0 auto 22px}.result[hidden]{display:none}
+    .order-sub{font-size:15px;color:var(--muted);margin:0 0 20px}.slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-bottom:26px}.slot{min-height:112px;border:2px dashed #4c7282;border-radius:15px;padding:12px 5px;background:#18394d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}.slot .num{font-size:12px;color:#9fbdc9}.slot .symbol{font-size:24px}.slot .name{font-size:11px;line-height:1.15;font-weight:900;overflow-wrap:anywhere}.slot.filled{border-style:solid;border-color:#80e0c3;background:#215757}.choices{display:flex;flex-wrap:wrap;gap:10px}.choice{color:#effdf8;background:#235668;border:1px solid #649196;border-radius:12px;padding:12px 14px;font-weight:850;font-size:13px}.choice:hover{background:#2d6a71;transform:translateY(-2px)}.order-msg{min-height:28px;color:#b8e4e4;margin:19px 0 12px;font-weight:780;font-size:14px}.order-msg.error{color:#ffb5a6}.order-msg.success{color:#b8ffda}.secondary{border:1px solid #5f8594;border-radius:12px;background:#183e50;color:#ecfaf9;padding:11px 15px;font-weight:850}.secondary:hover{background:#24566a}.game-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    footer{border-top:1px solid #29485a;margin-top:35px;padding:18px 2px;color:#a7c2cb;display:flex;justify-content:space-between;gap:16px;font-size:12px}footer a{color:#a5f5d3}.hidden{display:none!important}
+    @keyframes bob{50%{transform:translateY(-6px)}}@keyframes drift{50%{margin-left:18px}}@keyframes rainfall{to{background-position:-20px 70px}}@media(max-width:900px){.hero{grid-template-columns:1fr auto}.hero-art{min-height:170px;width:175px}.globe{width:156px;height:156px}.continent{inset:24px 23px}.explorer{grid-template-columns:220px minmax(0,1fr)}.facts{grid-template-columns:1fr}.fact{min-height:unset;display:grid;grid-template-columns:34px 1fr;column-gap:9px;align-items:start}.fact .emoji{grid-row:span 2}.fact h3{margin-top:1px}.sliders{grid-template-columns:1fr}.slots{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:680px){.shell{padding:19px 14px 33px}.topline{margin-bottom:24px}.brand{font-size:14px}.logo{width:37px;height:37px}.hero{grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:43px}.sub{font-size:14px}.tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:16px}.tab{padding:12px 5px;font-size:12px}.explorer{display:block}.route-menu{margin-bottom:15px;padding:15px}.zones{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.zone-btn{flex:0 0 155px;scroll-snap-align:start;font-size:12px}.zone-btn small{display:none}.scene-top{padding:15px}.landscape{height:220px}.scene-footer{padding:13px 15px}.facts{grid-template-columns:1fr;gap:8px}.fact{padding:12px}.lab{padding:17px}.mode-head{align-items:flex-start}.progress-pill{padding:10px;font-size:12px}.answers{grid-template-columns:1fr}.slots{grid-template-columns:repeat(4,1fr)}.slot{min-height:97px}.slot .name{font-size:10px}footer{display:block}footer span{display:block;margin-bottom:7px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    /* Olga's palette: high-contrast projector theme and cream companion theme. */
+    :root{--bg:#080B17;--panel:#17182b;--edge:#4d396f;--text:#fff;--muted:#c8c7da;--mint:#00EBCB;--aqua:#F00090;--violet:#7335D6;color-scheme:dark}
+    body{background:radial-gradient(ellipse at 6% -8%,#3d165d 0,transparent 37%),radial-gradient(ellipse at 90% 5%,#103b52 0,transparent 43%),var(--bg)}
+    .brand .logo{background:#F00090;color:#fff;box-shadow:0 7px 25px #F0009044}.hero h1 em{color:#F00090}.eyebrow,.overline,.scene-label,.fact h3,.question-tag{color:#00EBCB}
+    .pill,.lab-badge,.scene-index,.progress-pill{background:#20172f;border-color:#674a87;color:#e3fff9}.card{background:linear-gradient(145deg,#19162d,#101627);border-color:#493763}.tabs{background:#191529;border-color:#4e396e}
+    .tab[aria-selected=true],.primary{background:#F00090;color:#fff;box-shadow:0 6px 22px #F0009033}.primary:hover{background:#ff30a6}.tab:hover:not([aria-selected=true]){background:#352449}
+    .zone-btn,.answer,.choice,.preset,.secondary{background:#211b39;border-color:#624876;color:#f6f3ff}.zone-btn:hover,.answer:not(:disabled):hover,.choice:hover,.preset:hover,.secondary:hover{background:#3a2659}.zone-btn.selected{background:#38204c;border-color:#F00090;box-shadow:inset 3px 0 #F00090}
+    .fact{background:#201b34;border-color:#4d3c6f}.explain{background:linear-gradient(90deg,#221f45,#152d3b);border-color:#5c4681}.explain strong{color:#00EBCB}.slider-wrap input{accent-color:#F00090}.slider-top output{color:#00EBCB;font-weight:950;font-size:20px}.feedback{background:#2a2852}.answer.correct{background:#18534d;border-color:#00EBCB}.answer.wrong{background:#632144;border-color:#F00090}.slot,.track{background:#251d3c}.slot.filled{background:#253f4a;border-color:#00EBCB}
+    .globe{background:radial-gradient(circle at 25% 23%,#cbbaff,#7335D6 30%,#2c194f 80%);border-color:#ad66f4}.continent{background:#00EBCB}.stamp{background:#22152ff2;border-color:#F00090;color:#fff}.orbit{border-color:#F0009080}
+    .header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.theme-toggle{background:#301d47;border:1px solid #81579a;color:white;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:900}.theme-toggle:hover{border-color:#F00090}
+    .solar-panel{margin-top:18px;border:1px solid #5a467f;border-radius:20px;overflow:hidden;background:#0a1224}.solar-label{padding:14px 16px 0;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#b5fff1;font-weight:900}.solar-panel canvas{display:block;width:100%;height:286px;touch-action:pan-y}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}.metric{border:1px solid #654d86;background:#17172c;border-radius:13px;padding:12px}.metric span{display:block;color:#c3d9e1;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.metric strong{font-size:clamp(22px,3vw,33px);color:#00EBCB;line-height:1.2;font-weight:950}.why-box{margin-top:12px;background:#271b40;border:1px solid #8151a5;border-left:4px solid #F00090;padding:14px 16px;border-radius:13px}.why-box strong{color:#fff;display:block;margin-bottom:5px}.why-box p{color:#e1dbec;font-size:14px;margin:0}.solar-disclaimer{margin-top:14px}.solar-disclaimer a{color:#00EBCB}
+    body[data-theme="light"]{color-scheme:light;background:radial-gradient(ellipse at 10% 0%,#ffe2f1 0,transparent 40%),#FFF8EF;color:#17141C;--text:#17141C;--muted:#615d69;--mint:#007b6a;--edge:#DDD5CB}
+    body[data-theme="light"] .card{background:#fff;border-color:#DDD5CB;box-shadow:0 10px 35px #47302d13}
+    body[data-theme="light"] .hero h1,body[data-theme="light"] .brand,body[data-theme="light"] .section-title,body[data-theme="light"] .scene-title,body[data-theme="light"] .mode-head h2,body[data-theme="light"] .question{color:#17141C}
+    body[data-theme="light"] .sub,body[data-theme="light"] .hint,body[data-theme="light"] .mode-head p,body[data-theme="light"] .scene-footer,body[data-theme="light"] footer{color:#655a64}
+    body[data-theme="light"] .tabs{background:#ffecf3;border-color:#ecc5d5}body[data-theme="light"] .tab{color:#49394b}body[data-theme="light"] .tab[aria-selected=true]{color:#fff}
+    body[data-theme="light"] .zone-btn,body[data-theme="light"] .answer,body[data-theme="light"] .choice,body[data-theme="light"] .preset,body[data-theme="light"] .secondary{background:#fff3f8;border-color:#e9bfd4;color:#2d2230}
+    body[data-theme="light"] .zone-btn:hover,body[data-theme="light"] .answer:not(:disabled):hover,body[data-theme="light"] .choice:hover,body[data-theme="light"] .preset:hover,body[data-theme="light"] .secondary:hover{background:#ffe4f0}
+    body[data-theme="light"] .zone-btn.selected{background:#ffe6f1;border-color:#F00090}body[data-theme="light"] .zone-btn small{color:#6c526b}
+    body[data-theme="light"] .fact{background:#fff9fc;border-color:#ebd5df}body[data-theme="light"] .fact p,body[data-theme="light"] .scene-footer,body[data-theme="light"] .slider-top span{color:#201b21}
+    body[data-theme="light"] .explain{background:#f1fff9;border-color:#a8dfd1}body[data-theme="light"] .explain strong{color:#116b60}body[data-theme="light"] .explain p{color:#2f4b45}
+    body[data-theme="light"] .pill,body[data-theme="light"] .lab-badge,body[data-theme="light"] .scene-index,body[data-theme="light"] .progress-pill{background:#fff;border-color:#ecc7d9;color:#7f2261}
+    body[data-theme="light"] .theme-toggle{background:#fff;color:#17141C;border-color:#F00090}body[data-theme="light"] .eyebrow,body[data-theme="light"] .overline,body[data-theme="light"] .question-tag,body[data-theme="light"] .scene-label{color:#a10062}
+    body[data-theme="light"] .feedback{background:#f2f2ff;color:#2c2441}body[data-theme="light"] .answer.correct{background:#d6f9ed;color:#123f37}body[data-theme="light"] .answer.wrong{background:#ffe3ee;color:#7e164d}
+    body[data-theme="light"] .track{background:#efdce8}body[data-theme="light"] .slot{background:#fff7fb;border-color:#d5b8c9;color:#302237}body[data-theme="light"] .slot.filled{background:#d6fff1;border-color:#00ad94}
+    body[data-theme="light"] .disclaimer,body[data-theme="light"] .order-sub,body[data-theme="light"] .order-msg{color:#675d6c}body[data-theme="light"] .result p{color:#665d6e}
+    body[data-theme="light"] .why-box{background:#fff0f7;border-color:#ebbbd3}body[data-theme="light"] .why-box strong{color:#17141C}body[data-theme="light"] .why-box p{color:#433346}
+    body[data-theme="light"] footer{border-color:#e5d4da}body[data-theme="light"] footer a{color:#a10062}
+    @media(max-width:680px){.topline{align-items:flex-start}.header-actions .pill{font-size:10px}.theme-toggle{font-size:11px;padding:8px 10px}.metrics{grid-template-columns:1fr 1fr}.solar-panel canvas{height:230px}.metric:last-child{grid-column:span 2}}
+    /* Illustrated explorer and real-photo specimen cards */
+    .visual-switch{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px 15px}.view-btn{border:1px solid #6d5480;color:#f4ecfa;background:#251b3c;padding:10px 13px;border-radius:12px;font-weight:850;font-size:13px}.view-btn[aria-pressed="true"]{background:#F00090;border-color:#F00090;color:white}.view-btn:hover{border-color:#F00090}.fact-action{text-align:left;color:inherit;cursor:pointer;font:inherit}.fact-action:hover{border-color:#F00090;transform:translateY(-2px)}
+    .gallery-pane{padding:12px 16px 18px}.gallery-pane[hidden],.landscape[hidden],.climate-visual[hidden]{display:none!important}.gallery-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.gallery-head h3{font-size:16px;margin:0}.gallery-head span{font-size:11px;color:#bfc4da}.species-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.specimen{overflow:hidden;border:1px solid #66527e;background:#211a31;color:white;text-align:left;border-radius:15px;padding:0;display:flex;flex-direction:column;min-width:0;transition:transform .15s,border-color .15s}.specimen:hover{transform:translateY(-3px);border-color:#F00090}.specimen img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#334055}.specimen-body{padding:10px;display:grid;gap:4px}.specimen strong{font-size:12px;line-height:1.22}.specimen small{font-size:10px;color:#b9c8d4}.specimen .rare{color:#ff79b7;font-weight:900}.photo-missing{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(130deg,#522451,#29576a);font-size:35px}
+    .climate-visual{padding:2px 16px 18px}.climate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.climate-item{background:#1a2541;border:1px solid #465179;border-radius:13px;padding:13px;display:grid;gap:6px}.climate-item .climate-icon{font-size:30px}.climate-item b{font-size:12px;color:#00EBCB;text-transform:uppercase}.climate-item p{font-size:13px;margin:0;color:#e5e7f4}.zone-extra{padding:12px 16px;background:#241a3d;border-top:1px solid #574271;color:#dcd9ee;font-size:13px}.zone-extra strong{color:#00EBCB}
+    .species-dialog{max-width:min(690px,94vw);width:100%;border:1px solid #8c6fa4;border-radius:23px;background:#171328;color:#fff;padding:0;box-shadow:0 24px 80px #0009}.species-dialog::backdrop{background:#060812d9}.species-dialog img{width:100%;height:min(48vh,360px);object-fit:cover;display:block}.dialog-body{padding:21px}.dialog-body h3{font-size:27px;margin:0 0 8px}.dialog-body p{font-size:16px;line-height:1.55}.dialog-credit{font-size:11px;color:#b8b5ce;overflow-wrap:anywhere}.dialog-credit a{color:#73ead8}.dialog-close{position:absolute;right:12px;top:12px;border:0;border-radius:50%;background:#121627dd;color:#fff;width:40px;height:40px;font-size:24px}
+    /* Interactive natural-zones map */
+    .map-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.7fr);gap:17px}.map-card,.map-info{padding:20px}.map-card svg{width:100%;height:auto;display:block;background:radial-gradient(ellipse at 55% 40%,#1b3450,#111326 70%);border:1px solid #39365e;border-radius:17px}.russia-shape{fill:#273f59;stroke:#92a8ba;stroke-width:1.5;stroke-linejoin:round}.russia-border{fill:none;stroke:#b2c9d8;stroke-width:1.7;pointer-events:none}.zone-area{stroke:#f7f7ff44;stroke-width:1;cursor:pointer;outline:none;transition:opacity .2s}.zone-area:hover,.zone-area:focus{opacity:1}.zone-area.selected{stroke:#fff;stroke-width:3;opacity:.92}.map-dot{cursor:pointer;outline:none}.map-dot circle{stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 5px #fff5)}.map-dot:hover circle,.map-dot:focus circle{stroke:#F00090;stroke-width:5}.map-dot.selected circle{stroke:#fff;stroke-width:4;filter:drop-shadow(0 0 9px #f00090)}.map-dot text{fill:#fff;font-size:13px;font-weight:900;paint-order:stroke;stroke:#0b1429;stroke-width:4px;pointer-events:none}.map-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.map-key{display:flex;gap:6px;align-items:center;border:1px solid #51486f;border-radius:999px;padding:6px 9px;background:#1f1a32;color:#e6e2f1;font-size:11px;font-weight:850;cursor:pointer}.map-key.selected{border-color:#F00090;box-shadow:0 0 0 1px #F0009055}.map-key i{width:12px;height:12px;border-radius:50%}.map-info h3{font-size:25px;line-height:1.1;margin:10px 0 13px}.map-info p{color:#c8c4dd;font-size:14px}.map-fact{background:#22203c;border:1px solid #50456c;padding:13px;border-radius:12px;margin:13px 0}.map-note{font-size:12px;color:#b7b2c5;margin-top:15px}
+    .quiz-settings{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.quiz-settings label{font-weight:850;font-size:13px}.quiz-settings select{background:#241a3b;border:1px solid #634f80;color:#fff;padding:10px 12px;border-radius:12px;min-width:230px}.review-btn{border:1px solid #F00090;color:#fff;background:#4e1e4b;border-radius:12px;padding:10px 13px;font-weight:850}.review-btn:disabled{opacity:.45}.question-category{color:#00EBCB;font-weight:850;font-size:12px;margin:6px 0}
+    body[data-theme="light"] .view-btn{background:#fff2f9;color:#3e2440;border-color:#e8c0d4}body[data-theme="light"] .view-btn[aria-pressed="true"]{background:#F00090;color:#fff}
+    body[data-theme="light"] .specimen{background:#fff;border-color:#e2ccd9;color:#17141C}body[data-theme="light"] .specimen small{color:#655b6a}body[data-theme="light"] .climate-item{background:#fff7fa;border-color:#e9d0df}body[data-theme="light"] .climate-item b{color:#b10070}body[data-theme="light"] .climate-item p{color:#2e2832}
+    body[data-theme="light"] .zone-extra{background:#fff4f8;border-color:#efd4e0;color:#453b4c}body[data-theme="light"] .zone-extra strong{color:#9c0064}
+    body[data-theme="light"] .map-card svg{background:radial-gradient(ellipse at 55% 40%,#e4f7fb,#e9e8f7)}body[data-theme="light"] .russia-shape{fill:#a9cdd9;stroke:#637f94}body[data-theme="light"] .map-key{background:#fff4f8;color:#34273c;border-color:#e8c5d6}body[data-theme="light"] .map-info p{color:#4f4558}body[data-theme="light"] .map-fact{background:#f3fff9;border-color:#c9e9df}body[data-theme="light"] .map-note{color:#71636f}body[data-theme="light"] .quiz-settings select{background:#fff;color:#2e2333;border-color:#e5bad1}body[data-theme="light"] .review-btn{background:#fff0f7;color:#9b005b}
+    @media(max-width:1000px){.species-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-layout{grid-template-columns:1fr}}
+    @media(max-width:680px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-switch{padding:8px 12px}.view-btn{font-size:12px;padding:9px}.gallery-pane{padding:10px}.species-grid{gap:8px}.specimen-body{padding:8px}.climate-grid{grid-template-columns:1fr}.map-card,.map-info{padding:13px}.map-dot text{font-size:15px}.quiz-settings select{min-width:100%;flex:1}.quiz-settings{align-items:stretch}.review-btn{width:100%}}
+    /* Large, legible labels for back-of-classroom viewing */
+    .species-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.specimen-body{padding:14px 13px 16px;gap:8px}
+    .specimen strong{font-size:clamp(16px,1.35vw,19px);line-height:1.3;font-weight:900;letter-spacing:-.015em}
+    .specimen small{font-size:12.5px;line-height:1.35;font-weight:700;color:#e2e3f1}
+    .specimen .rare{font-size:13px}.gallery-head h3{font-size:20px}.gallery-head span{font-size:13px}
+    .zone-btn{font-size:15px}.view-btn{font-size:14px}
+    /* Four photographic seasons, each a working selection control */
+    .climate-visual{padding:6px 16px 21px}
+    .season-intro{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:0 0 14px}
+    .season-intro h3{margin:0;font-size:20px;letter-spacing:-.02em}
+    .season-intro p{margin:0;color:#d8d1e6;font-size:13px;max-width:340px;text-align:right}
+    .season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+    .season-tile{min-width:0;position:relative;aspect-ratio:1.24;overflow:hidden;border:3px solid transparent;border-radius:17px;background:#294057;color:#fff;cursor:pointer;isolation:isolate;padding:0;text-align:left;transition:transform .16s,border-color .16s,box-shadow .16s}
+    .season-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+    .season-tile::after{content:'';position:absolute;inset:28% 0 0;background:linear-gradient(transparent,#080b22e8);pointer-events:none}
+    .season-tile b{position:absolute;z-index:1;left:12px;bottom:11px;font-size:clamp(16px,1.6vw,22px);line-height:1.1;text-shadow:0 2px 10px #000a}
+    .season-tile[aria-pressed=true]{border-color:#F00090;box-shadow:0 0 0 2px #fff8,0 8px 24px #F0009045}
+    .season-tile[aria-pressed=true]::before{content:'✓';position:absolute;z-index:2;top:9px;right:9px;background:#F00090;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:900}
+    .season-tile:hover img,.season-tile:focus-visible img{transform:scale(1.06)}
+    .season-tile:focus-visible{outline:3px solid #00EBCB;outline-offset:2px}
+    .season-feature{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px;border:1px solid #625279;border-radius:18px;background:#1b1b36;overflow:hidden}
+    .season-feature-photo{position:relative;min-height:360px;background:#223e53}
+    .season-feature-photo img{width:100%;height:100%;min-height:360px;display:block;object-fit:cover}
+    .season-stamp{position:absolute;left:15px;bottom:15px;border:1px solid #fff6;border-radius:13px;padding:10px 13px;background:#10182cce;color:#fff;font-weight:900;font-size:20px;text-shadow:0 1px 8px #0008}
+    .season-feature-body{padding:21px 21px 18px 3px}
+    .season-feature-body h4{font-size:23px;line-height:1.18;margin:0 0 10px}
+    .season-feature-body .season-summary{color:#e9e5f4;font-size:16px;line-height:1.5;margin:0 0 14px}
+    .season-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .season-fact{padding:12px;background:#2c2949;border:1px solid #655682;border-radius:13px;min-width:0}
+    .season-fact small{display:block;color:#80f9e3;text-transform:uppercase;letter-spacing:.04em;font-size:11px;font-weight:900;margin-bottom:6px}
+    .season-fact strong{display:block;font-size:17px;line-height:1.34;font-weight:800;overflow-wrap:break-word}
+    .season-fact.temperature strong{font-size:25px;color:#fff}
+    .season-footnote{margin:13px 0 0;color:#c4bfd7;font-size:12.5px;line-height:1.45}
+    .season-credit{font-size:11.5px;color:#c8bdd9;margin:10px 1px 0;overflow-wrap:anywhere}
+    .season-credit a{color:#8bf5e7;text-decoration:underline}
+    body[data-theme=light] .season-intro p{color:#594359}
+    body[data-theme=light] .season-feature{background:#fffafc;border-color:#ecd2e0}
+    body[data-theme=light] .season-feature-body .season-summary{color:#33283c}
+    body[data-theme=light] .season-fact{background:#ffedf5;border-color:#ead4e2;color:#241d2d}
+    body[data-theme=light] .season-fact small{color:#a20069}
+    body[data-theme=light] .season-fact.temperature strong{color:#201423}
+    body[data-theme=light] .season-footnote,body[data-theme=light] .season-credit{color:#665766}
+    body[data-theme=light] .season-credit a{color:#8d005d}
+    body[data-theme=light] .specimen small{color:#54465b}
+    @media(max-width:1100px){.season-feature{grid-template-columns:1fr}.season-feature-photo,.season-feature-photo img{min-height:285px;height:285px}.season-feature-body{padding:16px}}
+    @media(max-width:680px){.species-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.specimen strong{font-size:15px}.specimen small{font-size:12px}.season-intro{display:block}.season-intro h3{font-size:19px}.season-intro p{text-align:left;margin-top:6px}.season-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.season-tile{aspect-ratio:1.38}.season-tile b{font-size:17px}.season-feature-photo,.season-feature-photo img{height:238px;min-height:238px}.season-facts{gap:7px}.season-fact{padding:9px}.season-fact strong{font-size:14px}.season-fact.temperature strong{font-size:21px}.season-feature-body h4{font-size:21px}.season-feature-body .season-summary{font-size:15px}}
+  </style>
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="../club-icon.svg"><link rel="alternate icon" type="image/png" sizes="32x32" href="../favicon.png"><meta name="apple-mobile-web-app-title" content="Юные исследователи"></head>
+<body>
+  <div class="shell">
+    <header class="topline"><div class="brand"><span class="logo" aria-hidden="true">✦</span> КЛУБ ЮНЫХ ИССЛЕДОВАТЕЛЕЙ</div><div class="header-actions"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить светлую и тёмную тему">☀️ Светлая тема</button><span class="pill">Окружающий мир · 4 класс</span></div></header>
+    <div class="hero"><div><p class="eyebrow">Миссия 01 / Россия</p><h1>Большая <em>экспедиция</em><br>по природным зонам</h1><p class="sub">От ледяной Арктики до тёплого Чёрного моря. Исследуй природу, узнай её секреты и собери все звёзды знаний!</p></div><div class="hero-art" aria-hidden="true"><div class="orbit"><span>🧭</span></div><div class="globe"><div class="continent"></div></div><div class="stamp">7 ЗОН • 1 ПУТЕШЕСТВИЕ</div></div></div>
+    <nav class="tabs" role="tablist" aria-label="Режим тренажёра"><button class="tab" id="tab-explore" role="tab" aria-selected="true" aria-controls="explore">🔎 Исследуй</button><button class="tab" id="tab-map" role="tab" aria-selected="false" aria-controls="map">🗺️ Карта России</button><button class="tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="quiz">🧠 Викторина</button><button class="tab" id="tab-route" role="tab" aria-selected="false" aria-controls="route">🧩 Собери маршрут</button><button class="tab" id="tab-solar" role="tab" aria-selected="false" aria-controls="solar">☀️ Лаборатория солнечного света</button></nav>
+
+    <section id="explore" class="panel active" role="tabpanel" aria-labelledby="tab-explore">
+      <div class="explorer">
+        <aside class="route-menu card"><div class="overline">Путь с севера на юг ↓</div><h2 class="section-title">Остановки</h2><p class="hint">Выбери зону, чтобы узнать её особенности.</p><div class="zones" id="zoneList"></div></aside>
+        <div class="main-col">
+          <div class="scene-card card"><div class="scene-top"><div><div class="scene-label">Остановка экспедиции</div><h2 class="scene-title" id="zoneTitle">Арктические пустыни</h2></div><span class="scene-index" id="zoneIndex">01 / 07</span></div>
+            <div class="visual-switch" role="group" aria-label="Что посмотреть в природной зоне"><button class="view-btn" data-view="climate" aria-pressed="true">🌦️ Климат</button><button class="view-btn" data-view="animals" aria-pressed="false">🐾 Животные</button><button class="view-btn" data-view="plants" aria-pressed="false">🌿 Растения</button><button class="view-btn" data-view="rare" aria-pressed="false">🔴 Красная книга</button></div>
+            <div class="landscape" id="landscape" role="img" aria-label="Условный рисунок природной зоны"><div class="sun" id="sun"></div><div class="cloud"></div><div class="cloud two"></div><div class="hill-back"></div><div class="hill-front"></div><span class="scene-icon plant-a" id="plantA"></span><span class="scene-icon plant-b" id="plantB"></span><span class="scene-icon plant-c" id="plantC"></span><span class="scene-icon animal" id="animal"></span><div class="rain" id="rain"></div></div>
+            <div class="climate-visual" id="climateVisual"><div class="season-intro"><h3>📷 Четыре времени года</h3><p>Нажми на фото сезона — и узнай, что меняется в природе.</p></div><div id="seasonGrid" class="season-grid" role="group" aria-label="Выбери время года"></div><div class="season-feature" aria-live="polite"><div class="season-feature-photo"><img id="seasonHero" alt="Фотография природной зоны в выбранное время года"><span id="seasonStamp" class="season-stamp"></span></div><div class="season-feature-body"><h4 id="seasonTitle"></h4><p class="season-summary" id="seasonSummary"></p><div class="season-facts"><div class="season-fact temperature"><small>🌡️ Температура</small><strong id="seasonTemp"></strong></div><div class="season-fact"><small>💧 Влага и осадки</small><strong id="seasonWater"></strong></div><div class="season-fact"><small>🌿 Растения</small><strong id="seasonPlants"></strong></div><div class="season-fact"><small>🌤️ Что происходит</small><strong id="seasonLife"></strong></div></div><p class="season-footnote">Температура дана приблизительно для наглядности: она зависит от региона и погоды. Фотографии показывают характерные пейзажи; некоторые сняты в похожих природных ландшафтах за пределами России.</p></div></div><div class="season-credit" id="seasonCredit"></div></div>
+            <div class="gallery-pane" id="galleryPane" hidden><div class="gallery-head"><h3 id="galleryTitle">Фотогалерея</h3><span>📷 Реальные фотографии · нажми для подробностей</span></div><div class="species-grid" id="speciesGrid"></div></div>
+            <div class="scene-footer"><span>🧭</span><span id="caption">На самом севере — холод и лёд.</span></div><div class="zone-extra"><strong>✨ Интересный факт:</strong> <span id="interestingFact"></span></div>
+          </div>
+          <div class="facts"><button type="button" class="fact fact-action" data-fact-view="climate"><div class="emoji">🌤️</div><h3>Климат ↗</h3><p id="climate"></p></button><button type="button" class="fact fact-action" data-fact-view="plants"><div class="emoji">🌿</div><h3>Растения ↗</h3><p id="plants"></p></button><button type="button" class="fact fact-action" data-fact-view="animals"><div class="emoji">🐾</div><h3>Животные ↗</h3><p id="animals"></p></button></div>
+          <div class="explain" aria-live="polite"><span class="em">💡</span><div><strong>Запомни главное</strong><p id="takeaway"></p></div></div>
+          <section class="lab card" aria-label="Научная лаборатория освещения"><div class="lab-head"><h2>🔬 Лаборатория солнечного света</h2><span class="lab-badge">Canvas 2D · 3 параметра</span></div><p class="hint">Почему на севере холоднее? Узнай, как широта и время года влияют на высоту Солнца в солнечный полдень.</p><div class="sliders"><label class="slider-wrap"><div class="slider-top"><span>🧭 Широта</span><output id="latVal">78° с. ш.</output></div><input id="latRange" type="range" min="40" max="80" step="0.1" value="78"></label><label class="slider-wrap"><div class="slider-top"><span>📆 День года</span><output id="dayVal">21 июня</output></div><input id="dayRange" type="range" min="1" max="365" step="1" value="172"></label><label class="slider-wrap"><div class="slider-top"><span>☁️ Облачность</span><output id="cloudVal">20%</output></div><input id="cloudRange" type="range" min="0" max="100" step="1" value="20"></label></div><p class="overline" style="margin:17px 0 4px">Выбери место или особое явление</p><div class="preset-row"><button class="preset" data-preset="arctic">🌞 Лето в Арктике</button><button class="preset" data-preset="polarDay">☀️ Полярный день</button><button class="preset" data-preset="polarNight">🌌 Полярная ночь</button><button class="preset" data-preset="aurora">✨ Северное сияние</button><button class="preset" data-preset="taiga">🍂 Осень в тайге</button><button class="preset" data-preset="moscow">🏙️ Москва</button><button class="preset" data-preset="central">🌳 Средняя полоса</button><button class="preset" data-preset="khabarovsk">🌏 Хабаровск</button><button class="preset" data-preset="steppe">❄️ Зима в степи</button><button class="preset" data-preset="desert">🏜️ Прикаспий</button><button class="preset" data-preset="sochi">🌴 Сочи</button><button class="preset" id="resetSolar">↺ Сбросить</button></div><p id="phenomenonLabel" class="hint" style="margin-top:10px">Пример: северное лето</p>
+            <div class="solar-panel"><div class="solar-label">☀️ Модель Солнца в полдень</div><canvas id="solarCanvas" role="img" aria-label="Схема высоты Солнца над горизонтом и длины тени. Числовые результаты указаны под рисунком.">Ваш браузер не поддерживает Canvas. Используй числовые показатели под рисунком.</canvas><div class="metrics"><div class="metric"><span>Высота Солнца</span><strong id="angleVal">—</strong></div><div class="metric"><span>Относительный свет*</span><strong id="lightVal">—</strong></div><div class="metric"><span>Наклон земной оси</span><strong>23,44°</strong></div></div></div>
+            <div class="why-box" role="status" aria-live="polite"><strong>💡 Что произошло?</strong><p id="liveInsight">Измени ползунки, чтобы исследовать положение Солнца.</p></div>
+            <p class="disclaimer solar-disclaimer">* Относительный свет — учебный индекс от 0 до 100%, а не измеренная температура или реальная освещённость. Геометрия Солнца рассчитывается математически; ослабление света облаками показано условно. Природная зона зависит от многолетнего климата, а не от погоды в один день.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="solar" class="panel" role="tabpanel" aria-labelledby="tab-solar"><div class="mode-head"><div><div class="overline">Научный эксперимент</div><h2>Как Солнце освещает Землю?</h2><p>Выбирай широту, дату и облачность, наблюдай высоту Солнца и исследуй необычные явления.</p></div><div class="progress-pill">☀️ 3 параметра</div></div><div id="solarLabSlot"></div></section>
+
+    <section id="quiz" class="panel" role="tabpanel" aria-labelledby="tab-quiz"><div class="mode-head"><div><div class="overline">Банк из 70 вопросов</div><h2>Викторина исследователя</h2><p>По 10 вопросов на каждую зону. Ошибки сохраняются — их можно переответить!</p></div><div class="progress-pill" id="quizScore">⭐ 0 / 20</div></div><div class="quiz-card card"><div class="quiz-settings"><label for="quizMode">Выбери задания:</label><select id="quizMode"><option value="mixed">🎲 20 случайных вопросов</option><option value="all">🌍 Все 70 вопросов</option><option value="z0">🧊 Арктика · 10</option><option value="z1">🦌 Тундра · 10</option><option value="z2">🌲 Тайга · 10</option><option value="z3">🌳 Леса · 10</option><option value="z4">🌾 Степи · 10</option><option value="z5">🏜️ Пустыни · 10</option><option value="z6">🌴 Субтропики · 10</option><option value="mistakes">🔁 Только мои ошибки</option></select><button class="secondary" id="startQuiz">Начать выбранный тест</button><button class="review-btn" id="reviewMistakes" disabled>🔁 Мои ошибки: 0</button></div><div id="quizPlay"><div class="track"><span id="quizProgress"></span></div><div class="question-tag" id="questionTag">ВОПРОС 1 / 20</div><p class="question-category" id="questionCategory">Арктика</p><h3 class="question" id="question"></h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="actions"><button id="nextQuestion" class="primary" hidden>Следующий вопрос →</button></div></div><div class="result" id="quizResult" hidden><div class="medal" id="medal">🏆</div><h3 id="resultTitle"></h3><p id="resultText"></p><button class="primary" id="restartQuiz">Пройти ещё раз ↻</button> <button class="review-btn" id="resultReview" hidden>🔁 Переответить ошибки</button></div></div></section>
+
+    <section id="route" class="panel" role="tabpanel" aria-labelledby="tab-route"><div class="mode-head"><div><div class="overline">Географический вызов</div><h2>Собери маршрут</h2><p>Расставь основные природные зоны в правильной последовательности.</p></div><div class="progress-pill" id="routeScore">🧭 0 / 7</div></div><div class="order-card card"><p class="order-sub">Начни с самой северной зоны и двигайся на юг. Нажимай на подходящие карточки ниже.</p><div class="slots" id="slots" aria-live="polite"></div><div class="overline" style="margin-bottom:12px">Выбери следующую зону</div><div class="choices" id="choices"></div><p class="order-msg" id="orderMessage" role="status">Какую зону встретишь первой на севере?</p><div class="game-footer"><span class="hint" style="margin:0">В природе между зонами бывают переходные области.</span><button class="secondary" id="restartRoute">↻ Начать заново</button></div></div></section>
+
+    <section id="map" class="panel" role="tabpanel" aria-labelledby="tab-map"><div class="mode-head"><div><div class="overline">Путешествие по России</div><h2>Карта природных зон</h2><p>Нажимай цветные области, точки или названия зон — и узнавай интересные факты.</p></div><div class="progress-pill">🗺️ 7 остановок</div></div><div class="map-layout"><div class="map-card card"><svg id="russiaMap" viewBox="0 0 970 410" role="img" aria-label="Упрощённая карта России с семью интерактивными природными зонами"><defs><clipPath id="russiaClip"><path id="russiaClipShape" d=""></path></clipPath></defs><path class="russia-shape" id="russiaShape" d=""></path><g id="mapAreas" clip-path="url(#russiaClip)"></g><path class="russia-border" id="russiaBorder" d=""></path><g id="mapDots"></g></svg><div class="map-legend" id="mapLegend"></div><p class="map-note">Цветные области показывают зоны схематично, без точных границ. Лесостепь и горные пояса здесь упрощены; в действительности природные зоны не образуют ровных полос.</p></div><aside class="map-info card" aria-live="polite"><div class="overline">Выбранная зона</div><h3 id="mapTitle">Арктические пустыни</h3><p id="mapClimate"></p><div class="map-fact"><strong>✨ Интересный факт</strong><p id="mapFact"></p></div><p id="mapSpecies"></p><button class="primary" id="mapToExplore">Посмотреть животных и растения →</button></aside></div></section>
+
+    <footer><span>Создано для любознательных четвероклассников ✨</span><span>Узнать больше: <a href="https://resh.edu.ru/" target="_blank" rel="noopener noreferrer">Российская электронная школа</a> · <a href="https://oblakoz.ru/conspect/514846/Prirodnye%20zony%20Rossii" target="_blank" rel="noopener noreferrer">Природные зоны России</a></span></footer>
+  </div>
+  <dialog id="speciesDialog" class="species-dialog"><button id="closeSpeciesDialog" class="dialog-close" aria-label="Закрыть карточку">×</button><div id="speciesDetail"></div></dialog>
+  <script src="gallery-data.js"></script>
+  <script src="season-photos.js"></script>
+  <script src="russia-map.js"></script>
+  <script>
+    'use strict';
+    const zones = [
+      {name:'Арктические пустыни',short:'Арктика',icon:'🧊',color:'#b6eaf8',sky:['#5a99c0','#d5eefb'],land:['#ddeef1','#a5c5d0'],plants:'Мхи, лишайники и немного цветковых растений в защищённых местах.',animals:'Белый медведь, морж, тюлень, морские птицы.',climate:'Очень холодно. Много льда и снега; лето короткое и прохладное.',takeaway:'В Арктике растениям трудно расти: там мало тепла. Жизнь многих животных связана с морем.',caption:'Северные острова России: льды, снег и холодный океан.',art:['🧊','🧊','❄️','🐻‍❄️']},
+      {name:'Тундра',short:'Тундра',icon:'🦌',color:'#bdc4ef',sky:['#92b4d8','#d8e5e2'],land:['#899e98','#6b837b'],plants:'Ягель, мхи, карликовая берёза и полярная ива.',animals:'Северный олень, песец, лемминг, белая сова.',climate:'Долгая холодная зима, короткое прохладное лето. Почва часто многолетнемёрзлая.',takeaway:'Из-за холода и сильных ветров здесь почти нет высоких деревьев.',caption:'Тундра: низкие растения и бескрайние открытые пространства.',art:['🍃','🌱','🪨','🦌']},
+      {name:'Тайга',short:'Тайга',icon:'🌲',color:'#a7edd5',sky:['#64aab2','#c4e3c7'],land:['#53856e','#2c6554'],plants:'Хвойные деревья: ель, сосна, лиственница, кедровая сосна.',animals:'Бурый медведь, соболь, лось, белка, рысь.',climate:'Зима снежная и довольно долгая, лето обычно теплее, чем в тундре.',takeaway:'Тайга — огромная зона хвойных лесов. Хвоя помогает деревьям переносить холод.',caption:'Высокие хвойные деревья образуют густые леса.',art:['🌲','🌲','🌲','🐻']},
+      {name:'Смешанные и широколиственные леса',short:'Леса',icon:'🌳',color:'#a6f1a8',sky:['#71b9cf','#d3edbd'],land:['#70a86f','#43784b'],plants:'Дуб, клён, липа, берёза; в смешанных лесах встречаются и ели.',animals:'Кабан, лиса, косуля, ёж, множество птиц.',climate:'Теплее, чем в тайге; достаточно влаги для разнообразных деревьев.',takeaway:'Здесь растут лиственные и хвойные деревья. Осенью многие лиственные деревья сбрасывают листья.',caption:'Разные деревья, много кустарников, трав и лесных обитателей.',art:['🌳','🌲','🌳','🦊']},
+      {name:'Степи',short:'Степь',icon:'🌾',color:'#f9d78b',sky:['#6fb9df','#f3e5b9'],land:['#cba969','#9b884a'],plants:'Ковыль, типчак, полынь и другие засухоустойчивые травы.',animals:'Суслик, хомяк, степной орёл, сайгак.',climate:'Лето жаркое и нередко засушливое, зима холодная; лесов почти нет.',takeaway:'В степи преобладают травы. Многие растения приспособлены к недостатку влаги.',caption:'Широкие равнины и море трав — характерный вид степи.',art:['🌾','🌾','🌻','🐹']},
+      {name:'Полупустыни и пустыни',short:'Пустыни',icon:'🏜️',color:'#f0bd89',sky:['#73c0d9','#ffdfad'],land:['#dcab72','#bc8150'],plants:'Полынь, верблюжья колючка, джузгун — там, где им хватает влаги.',animals:'Тушканчик, ящерицы, сайгак и другие обитатели сухих мест.',climate:'Очень мало осадков. Лето часто жаркое, зимой может быть холодно.',takeaway:'Главная трудность — нехватка воды. Живые организмы умеют её экономить.',caption:'В России такие ландшафты встречаются в Прикаспии.',art:['🌿','🪨','🌾','🦎']},
+      {name:'Субтропики Черноморского побережья',short:'Субтропики',icon:'🌴',color:'#9de8ec',sky:['#61b5dc','#c7efeb'],land:['#6fb48c','#3c886e'],plants:'Самшит, магнолия, лавровишня, вечнозелёные кустарники.',animals:'Цикады, ящерицы, множество птиц; в море — дельфины.',climate:'Мягкая зима, тёплое лето и достаточно влаги на влажном Черноморском побережье.',takeaway:'На Черноморском побережье Кавказа тёплый влажный климат позволяет расти теплолюбивым растениям.',caption:'Тёплое море и буйная зелень у Кавказских гор.',art:['🌴','🌺','🌴','🦋']}
+    ];
+    const $ = id => document.getElementById(id);
+    // Move the existing laboratory into its own top-level tab without changing its controls.
+    $('solarLabSlot').appendChild(document.querySelector('#explore .lab'));
+    const shuffle = arr => {const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+    const safe = (s) => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    const state={zone:0,lat:78,day:172,cloud:20,aurora:false,presetLabel:'Лето в Арктике'};
+    const sampleLatitudes=[78,70,60,55,49,47,43]; // illustrative locations, not zone boundaries
+    const gallery=Array.isArray(window.NATURE_GALLERY)?window.NATURE_GALLERY:[];
+    const interestingFacts=[
+      'В полярных районах летом Солнце может не заходить за горизонт, а зимой — не подниматься над ним.',
+      'Из-за многолетней мерзлоты корни растений часто остаются близко к поверхности земли.',
+      'Лиственница — хвойное дерево, которое на зиму сбрасывает свои иголки.',
+      'В лесах Дальнего Востока России рядом встречаются растения северного и более тёплого происхождения.',
+      'В степях могут образовываться очень плодородные чернозёмные почвы.',
+      'В российских пустынях зима бывает холодной: пустыня не всегда означает круглогодичную жару.',
+      'Влажные субтропики в России занимают узкую полосу Черноморского побережья Кавказа.'
+    ];
+    const seasonLabels=[['🌸','Весна'],['☀️','Лето'],['🍁','Осень'],['❄️','Зима']];
+    // Each record: air-temperature illustration, water, vegetation, phenomenon, explanation.
+    // These deliberately broad ranges are not measurements or forecasts for individual localities.
+    const seasonalClimate=[
+      [
+        ['−20…−5 °C','Снег и морской лёд почти не тают.','Деревьев нет; мхи и лишайники ещё скрыты под снегом.','После полярной ночи возвращается солнечный свет.','Весна в Арктике очень холодная. День становится длиннее, но настоящего тепла ещё мало.'],
+        ['0…+7 °C','На берегу местами тает снег; льды остаются.','На свободной земле за короткое лето оживают мхи и цветы.','Наступает полярный день: Солнце может не заходить.','Лето короткое и прохладное. Солнечный свет есть даже ночью, но он не делает Арктику жаркой.'],
+        ['−10…+2 °C','Часто возвращаются снег, лёд и заморозки.','Невысокие растения прекращают рост; деревьев здесь нет.','Световой день быстро сокращается.','Осенью Арктика снова покрывается снегом. Земля быстро остывает, начинается долгая холодная часть года.'],
+        ['−20…−35 °C','Мороз, снег и морской лёд.','Растения находятся в состоянии покоя под снегом.','Полярная ночь: Солнце может совсем не появляться.','Зима суровая, ветреная и очень долгая. Жизнь многих животных связана с морем и льдами.']
+      ],[
+        ['−10…+5 °C','Тает верхний слой снега, но грунт долго остаётся мёрзлым.','Карликовые ивы и берёзы начинают пробуждаться.','Возвращаются перелётные птицы.','В тундре весна поздняя. Многолетняя мерзлота ограничивает глубину корней.'],
+        ['+5…+12 °C','Часты туманы, морось; вода плохо уходит в мёрзлый грунт.','Цветут низкие растения, созревают морошка и другие ягоды.','Много птиц и насекомых, день очень длинный.','Лето короткое. Осадков немного, но из-за слабого испарения тундра может быть очень влажной.'],
+        ['−5…+7 °C','Дожди сменяются мокрым снегом, появляются заморозки.','Карликовые кустарники краснеют и желтеют.','Птицы улетают на зимовку.','Осень быстро меняет тундру: яркие низкие кустарники вскоре скрывает снег.'],
+        ['−20…−35 °C','Долгий снежный покров, метели и сильные ветры.','Низкие растения зимуют под снегом; высоких деревьев нет.','Северные олени ищут корм под снегом.','Зимой тундра холодная и почти безлесная. В северной части бывает полярная ночь.']
+      ],[
+        ['−5…+12 °C','Снег тает, ручьи и реки полноводны.','На берёзах раскрываются почки, хвойные остаются зелёными.','Просыпаются медведи, прилетают птицы.','Весна в тайге начинается постепенно: снег может лежать даже тогда, когда в соседних местах уже тепло.'],
+        ['+15…+24 °C','Бывают дожди и грозы; много влажных участков.','Растут хвойные и травы, появляются ягоды и грибы.','Активны лесные животные и насекомые.','Летом в тайге достаточно тепла для активного роста леса, особенно на юге зоны.'],
+        ['−5…+12 °C','Часты прохладные дожди, затем мокрый снег.','Лиственница желтеет и сбрасывает хвою, ели остаются зелёными.','Животные делают запасы и готовятся к зиме.','Осенью тайга становится золотисто-зелёной: не все хвойные деревья одинаково переживают холода.'],
+        ['−15…−35 °C','Устойчивый снег, замёрзшие реки и озёра.','Ели и сосны сохраняют хвою; лиственница стоит без иголок.','Короткий день, следы животных на снегу.','Зима в тайге снежная и морозная. Снег защищает корни растений от самых сильных холодов.']
+      ],[
+        ['+3…+16 °C','Тает снег, идут весенние дожди.','Появляются листья у берёз, дубов и клёнов, цветут травы.','Возвращаются птицы и слышно пение.','Весной широколиственный лес светлый: листья ещё маленькие, и Солнце достигает земли.'],
+        ['+18…+27 °C','Дожди дают деревьям достаточно влаги.','Густая зелёная крона, цветы, ягоды и травы.','Много насекомых, птиц и лесных зверей.','Летом лес особенно зелёный. Листья используют солнечный свет для роста растений.'],
+        ['0…+15 °C','Прохладные дожди, туман, первые заморозки.','Листья желтеют и опадают; хвойные деревья остаются зелёными.','Созревают плоды, животные запасают корм.','Осенью деревья готовятся к зиме: сбрасывание листьев помогает пережить холод.'],
+        ['−10…+2 °C','Снег и морозы, на юге зоны бывают оттепели.','Лиственные деревья без листьев, ели и сосны зелёные.','Следы животных видны на снегу.','Зимний лес кажется тихим, но жизнь не останавливается: звери прячутся, ищут пищу или спят.']
+      ],[
+        ['+5…+20 °C','Талая вода и весенние дожди увлажняют почву.','Цветут тюльпаны и первые степные травы.','Птицы вьют гнёзда.','Весна — самое яркое время в степи: пока есть влага, растения быстро растут и цветут.'],
+        ['+23…+34 °C','Дожди редки, почва быстро высыхает.','Ковыль и другие травы желтеют, многие рано дают семена.','Животные часто прячутся от жары.','Степное лето жаркое и сухое. Открытое пространство почти не даёт тени от деревьев.'],
+        ['+3…+18 °C','Похолодание и небольшие осадки, частые ветры.','Травы высыхают, семена разносятся ветром.','Перелётные птицы собираются в стаи.','Осенью степь становится золотисто-бурой. Рост растений замедляется.'],
+        ['−15…+2 °C','Мороз, ветер; снег лежит неравномерно.','Травы засохли над землёй, их корни переживают холод.','Метель может переносить снег по равнине.','Степная зима нередко холодная, даже если летом здесь очень жарко.']
+      ],[
+        ['+8…+22 °C','Небольшие весенние дожди быстро испаряются.','На короткое время зеленеют травы и цветут дикие тюльпаны.','Пустынная природа ненадолго оживает.','Весной в Прикаспии заметно больше зелени: растения успевают вырасти до летней засухи.'],
+        ['+25…+38 °C','Очень мало дождей, сильное испарение.','Полынь и другие растения берегут воду; часть трав высыхает.','Многие животные активнее ночью.','Лето очень сухое и жаркое. Вода — главный ограничивающий фактор жизни.'],
+        ['+5…+20 °C','Осадки бывают, но влажности обычно мало.','Многие травы сухие, некоторые оживают после дождя.','Жара отступает, но пространства остаются открытыми.','Осенью полупустыня постепенно остывает. Количество влаги всё ещё невелико.'],
+        ['−10…+5 °C','Возможны мороз, ветер, снег и замерзание водоёмов.','Многие растения пережидают холод в состоянии покоя.','Снежный покров часто тонкий или прерывистый.','Российская пустыня зимой бывает холодной: пустыня означает прежде всего мало осадков, а не вечную жару.']
+      ],[
+        ['+12…+20 °C','Дожди питают почву и ручьи.','Цветут деревья и кустарники, распускаются новые листья.','Появляется много цветов и насекомых.','Весна у Чёрного моря наступает рано. Тепло и влага помогают растениям быстро расти.'],
+        ['+22…+30 °C','Влажный воздух, дожди и иногда грозы.','Пышная зелень, цветение многих садовых и лесных растений.','Тёплое море, длительный сезон роста.','Лето на побережье тёплое и влажное. В отличие от степей растения здесь редко страдают от общей нехватки влаги.'],
+        ['+12…+23 °C','Осенние дожди, морской воздух остаётся влажным.','Листопадные деревья меняют цвет, вечнозелёные остаются зелёными.','Созревают плоды, в лесах появляются грибы.','Осень здесь мягче, чем в средней полосе России. Зелень сохраняется долго.'],
+        ['+3…+12 °C','Чаще дождь, чем снег; в горах снега много.','Вечнозелёные кустарники и деревья сохраняют листья.','На побережье бывают оттепели и сильные ливни.','Зима у моря сравнительно мягкая. В горах намного холоднее и снежнее, чем на берегу.']
+      ]
+    ];
+    const seasonPhotos=Array.isArray(window.NATURE_SEASONS)?window.NATURE_SEASONS:[];
+    let seasonIndex=1;
+    function renderSeason(){
+      const info=seasonalClimate[state.zone][seasonIndex],photo=seasonPhotos[state.zone]?.[seasonIndex];
+      const selectedLabel=seasonLabels[seasonIndex][1];
+      $('seasonGrid').innerHTML=seasonLabels.map(([emoji,name],i)=>{
+        const p=seasonPhotos[state.zone]?.[i];
+        return `<button type="button" class="season-tile" data-season="${i}" aria-pressed="${i===seasonIndex}" aria-label="${name}: посмотреть фотографию и климат"><img loading="lazy" src="${safe(p?.photo||'')}" alt="${safe(zones[state.zone].short)}: ${name.toLowerCase()}"><b>${emoji} ${name}</b></button>`;
+      }).join('');
+      $('seasonGrid').querySelectorAll('[data-season]').forEach(b=>b.addEventListener('click',()=>{seasonIndex=+b.dataset.season;renderSeason()}));
+      const hero=$('seasonHero');
+      if(photo?.photo)hero.src=photo.photo;else hero.removeAttribute('src');
+      hero.alt='Природный пейзаж для темы «'+zones[state.zone].name+'», время года: '+selectedLabel.toLowerCase();
+      $('seasonStamp').textContent=seasonLabels[seasonIndex][0]+' '+selectedLabel;
+      $('seasonTitle').textContent=selectedLabel+' в зоне «'+zones[state.zone].short+'»';
+      $('seasonTemp').textContent=info[0];$('seasonWater').textContent=info[1];
+      $('seasonPlants').textContent=info[2];$('seasonLife').textContent=info[3];
+      $('seasonSummary').textContent=info[4];
+      $('seasonCredit').innerHTML=photo
+        ?'📷 Настоящая фотография природы для иллюстрации сезона · '+safe(photo.credit)+' · '+safe(photo.license)+' · <a href="'+safe(photo.source)+'" target="_blank" rel="noopener noreferrer">источник и лицензия</a>'
+        :'📷 Для этого времени года фотография временно недоступна.';
+    }
+    let visualMode='climate';
+    function setVisualMode(mode,scroll=false){
+      visualMode=mode;renderVisual();
+      if(scroll)$('zoneTitle').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function renderVisual(){
+      document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===visualMode)));
+      const climate=visualMode==='climate';
+      $('landscape').hidden=true;$('climateVisual').hidden=!climate;$('galleryPane').hidden=climate;
+      if(climate){renderSeason();return}
+      const rare=visualMode==='rare';
+      const current=gallery.filter(e=>e.zone===state.zone&&(rare?e.rare:!e.rare&&e.type===(visualMode==='animals'?'animal':'plant')));
+      $('galleryTitle').textContent=rare?'🔴 Красная книга: редкие виды':visualMode==='animals'?'🐾 Животные зоны':'🌿 Растения зоны';
+      $('speciesGrid').innerHTML=current.map(e=>`<button type="button" class="specimen" data-species="${safe(e.id)}" aria-label="Подробнее: ${safe(e.name)}">${e.photo?`<img loading="lazy" src="${safe(e.photo)}" alt="Фотография: ${safe(e.name)}">`:`<div class="photo-missing">${e.type==='animal'?'🐾':'🌿'}</div>`}<span class="specimen-body"><strong>${safe(e.name)}</strong><small>${rare?'<span class="rare">● Красная книга России</span>':'Нажми, чтобы узнать факт'}</small></span></button>`).join('');
+      $('speciesGrid').querySelectorAll('[data-species]').forEach(b=>b.addEventListener('click',()=>openSpecies(b.dataset.species)));
+    }
+    function openSpecies(id){
+      const e=gallery.find(x=>x.id===id);if(!e)return;
+      $('speciesDetail').innerHTML=`${e.photo?`<img src="${safe(e.photo)}" alt="${safe(e.name)}">`:`<div class="photo-missing">🌿</div>`}<div class="dialog-body">${e.rare?'<span class="badge rare">🔴 Красная книга России</span>':''}<h3>${safe(e.name)}</h3><p>${safe(e.fact)}</p>${e.photoPlace?`<p>${safe(e.photoPlace)}</p>`:}<div class="dialog-credit">Фото: ${safe(e.credit||'Wikimedia Commons')} · ${safe(e.license||'см. источник')} · <a href="${safe(e.creditUrl||'https://commons.wikimedia.org')}" target="_blank" rel="noopener noreferrer">источник и лицензия</a></div></div>`;
+      if($('speciesDialog').showModal)$('speciesDialog').showModal();else $('speciesDialog').setAttribute('open','');
+    }
+    $('closeSpeciesDialog').addEventListener('click',()=>$('speciesDialog').close());
+    $('speciesDialog').addEventListener('click',e=>{if(e.target===$('speciesDialog'))$('speciesDialog').close()});
+    document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setVisualMode(b.dataset.view)));
+    document.querySelectorAll('[data-fact-view]').forEach(b=>b.addEventListener('click',()=>setVisualMode(b.dataset.factView,true)));
+    const mapColors=['#b6eaf8','#bdc4ef','#45cda8','#a6d779','#f6d17d','#eda878','#F00090'];
+    const mapPoints=[
+      {lon:88,lat:79,label:'Арктика',dx:11,dy:-14},
+      {lon:107,lat:71,label:'Тундра',dx:10,dy:-13},
+      {lon:105,lat:60,label:'Тайга',dx:10,dy:-12},
+      {lon:38,lat:55,label:'Леса',dx:12,dy:-12},
+      {lon:58,lat:50,label:'Степи',dx:12,dy:-12},
+      {lon:48,lat:46,label:'Пустыни',dx:12,dy:20},
+      {lon:39,lat:43.7,label:'Субтропики',dx:11,dy:25}
+    ];
+    function mapProject(lon,lat){return [32+(lon-18)/174*890,30+(83-lat)/44*330]}
+    const zoneAreaPolygons=[
+      [[38,75],[50,81],[80,81],[112,79],[150,79],[180,78],[180,74],[110,75],[75,74],[38,73]],
+      [[30,71],[55,70],[80,73],[113,73],[150,72],[180,70],[180,64],[136,65],[100,66],[70,66],[30,67]],
+      [[29,64],[55,64],[80,66],[105,66],[137,65],[179,64],[179,53],[137,52],[111,54],[80,55],[50,56],[29,58]],
+      [[26,58],[42,59],[56,57],[65,55],[65,49],[47,49],[29,50]],
+      [[25,51],[44,51],[66,51],[84,53],[94,51],[83,45],[55,45],[25,46]],
+      [[43,49],[52,49],[57,46],[53,43],[43,44]],
+      [[36,45],[41,45],[42,42],[36,42]]
+    ];
+    function mapAreaPath(points){return 'M'+points.map(([lon,lat])=>mapProject(lon,lat).map(v=>v.toFixed(1)).join(',')).join('L')+'Z'}
+    function selectMapZone(i){state.zone=i;state.lat=sampleLatitudes[i];state.aurora=false;state.presetLabel='🧭 Ориентировочная широта: '+zones[i].short;renderZone();updateSolar('zone')}
+    function renderMap(){
+      $('russiaShape').setAttribute('d',window.RUSSIA_SHAPE||'');
+      $('russiaClipShape').setAttribute('d',window.RUSSIA_SHAPE||'');
+      $('russiaBorder').setAttribute('d',window.RUSSIA_SHAPE||'');
+      $('mapAreas').innerHTML=zoneAreaPolygons.map((p,i)=>`<path class="zone-area" data-map-zone="${i}" role="button" tabindex="0" aria-label="Область: ${safe(zones[i].name)}" d="${mapAreaPath(p)}" fill="${mapColors[i]}" fill-opacity=".54"></path>`).join('');
+      $('mapDots').innerHTML=mapPoints.map((p,i)=>{const [x,y]=mapProject(p.lon,p.lat);return `<g role="button" tabindex="0" data-map-zone="${i}" aria-label="${safe(zones[i].name)}" class="map-dot" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="11" fill="${mapColors[i]}"></circle><text x="${p.dx}" y="${p.dy}">${safe(p.label)}</text></g>`}).join('');
+      $('mapLegend').innerHTML=mapPoints.map((p,i)=>`<button type="button" class="map-key" data-map-zone="${i}"><i style="background:${mapColors[i]}"></i>${safe(p.label)}</button>`).join('');
+      document.querySelectorAll('[data-map-zone]').forEach(b=>{const activate=()=>selectMapZone(+b.dataset.mapZone);b.addEventListener('click',activate);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
+      renderMapInfo();
+    }
+    function renderMapInfo(){
+      if(!$('mapTitle'))return;
+      const z=zones[state.zone],selected=gallery.filter(e=>e.zone===state.zone&&!e.rare);
+      $('mapTitle').textContent=z.icon+' '+z.name;
+      $('mapClimate').textContent=z.climate;
+      $('mapFact').textContent=interestingFacts[state.zone];
+      $('mapSpecies').textContent='Примеры видов: '+selected.slice(0,3).map(e=>e.name).join(', ')+'.';
+      document.querySelectorAll('[data-map-zone]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.mapZone)===state.zone));
+    }
+    $('mapToExplore').addEventListener('click',()=>{activateTab('explore');setVisualMode('animals');$('zoneTitle').scrollIntoView({behavior:'smooth',block:'start'})});
+    const zoneMenu = zones.map((z,i)=>`<button class="zone-btn" data-zone="${i}" aria-pressed="false"><span class="dot">${z.icon}</span><span>${safe(z.short)}</span><small>${String(i+1).padStart(2,'0')}</small></button>`).join('');
+    $('zoneList').innerHTML=zoneMenu;
+    document.querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>selectMapZone(Number(b.dataset.zone))));
+    function renderZone(){
+      const z=zones[state.zone];
+      $('zoneTitle').textContent=z.name;$('zoneIndex').textContent=`${String(state.zone+1).padStart(2,'0')} / 07`;
+      $('climate').textContent=z.climate;$('plants').textContent=z.plants;$('animals').textContent=z.animals;
+      $('takeaway').textContent=z.takeaway;$('caption').textContent=z.caption;
+      document.querySelectorAll('[data-zone]').forEach((b,i)=>{const active=i===state.zone;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});
+      const land=$('landscape');
+      land.style.setProperty('--sky1',z.sky[0]);land.style.setProperty('--sky2',z.sky[1]);land.style.setProperty('--ground1',z.land[0]);land.style.setProperty('--ground2',z.land[1]);
+      [$('plantA'),$('plantB'),$('plantC'),$('animal')].forEach((node,i)=>node.textContent=z.art[i]);
+      land.setAttribute('aria-label',`Иллюстрация зоны «${z.name}»: ${z.caption}`);
+      $('interestingFact').textContent=interestingFacts[state.zone];
+      renderVisual();renderMapInfo();
+    }
+    // NOAA fractional-year approximation for solar declination at solar noon.
+    const rad = degrees=>degrees*Math.PI/180;
+    function declination(day){
+      const g=2*Math.PI*(day-1)/365;
+      return 0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+    }
+    function solarValues(){
+      const phi=rad(state.lat),delta=declination(state.day);
+      const sinAltitude=Math.sin(phi)*Math.sin(delta)+Math.cos(phi)*Math.cos(delta);
+      const altitude=Math.asin(Math.max(-1,Math.min(1,sinAltitude)))*180/Math.PI;
+      const midnight=Math.asin(Math.max(-1,Math.min(1,Math.sin(phi)*Math.sin(delta)-Math.cos(phi)*Math.cos(delta))))*180/Math.PI;
+      const ideal=Math.max(0,Math.sin(rad(altitude)));
+      // Clouds are a deliberately illustrative factor, not a meteorological forecast.
+      const lightIndex=100*ideal*(1-0.65*state.cloud/100);
+      return {altitude,midnight,lightIndex,ideal,declination:delta*180/Math.PI};
+    }
+    function dayLabel(day){
+      const date=new Date(Date.UTC(2025,0,day));
+      return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'}).format(date);
+    }
+    let solar={altitude:0,lightIndex:0,ideal:0,declination:0};
+    function updateSolar(reason='parameter'){
+      $('latRange').value=state.lat;$('dayRange').value=state.day;$('cloudRange').value=state.cloud;
+      $('latVal').textContent=`${Number(state.lat.toFixed(1))}° с. ш.`;$('dayVal').textContent=dayLabel(state.day);$('cloudVal').textContent=state.cloud+'%';
+      $('phenomenonLabel').textContent=state.presetLabel;
+      solar=solarValues();
+      const alt=solar.altitude;
+      $('angleVal').textContent=`${alt.toFixed(1).replace('.',',')}°`;
+      $('lightVal').textContent=`${Math.round(solar.lightIndex)}%`;
+      const status=alt<=0?'Даже в солнечный полдень Солнце ниже горизонта — полярная ночь.':solar.midnight>0?'Даже в полночь Солнце остаётся над горизонтом — полярный день.':alt<15?'Солнце стоит низко, а прямые лучи скользят вдоль поверхности.':alt<40?'Солнце поднялось над горизонтом, но лучи всё ещё падают довольно наклонно.':'Солнце стоит высоко; на горизонтальную поверхность попадает больше прямого света.';
+      const cloudText=alt<=0?'Облачность не изменяет прямой солнечный свет: Солнце сейчас не восходит.':state.cloud>65?'В модели облака заметно ослабляют солнечный свет.':state.cloud<20?'При небольшой облачности условный индекс света выше.':'Облачность частично ослабляет свет в учебной модели.';
+      const prompt=reason==='latitude'?'Ты изменил широту. ':reason==='day'?'Ты изменил день года. ':reason==='cloud'?'Ты изменил облачность. ':reason==='zone'?'Ты выбрал новую остановку экспедиции. ':'';
+      const auroraNote=state.aurora?' Северное сияние здесь показано как художественная анимация: настоящие сияния зависят от солнечной активности и состояния магнитосферы, их нельзя предсказать по этим трём ползункам.':'';
+      $('liveInsight').textContent=prompt+status+' '+cloudText+' Высота Солнца зависит от широты и времени года, а не от облачности. Это не прогноз температуры и не способ точно определить природную зону.'+auroraNote;
+      requestSolarDraw();
+    }
+    function userAdjust(key,value,reason){state[key]=value;state.aurora=false;state.presetLabel='🔬 Твой собственный эксперимент';updateSolar(reason)}
+    $('latRange').addEventListener('input',e=>userAdjust('lat',+e.target.value,'latitude'));
+    $('dayRange').addEventListener('input',e=>userAdjust('day',+e.target.value,'day'));
+    $('cloudRange').addEventListener('input',e=>userAdjust('cloud',+e.target.value,'cloud'));
+    const presets={
+      arctic:[0,78,172,10,false,'🌞 Лето в Арктике, примерно 78° с. ш.'],
+      polarDay:[0,78,172,0,false,'☀️ Полярный день: Солнце не заходит за горизонт'],
+      polarNight:[0,78,355,15,false,'🌌 Полярная ночь: Солнце не восходит'],
+      aurora:[1,70,355,0,true,'✨ Демонстрация северного сияния, не прогноз'],
+      taiga:[2,60,300,65,false,'🍂 Осень в тайге'],
+      moscow:[3,55.8,172,25,false,'🏙️ Москва, 21 июня (широта около 55,8°)'],
+      central:[3,55.5,80,35,false,'🌳 Средняя полоса России, весеннее равноденствие'],
+      khabarovsk:[3,48.5,172,20,false,'🌏 Хабаровск, 21 июня (широта около 48,5°)'],
+      steppe:[4,49,355,10,false,'❄️ Зима в степи'],
+      desert:[5,46.4,196,5,false,'🏜️ Северное Прикаспие, лето'],
+      sochi:[6,43.6,172,30,false,'🌴 Сочи, лето (широта около 43,6°)']
+    };
+    document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{[state.zone,state.lat,state.day,state.cloud,state.aurora,state.presetLabel]=presets[b.dataset.preset];renderZone();updateSolar('preset')}));
+    $('resetSolar').addEventListener('click',()=>{[state.zone,state.lat,state.day,state.cloud,state.aurora,state.presetLabel]=presets.arctic;renderZone();updateSolar('reset')});
+    const canvas=$('solarCanvas'),ctx=canvas.getContext&&canvas.getContext('2d');
+    const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let animationId=0;
+    function requestSolarDraw(){if(!ctx||animationId||document.hidden)return;animationId=requestAnimationFrame(frameSolar)}
+    function frameSolar(time){animationId=0;if(document.hidden||!ctx)return;drawSolar(time);if(!reducedMotion&&$('solar').classList.contains('active'))requestSolarDraw()}
+    function drawSolar(time){
+      const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(w<10||h<10)return;
+      const dpr=Math.min(2,window.devicePixelRatio||1),dw=Math.round(w*dpr),dh=Math.round(h*dpr);
+      if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw;canvas.height=dh}
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      const alt=solar.altitude,night=alt<=0,horizon=h*.77;
+      const sky=ctx.createLinearGradient(0,0,0,horizon);
+      if(night){sky.addColorStop(0,'#090c28');sky.addColorStop(1,'#292452')}
+      else{sky.addColorStop(0,'#145aa3');sky.addColorStop(1,alt<15?'#ef9c90':'#77cee6')}
+      ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon);
+      if(night){for(let i=0;i<42;i++){const x=(i*123.31)%w,y=(i*i*19.11)%(horizon-18);ctx.fillStyle=i%3===0?'#ffdbf5':'#bbd8ff';ctx.globalAlpha=.35+.55*(.5+.5*Math.sin(time/800+i));ctx.fillRect(x,y,1.5,1.5)}ctx.globalAlpha=1}
+      if(night&&state.aurora){
+        ctx.save();ctx.globalCompositeOperation='screen';
+        for(let band=0;band<5;band++){
+          const phase=time/1300+band*.7,base=horizon*(.19+band*.07);
+          ctx.beginPath();for(let x=0;x<=w+5;x+=5){const y=base+Math.sin(x/65+phase)*22+Math.sin(x/19-phase*.7)*8;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+          ctx.lineWidth=17+band*4;ctx.strokeStyle=band%2?'rgba(44,239,190,.24)':'rgba(167,93,249,.24)';ctx.shadowBlur=22;ctx.shadowColor=band%2?'#00EBCB':'#7335D6';ctx.stroke();
+        }ctx.restore();
+      }
+      const observerX=w*.14,range=Math.min(w*.66,h*.66),ar=rad(alt),sunX=observerX+range*Math.cos(Math.max(ar,-.22)),sunY=horizon-range*Math.sin(ar);
+      if(alt>0){
+        const glow=ctx.createRadialGradient(sunX,sunY,7,sunX,sunY,75);glow.addColorStop(0,'#ffeecb90');glow.addColorStop(1,'#ffeecb00');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(sunX,sunY,75,0,Math.PI*2);ctx.fill();
+        ctx.save();ctx.strokeStyle=`rgba(255,242,180,${.16+.34*(1-state.cloud/100)})`;ctx.lineWidth=2;ctx.setLineDash([10,8]);
+        for(let i=-2;i<=2;i++){const off=i*22;const sx=sunX+off*Math.sin(ar),sy=sunY+off*Math.cos(ar);ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-Math.cos(ar)*range*.67,sy+Math.sin(ar)*range*.67);ctx.stroke()}ctx.restore();
+        ctx.fillStyle='#fff3b3';ctx.beginPath();ctx.arc(sunX,sunY,18+(reducedMotion?0:Math.sin(time/600)*1.5),0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle='#00EBCB';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(observerX,horizon);ctx.lineTo(sunX,sunY);ctx.stroke();
+        ctx.beginPath();ctx.arc(observerX,horizon,38,-ar,0);ctx.stroke();
+      }
+      if(state.cloud>0){ctx.fillStyle=`rgba(235,239,255,${.1+.72*state.cloud/100})`;const cloudScale=Math.min(1.4,w/640);for(const [cx,cy,s] of [[.26,.23,1],[.69,.16,.75]]){const x=cx*w,y=cy*h,rr=36*s*cloudScale;ctx.beginPath();ctx.ellipse(x,y,rr*1.5,rr*.38,0,0,Math.PI*2);ctx.ellipse(x-rr*.5,y-rr*.25,rr*.65,rr*.55,0,0,Math.PI*2);ctx.ellipse(x+rr*.3,y-rr*.45,rr*.75,rr*.68,0,0,Math.PI*2);ctx.fill()}}
+      const ground=ctx.createLinearGradient(0,horizon,0,h);ground.addColorStop(0,'#224d52');ground.addColorStop(1,'#122c3a');ctx.fillStyle=ground;ctx.fillRect(0,horizon,w,h-horizon);ctx.strokeStyle='#f8fdff88';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,horizon);ctx.lineTo(w,horizon);ctx.stroke();
+      const poleX=w*.58,poleH=Math.min(52,h*.22);ctx.fillStyle='#f3f4fa';ctx.fillRect(poleX-3,horizon-poleH,6,poleH);
+      if(alt>0){const shadowLen=Math.min(poleH/Math.tan(rad(Math.max(alt,.1))),w*.5);ctx.strokeStyle='#04101d99';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(poleX,horizon+3);ctx.lineTo(poleX-shadowLen,horizon+3);ctx.stroke();ctx.lineCap='butt'}
+      ctx.font=`800 ${Math.max(13,Math.min(17,w/35))}px system-ui`;ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(state.aurora?'Северное сияние (демонстрация)':night?'Солнце ниже горизонта':solar.midnight>0?'Полярный день':`Высота Солнца: ${alt.toFixed(1).replace('.',',')}°`,16,22);
+      ctx.font='600 12px system-ui';ctx.fillStyle='#d2f9f1';ctx.fillText('ГОРИЗОНТ',Math.max(12,w-98),horizon-13);
+    }
+    if(window.ResizeObserver){new ResizeObserver(()=>requestSolarDraw()).observe(canvas)}
+    window.addEventListener('resize',requestSolarDraw);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestSolarDraw()});
+    function applyTheme(theme){document.body.dataset.theme=theme;$('themeToggle').textContent=theme==='light'?'🌙 Тёмная тема':'☀️ Светлая тема';$('themeToggle').setAttribute('aria-pressed',String(theme==='light'));try{localStorage.setItem('naturalZonesTheme',theme)}catch(_){}}
+    let preferred='dark';try{if(localStorage.getItem('naturalZonesTheme')==='light')preferred='light'}catch(_){}applyTheme(preferred);
+    $('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='light'?'dark':'light'));
+    function activateTab(id){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.id==='tab-'+id)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));if(id==='solar')requestSolarDraw();if(window.innerWidth<680)document.querySelector('.tabs').scrollIntoView({block:'start',behavior:'smooth'})}
+    document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>activateTab(b.id.replace('tab-',''))));
+
+    const questions=[
+      {q:'Где растут ягель и карликовая берёза?',a:'Тундра',choices:['Тундра','Степь','Тайга','Субтропики'],why:'В тундре холодно и ветрено, поэтому здесь растут низкие растения: ягель и карликовая берёза.'},
+      {q:'Какая зона покрыта обширными хвойными лесами?',a:'Тайга',choices:['Степь','Тайга','Арктические пустыни','Пустыни'],why:'Ель, сосна и лиственница — типичные хвойные деревья тайги.'},
+      {q:'Где можно встретить белого медведя и моржа?',a:'Арктические пустыни',choices:['Арктические пустыни','Смешанные леса','Степь','Субтропики'],why:'Белый медведь и морж связаны с природой Арктики и её морями.'},
+      {q:'Ковыль и типчак — растения какой зоны?',a:'Степи',choices:['Тундра','Тайга','Степи','Арктические пустыни'],why:'В степях преобладают травы. Ковыль и типчак хорошо известны как степные растения.'},
+      {q:'Почему в тундре почти нет высоких деревьев?',a:'Из-за холода, ветра и мерзлоты',choices:['Из-за холода, ветра и мерзлоты','Из-за частых пожаров летом','Потому что там слишком жарко','Потому что нет солнечного света весь год'],why:'Многолетняя мерзлота, холод и ветер затрудняют рост корней и высоких деревьев.'},
+      {q:'Где главная трудность для растений — недостаток воды?',a:'В полупустынях и пустынях',choices:['В тайге','В полупустынях и пустынях','В смешанных лесах','Во влажных субтропиках'],why:'В засушливых местах выпадает мало осадков, и растения приспособлены экономить воду.'},
+      {q:'Какая природная зона расположена севернее тайги?',a:'Тундра',choices:['Субтропики','Степи','Тундра','Широколиственные леса'],why:'На упрощённой схеме с севера на юг тундра сменяется лесной зоной, в том числе тайгой.'},
+      {q:'Где растут дуб, клён и липа?',a:'В смешанных и широколиственных лесах',choices:['В арктических пустынях','В смешанных и широколиственных лесах','В тундре','В пустынях'],why:'Дуб, клён и липа — широколиственные деревья.'},
+      {q:'Какое животное особенно характерно для тундры?',a:'Северный олень',choices:['Северный олень','Кабан','Дельфин','Тушканчик'],why:'Северный олень кормится в том числе лишайниками и хорошо приспособлен к жизни в тундре.'},
+      {q:'Какое утверждение верное?',a:'В степи преобладают травы',choices:['В степи преобладают травы','В Арктике растут дубовые леса','В пустынях постоянно идут дожди','В тундре круглый год жарко'],why:'Степь — преимущественно открытая травянистая природная зона.'},
+      {q:'Где в России есть влажные субтропики?',a:'На Черноморском побережье Кавказа',choices:['На острове Врангеля','На Черноморском побережье Кавказа','На Таймыре','На севере Якутии'],why:'Влажные субтропики России встречаются на части Черноморского побережья Кавказа.'},
+      {q:'Что в целом влияет на смену природных зон?',a:'Климат: тепло и влага',choices:['Только число жителей','Климат: тепло и влага','Название города','Часовой пояс'],why:'Важнейшие факторы — количество тепла и влаги; от них зависят почвы, растения и животные.'},
+      {q:'Какая зона в упрощённом путешествии идёт после лесов?',a:'Степи',choices:['Арктические пустыни','Тундра','Степи','Тайга'],why:'Если двигаться в целом с севера на юг по равнинам, южнее лесной зоны находятся лесостепь и степь.'},
+      {q:'Кто часто живёт в норах в степи?',a:'Суслик',choices:['Морж','Суслик','Белый медведь','Тюлень'],why:'Суслики роют норы на открытых степных пространствах.'},
+      {q:'Какое растение относится к хвойным?',a:'Лиственница',choices:['Ковыль','Лиственница','Полынь','Карликовая берёза'],why:'Лиственница относится к хвойным деревьям, хотя сбрасывает хвою на зиму.'}
+    ];
+    // Ten questions for each of seven natural zones. Species clues come from the illustrated cards.
+    questions.length=0;
+    const climateAnswers=[
+      'Сильный холод, льды и короткое лето',
+      'Долгая холодная зима, мерзлота, короткое лето',
+      'Снежная зима, хвойные леса',
+      'Умеренно тёплое лето, достаточно влаги для леса',
+      'Жаркое засушливое лето, холодная зима',
+      'Крайне мало осадков, сухое лето',
+      'Мягкая влажная зима, тёплое лето'
+    ];
+    const featureAnswers=[
+      'Полярный день и полярная ночь',
+      'Низкорослые растения и многолетняя мерзлота',
+      'Огромные пространства хвойных деревьев',
+      'Дубы, липы, клёны и смешанные леса',
+      'Обширные равнины с ковылём и другими травами',
+      'Засухоустойчивые растения и малое количество воды',
+      'Узкая тёплая полоса у Чёрного моря'
+    ];
+    const quizChoices=(right,others)=>{
+      const distinct=[...new Set(others.filter(v=>v!==right))];
+      return [right,...shuffle(distinct).slice(0,3)];
+    };
+    zones.forEach((z,i)=>{
+      const common=gallery.filter(e=>e.zone===i&&!e.rare);
+      const rareItems=gallery.filter(e=>e.zone===i&&e.rare);
+      common.forEach((item,k)=>{
+        const typeName=item.type==='animal'?'животное':'растение';
+        const others=gallery.filter(e=>e.type===item.type&&!e.rare&&e.zone!==i).map(e=>e.name);
+        questions.push({
+          id:'z'+i+'-species-'+k,zone:i,
+          q:'Какое '+typeName+' узнаешь по подсказке: «'+item.fact+'»?',
+          a:item.name,choices:quizChoices(item.name,others),
+          why:item.name+' — '+item.fact+' В экспедиции мы встречаем этот вид в зоне «'+z.name+'».'
+        });
+      });
+      rareItems.forEach((item,k)=>{
+        const typeName=item.type==='animal'?'животных':'растений';
+        const others=gallery.filter(e=>e.type===item.type&&e.rare&&e.zone!==i).map(e=>e.name);
+        questions.push({
+          id:'z'+i+'-rare-'+k,zone:i,
+          q:'Кто из краснокнижных '+typeName+' представлен на остановке «'+z.name+'»?',
+          a:item.name,choices:quizChoices(item.name,others),
+          why:item.fact+' В этом тренажёре мы изучаем его среди редких видов зоны.'
+        });
+      });
+      questions.push({
+        id:'z'+i+'-climate',zone:i,
+        q:'Какое описание климата подходит для зоны «'+z.name+'»?',
+        a:climateAnswers[i],choices:quizChoices(climateAnswers[i],climateAnswers),
+        why:z.climate
+      });
+      questions.push({
+        id:'z'+i+'-feature',zone:i,
+        q:'Какая особенность характерна для зоны «'+z.name+'»?',
+        a:featureAnswers[i],choices:quizChoices(featureAnswers[i],featureAnswers),
+        why:z.takeaway
+      });
+    });
+    let quizSet=[],qIndex=0,qScore=0,answered=false;
+    const questionById=new Map(questions.map(q=>[q.id,q]));
+    let mistakes=new Set();
+    try{
+      const saved=JSON.parse(localStorage.getItem('naturalZonesMistakes')||'[]');
+      if(Array.isArray(saved))mistakes=new Set(saved.filter(id=>questionById.has(id)));
+    }catch(_){}
+    function saveMistakes(){
+      try{localStorage.setItem('naturalZonesMistakes',JSON.stringify([...mistakes]))}catch(_){}
+      $('reviewMistakes').disabled=mistakes.size===0;
+      $('reviewMistakes').textContent='🔁 Мои ошибки: '+mistakes.size;
+      $('resultReview').hidden=mistakes.size===0;
+    }
+    function startQuiz(forcedMode){
+      const mode=typeof forcedMode==='string'?forcedMode:$('quizMode').value;
+      if(typeof forcedMode==='string')$('quizMode').value=mode;
+      quizSet=mode==='all'?shuffle(questions):mode==='mistakes'?shuffle(questions.filter(q=>mistakes.has(q.id))):mode.startsWith('z')?shuffle(questions.filter(q=>q.zone===Number(mode.slice(1)))):shuffle(questions).slice(0,20);
+      qIndex=0;qScore=0;answered=false;
+      $('quizResult').hidden=true;
+      if(quizSet.length===0){
+        $('quizPlay').classList.add('hidden');$('quizResult').hidden=false;
+        $('medal').textContent='🎉';$('resultTitle').textContent='Ошибок пока нет!';
+        $('resultText').textContent='Отлично! Выбирай любую зону или случайные вопросы для новой экспедиции.';
+        $('quizScore').textContent='⭐ 0 / 0';$('quizProgress').style.width='0%';
+        saveMistakes();return;
+      }
+      $('quizPlay').classList.remove('hidden');
+      renderQuestion();
+    }
+    function renderQuestion(){
+      answered=false;const q=quizSet[qIndex],total=quizSet.length;
+      $('quizScore').textContent='⭐ '+qScore+' / '+total;
+      $('quizProgress').style.width=(qIndex/total*100)+'%';
+      $('questionTag').textContent='ВОПРОС '+(qIndex+1)+' / '+total;
+      $('questionCategory').textContent=zones[q.zone].icon+' '+zones[q.zone].name;
+      $('question').textContent=q.q;$('feedback').className='feedback';$('feedback').innerHTML='';$('nextQuestion').hidden=true;
+      $('answers').innerHTML='';
+      shuffle(q.choices).forEach(c=>{
+        const b=document.createElement('button');b.className='answer';b.textContent=c;
+        b.addEventListener('click',()=>answer(c));$('answers').appendChild(b);
+      });
+    }
+    function answer(choice){
+      if(answered)return;answered=true;
+      const q=quizSet[qIndex],correct=choice===q.a;
+      if(correct){qScore++;mistakes.delete(q.id)}else mistakes.add(q.id);
+      saveMistakes();
+      $('quizScore').textContent='⭐ '+qScore+' / '+quizSet.length;
+      document.querySelectorAll('.answer').forEach(b=>{
+        b.disabled=true;
+        if(b.textContent===q.a)b.classList.add('correct');
+        else if(b.textContent===choice)b.classList.add('wrong');
+      });
+      const f=$('feedback');
+      f.innerHTML='<span style="font-size:24px">'+(correct?'✅':'💡')+'</span><div><b>'+
+        (correct?'Верно! Отличная работа.':'Не совсем! Правильный ответ: '+safe(q.a))+
+        '</b><p>'+safe(q.why)+'</p></div>';
+      f.classList.add('show');$('nextQuestion').hidden=false;
+      $('nextQuestion').textContent=qIndex===quizSet.length-1?'Посмотреть результат →':'Следующий вопрос →';
+    }
+    function nextQuestion(){
+      if(!answered)return;
+      if(qIndex===quizSet.length-1){
+        $('quizPlay').classList.add('hidden');$('quizResult').hidden=false;
+        const ratio=qScore/quizSet.length,excellent=ratio>=.9,good=ratio>=.6;
+        $('medal').textContent=excellent?'🏆':good?'🌟':'🧭';
+        $('resultTitle').textContent=qScore+' из '+quizSet.length+' — '+(excellent?'блестяще!':good?'хороший результат!':'учимся дальше!');
+        $('resultText').textContent=mistakes.size
+          ?'Можно вернуться к вопросам с ошибками и ответить ещё раз. Осталось для повторения: '+mistakes.size+'.'
+          :'Все ошибки исправлены! Ты отлично исследуешь природные зоны России.';
+        $('quizProgress').style.width='100%';saveMistakes();
+      }else{qIndex++;renderQuestion()}
+    }
+    $('nextQuestion').addEventListener('click',nextQuestion);
+    $('restartQuiz').addEventListener('click',()=>startQuiz());
+    $('startQuiz').addEventListener('click',()=>startQuiz());
+    $('reviewMistakes').addEventListener('click',()=>startQuiz('mistakes'));
+    $('resultReview').addEventListener('click',()=>startQuiz('mistakes'));
+    saveMistakes();
+
+    let placed=[],orderChoices=[];
+    function resetRoute(){placed=[];orderChoices=shuffle(zones.map((z,i)=>i));renderRoute()}
+    function renderRoute(){
+      $('routeScore').textContent=`🧭 ${placed.length} / 7`;
+      $('slots').innerHTML=zones.map((z,i)=>`<div class="slot ${i<placed.length?'filled':''}"><span class="num">${i+1}</span><span class="symbol">${i<placed.length?z.icon:'·'}</span><span class="name">${i<placed.length?safe(z.short):'?'}</span></div>`).join('');
+      $('choices').innerHTML='';orderChoices.filter(i=>!placed.includes(i)).forEach(i=>{const b=document.createElement('button');b.className='choice';b.textContent=zones[i].icon+' '+zones[i].short;b.addEventListener('click',()=>chooseRoute(i));$('choices').appendChild(b)});
+      if(placed.length===7){$('orderMessage').className='order-msg success';$('orderMessage').textContent='🎉 Ура! Экспедиция завершена. Все 7 зон расставлены верно!'}
+    }
+    function chooseRoute(i){if(i!==placed.length){$('orderMessage').className='order-msg error';$('orderMessage').textContent='Пока не та зона. Подумай: какая находится севернее?';return}placed.push(i);$('orderMessage').className='order-msg success';$('orderMessage').textContent=placed.length<7?`✅ Верно! ${zones[i].short} на месте. Ищем следующую зону.`:'🎉 Все природные зоны на своих местах!';renderRoute()}
+    $('restartRoute').addEventListener('click',()=>{resetRoute();$('orderMessage').className='order-msg';$('orderMessage').textContent='Какую зону встретишь первой на севере?'});
+    renderMap();renderZone();updateSolar();startQuiz();resetRoute();
+  </script>
+</body>
+</html>
