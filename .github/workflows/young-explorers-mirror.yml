@@ -1,0 +1,22 @@
+name: Build Young Explorers mirror
+on:
+  push:
+    branches:
+      - young-explorers-public-20261213
+    paths:
+      - .github/workflows/young-explorers-mirror.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 young-explorers-mirror-public.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- young-explorers
+          git commit -m "Publish verified Young Explorers public mirror"
+          git push origin HEAD:refs/heads/young-explorers-public-20261213
