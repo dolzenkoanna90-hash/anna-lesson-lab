@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Авторский тренажёр для 9 класса: выбор примера из текста, объяснение его связи с тезисом и самостоятельный комментарий.">
+<title>ОГЭ-2027 • Как объяснить пример в сочинении</title>
+<style>
+:root{color-scheme:light;--ink:#20274c;--sub:#494e67;--paper:#fff;--border:#d8ddee;--brand:#37358e;--tint:#f0effd;--good:#085a44;--warn:#893123}*{box-sizing:border-box}body{margin:0;background:#f6f7fd;color:var(--ink);font:1.06rem/1.58 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 15px 56px}h1,h2,h3{line-height:1.22;margin:0 0 .6em}h1{font-size:clamp(1.85rem,6vw,2.65rem)}h2{font-size:1.47rem}.lead{max-width:59ch}.label{color:var(--brand);font-weight:750;letter-spacing:.04em}.small{font-size:.94rem;color:var(--sub)}p{margin:.6em 0}section,details{background:var(--paper);border:1px solid var(--border);padding:clamp(14px,4vw,24px);border-radius:18px;margin:14px 0}blockquote{margin:.75em 0 0;border-inline-start:4px solid #796ed2;padding:0 0 0 12px}blockquote p{margin:.7em 0}.scheme{background:var(--tint)}.choices{list-style:none;margin:0;padding:0}.choices li{margin:.55em 0}button{font:inherit;cursor:pointer;border-radius:11px;border:1px solid var(--brand);min-height:44px;padding:9px 14px;white-space:normal;}button.primary{background:var(--brand);color:white}button.option{text-align:left;background:var(--paper);color:var(--ink);width:100%;border-color:#aeb5d0}button.option[data-state=wrong]{background:#fff6f2;border-color:var(--warn)}button.option[data-state=right]{background:#edf9f3;border-color:var(--good)}button.option:disabled{color:var(--ink);cursor:default}button.secondary{background:var(--paper);color:var(--brand)}:focus-visible{outline:3px solid #655AE2;outline-offset:3px}.feedback{border-inline-start:4px solid var(--brand);padding:8px 10px;background:var(--tint);margin:.85em 0;scroll-margin:1rem}.feedback[data-state=wrong]{border-color:var(--warn);background:#fff6f2;color:var(--warn)}.feedback[data-state=right]{border-color:var(--good);background:#edf9f3;color:var(--good)}[hidden]{display:none!important}textarea{display:block;width:100%;min-height:9em;margin:.6em 0;padding:10px;font:inherit;color:var(--ink);border:1px solid #919abc;border-radius:8px;resize:vertical}summary{cursor:pointer;font-weight:700}label.check{display:block;margin:.55em 0}label.check input{width:1.2em;height:1.2em;vertical-align:middle;margin-inline-end:.5em}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:.75rem}footer{padding-top:12px}@media(max-width:410px){main{padding-inline:10px}}@media print{body{background:white}main{max-width:none;padding:0}button,.screenOnly{display:none!important}section,details{break-inside:avoid;border:1px solid #aaa}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="label">Навигатор ОГЭ-2027 · Русский язык · 9 класс</p><h1>Пример нашёл. А что он доказывает?</h1><p class="lead">Научись объяснять связь примера с тезисом, а не пересказывать эпизод. В конце напишешь собственный комментарий.</p><p class="small">Авторская тренировка одного умения. Не официальный вариант ОГЭ и не инструмент оценки сочинения по экзаменационным критериям.</p></header>
+
+<section class="scheme" aria-labelledby="scheme-heading">
+<h2 id="scheme-heading">Четыре вопроса к своему примеру</h2>
+<ol><li><strong>Что я утверждаю?</strong> Сформулируй тезис.</li><li><strong>Где это видно?</strong> Выбери конкретную деталь из текста.</li><li><strong>Что эта деталь показывает?</strong> Объясни её смысл, не повторяя сюжет.</li><li><strong>Как это подтверждает мою мысль?</strong> Вернись к тезису и назови связь.</li></ol>
+</section>
+
+<section aria-labelledby="story-heading">
+<h2 id="story-heading">Прочитай текст</h2>
+<p class="small">Авторский текст «Пустая строка»</p>
+<blockquote><p><b>(1)</b> После школьной выставки Саша заметил, что в списке авторов осталось пустое место. <b>(2)</b> За большой макет премию дали их команде, но Лена, придумавшая подсветку, не попала в список: она заболела и не пришла на выставку.</p><p><b>(3)</b> Саша мог забрать диплом и уйти. <b>(4)</b> Вместо этого он дождался учителя, показал ему Ленин чертёж и объяснил, почему без её идеи макет не заработал бы. <b>(5)</b> Учитель предложил Саше вписать имя Лены, но тот попросил сначала позвонить ей и узнать, согласна ли она на публикацию фотографии. <b>(6)</b> На следующий день фотография вышла с полным списком авторов.</p></blockquote>
+<p><strong>Тезис для первых трёх шагов:</strong> справедливо поступить значит признать вклад человека, даже если его никто не заметил.</p>
+</section>
+
+<section id="quiz" aria-labelledby="quiz-heading">
+<p class="label" id="progress"></p>
+<h2 id="quiz-heading" tabindex="-1">Начни с выбора примера</h2>
+<p id="question"></p>
+<ul class="choices" id="choices"></ul>
+<div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+<div class="row"><button type="button" id="advance" class="primary" hidden>Следующий шаг</button></div>
+<noscript><p>Включи JavaScript, чтобы проверить выбор. Текст, письменное задание и ключи можно использовать без проверки.</p></noscript>
+</section>
+
+<section id="write" aria-labelledby="write-heading">
+<p class="label">Шаг 4 из 4</p>
+<h2 id="write-heading" tabindex="-1">Напиши комментарий сам</h2>
+<p><strong>Новый тезис:</strong> внимательный человек учитывает, согласны ли другие с решением, которое их касается.</p>
+<p>Найди в предложении <strong>5</strong> подходящую деталь. В двух-трёх предложениях назови её и объясни, как она подтверждает <em>новый</em> тезис. Не пересказывай весь рассказ и не опирайся на готовый текст ИИ.</p>
+<label for="answer"><strong>Мой комментарий</strong></label>
+<textarea id="answer" placeholder="Назови деталь, объясни её смысл и свяжи со своим тезисом." maxlength="4000"></textarea>
+<details><summary>Подсказка без готового ответа</summary><p>Саша мог сам принять решение об имени Лены и фотографии. Что он сделал вместо этого? Почему в ситуации, которая касается Лены, важно дать ей возможность ответить?</p></details>
+<h3>Самопроверка</h3>
+<label class="check"><input type="checkbox" id="tick1">Я указал конкретное действие из предложения 5.</label>
+<label class="check"><input type="checkbox" id="tick2">Я объяснил, зачем Саша так поступил, а не просто пересказал поступок.</label>
+<label class="check"><input type="checkbox" id="tick3">Объяснение подтверждает новый тезис, а не мысль о вкладе в общий труд.</label>
+<div class="row"><button type="button" id="self" class="primary">Проверить по памятке</button><button type="button" id="print" class="secondary">Распечатать</button></div>
+<div id="self-result" class="feedback" role="status" aria-live="polite" hidden></div>
+<noscript><p>Проверь ответ по трём пунктам самостоятельно.</p></noscript>
+</section>
+
+<details><summary>Ключи для учителя</summary>
+<ol><li><strong>Подходящий эпизод:</strong> предложения 3–4. Герой не уходит с дипломом, а показывает чертёж и объясняет, чем важна работа Лены.</li><li><strong>Связь:</strong> чертёж показывает реальный вклад Лены. Саша даёт учителю основание признать её заслугу, а не просто вспоминает о ней.</li><li><strong>Комментарий вместо пересказа:</strong> главный смысл в том, что отсутствие человека не делает его участие менее важным. Признание относится к тому, кто действительно внёс вклад.</li><li><strong>Открытый ответ:</strong> ученик называет просьбу позвонить Лене до публикации фотографии и объясняет, что Саша не решает за неё вопрос, который касается её лично. Возможны разные формулировки. Если ученик пересказал историю с дипломом, попросите найти в своём тексте мысль именно о согласии.</li></ol>
+</details>
+
+<footer><p class="small">Интерактивная мастерская Анны Яковлевны · Файл работает без интернета. Ответы никуда не отправляются; скопируй свой текст перед закрытием страницы.</p></footer>
+</main>
+<script>
+'use strict';
+const quiz=[
+ {heading:'Найди пример',q:'Какой фрагмент лучше всего доказывает исходный тезис?',options:[
+  ['Предложения 1–2: Саша замечает, что имени Лены нет в списке.','Этот фрагмент объясняет проблему, но ещё не показывает, что герой сделал, чтобы признать вклад Лены.'],
+  ['Предложения 3–4: Саша остаётся и показывает учителю Ленин чертёж.','Верно. Здесь виден поступок: Саша не присваивает себе и команде весь успех, а называет конкретный вклад Лены.'],
+  ['Предложение 6: выходит фотография с полным списком авторов.','Это результат. Для доказательства точнее взять эпизод, где показано, как сам Саша добился признания чужого вклада.']
+ ],right:1},
+ {heading:'Объясни деталь',q:'Зачем в предложении 4 упомянут именно чертёж?',options:[
+  ['Чтобы показать, что Саша хотел проверить свою работу.','Саша показывает не свою работу. В тексте сказано: «Ленин чертёж».'],
+  ['Чтобы объяснить, зачем Лена пропустила выставку.','Причина её отсутствия названа раньше. Чертёж не имеет отношения к её болезни.'],
+  ['Чтобы подтвердить, что Лена участвовала в создании макета.','Верно. Чертёж подтверждает конкретный вклад Лены. Теперь становится яснее, почему имя важно вернуть в список.']
+ ],right:2},
+ {heading:'Отличи комментарий от пересказа',q:'Какой фрагмент именно объясняет связь примера с исходным тезисом?',options:[
+  ['Чертёж подтверждает вклад Лены, хотя на выставке её не было. Саша показывает, что отсутствие человека не повод оставлять его заслугу без признания.','Верно. Указана деталь, объяснён её смысл и сделан вывод, который возвращает к тезису о справедливости.'],
+  ['Саша остался после выставки, показал чертёж, а завтра вышла фотография.','Это пересказ последовательности событий. Не объяснено, что поступок говорит о справедливости.'],
+  ['В этом примере Саша поступил справедливо, и это очень важный поступок.','Здесь повторена мысль, но нет объяснения, в чём именно справедливость и как это видно из текста.']
+ ],right:0}
+];
+const byId=id=>document.getElementById(id);
+let pos=0,solved=false;
+function showMsg(el,text,state){el.textContent=text;el.dataset.state=state;el.hidden=false;}
+function render(){
+ const task=quiz[pos], box=byId('choices'), feedback=byId('feedback'), advance=byId('advance');
+ solved=false;byId('progress').textContent='Шаг '+(pos+1)+' из 4';byId('quiz-heading').textContent=task.heading;byId('question').textContent=task.q;
+ box.replaceChildren();feedback.hidden=true;feedback.textContent='';advance.hidden=true;advance.textContent=pos===2?'Перейти к своему ответу':'Следующий шаг';
+ task.options.forEach(([label,explanation],i)=>{
+  const li=document.createElement('li'), b=document.createElement('button');b.type='button';b.className='option';b.textContent=label;
+  b.addEventListener('click',()=>{
+   if(solved)return;
+   const correct=i===task.right;
+   for(const other of box.querySelectorAll('button')) delete other.dataset.state;
+   b.dataset.state=correct?'right':'wrong';
+   showMsg(feedback,correct?explanation:explanation+' Попробуй другой вариант.',b.dataset.state);
+   if(correct){solved=true;for(const other of box.querySelectorAll('button'))other.disabled=true;advance.hidden=false;advance.focus();}
+  });
+  li.append(b);box.append(li);
+ });
+}
+byId('advance').addEventListener('click',()=>{
+ if(!solved)return;
+ if(pos<2){pos++;render();byId('quiz-heading').focus();}
+ else{byId('progress').textContent='Шаги 1–3 пройдены';byId('advance').hidden=true;byId('write-heading').focus();}
+});
+byId('self').addEventListener('click',()=>{
+ const answer=byId('answer'),result=byId('self-result');
+ if(!answer.value.trim()){showMsg(result,'Сначала напиши свой комментарий.','wrong');answer.focus();return;}
+ const count=['tick1','tick2','tick3'].filter(id=>byId(id).checked).length;
+ if(count<3)showMsg(result,'Остались непроверенные пункты. Вернись к ним и уточни свой ответ.','wrong');
+ else showMsg(result,'Все три пункта отмечены. Перечитай ответ: понятно ли из него, почему Саша не принял решение за Лену? Это самопроверка, а не автоматическая оценка текста.','right');
+});
+byId('print').addEventListener('click',()=>window.print());
+render();
+</script>
+</body>
+</html>
