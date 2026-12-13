@@ -41,7 +41,7 @@ body.cabinet-compact{font-size:15px;line-height:1.45}
  .cabinet-compact #planForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .cabinet-compact #planForm>label:nth-child(3),
  .cabinet-compact #planForm>label:nth-child(4),
- .cabinet-compact #planForm>button{grid-column:1/-1}
+ .cabinet-compact #planForm>button,.cabinet-compact #planForm>.actions{grid-column:1/-1}
 }
 @media(max-width:950px){
  .cabinet-compact #saved.grid{grid-template-columns:repeat(2,minmax(0,1fr))}

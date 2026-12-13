@@ -1,0 +1,14 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+class E{constructor(tag,text){this.tag=tag;this.textContent=text;this.children=[];this.files=[];this.value='';this.hidden=false;}append(...items){this.children.push(...items)}replaceChildren(...items){this.children=items}setAttribute(k,v){this[k]=v}focus(){}reset(){}}
+function setup(plan=[]){const nodes=new Proxy({}, {get:(o,k)=>o[k]||(o[k]=new E())}),rows=new Map([['aya-plan-v1',JSON.stringify(plan)]]);nodes.planForm.reset=()=>{for(const k of ['planDate','planTitle','planNotes','planMaterial'])nodes[k].value=''};let next=0;
+const context={window:{Lab:{materials:[],getFavorites:()=>new Set(['example']),getHistory:()=>[],el:(t,x)=>new E(t,x),card:()=>new E(),url:p=>p,features:new Promise(()=>{})}},document:{getElementById:k=>nodes[k],addEventListener(){}},localStorage:{getItem:k=>rows.get(k)??null,setItem:(k,v)=>rows.set(k,v)},crypto:{randomUUID:()=>String(++next)},setTimeout,Blob,URL};
+vm.runInNewContext(fs.readFileSync('assets/platform/cabinet.js','utf8'),context);return {nodes,rows,submit:()=>nodes.planForm.onsubmit({preventDefault(){},target:nodes.planForm}),saved:()=>JSON.parse(rows.get('aya-plan-v1'))};}
+const initial={id:'lesson',date:'2026-12-13',title:'5 класс · Лексика',notes:'Пары',material:''};
+let t=setup([initial]);t.nodes.planList.children[0].children[1].children[0].onclick();assert.equal(t.nodes.planTitle.value,initial.title);assert.equal(t.nodes.cancelPlanEdit.hidden,false);t.nodes.planTitle.value='5 класс · Антонимы';t.nodes.planDate.value='2026-12-14';t.submit();assert.equal(t.saved().length,1);assert.equal(t.saved()[0].id,'lesson');assert.equal(t.saved()[0].title,'5 класс · Антонимы');assert.equal(t.nodes.cancelPlanEdit.hidden,true);
+t.nodes.planList.children[0].children[1].children[0].onclick();t.nodes.planTitle.value='Не сохранять';t.nodes.cancelPlanEdit.onclick();assert.equal(t.saved()[0].title,'5 класс · Антонимы');
+t.nodes.planTitle.value='   ';t.nodes.planDate.value='2026-12-15';t.submit();assert.equal(t.saved().length,1);assert(t.nodes.localStatus.textContent.includes('Укажите'));
+t.nodes.planTitle.value='Новый урок';t.nodes.planDate.value='2026-02-30';t.submit();assert.equal(t.saved().length,1);
+t.nodes.planDate.value='2026-12-15';t.submit();assert.equal(t.saved().length,2);
+t.nodes.collectionName.value='  ';t.nodes.collectionForm.onsubmit({preventDefault(){}});assert(!t.rows.has('aya-collections-v1')||JSON.parse(t.rows.get('aya-collections-v1')).length===0);
+t=setup(Array.from({length:100},(_,i)=>({...initial,id:String(i)})));t.nodes.planList.children[0].children[1].children[0].onclick();t.nodes.planTitle.value='Исправленный урок';t.submit();assert.equal(t.saved().length,100);assert.equal(t.saved()[0].title,'Исправленный урок');
+console.log('Planner checks passed: edit without duplicates, stable ID, cancel, whitespace/date validation, new lesson, collection name and editing at capacity.');
