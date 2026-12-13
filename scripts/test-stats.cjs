@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),S=require('../assets/platform/stats-model.js');
+const materials=[{id:'one',title:'Первый',downloads:[{path:'shared.html'},{path:'shared.html'}]},{id:'two',title:'Второй',downloads:[{path:'shared.html'}]}];
+const counts=new Map([['site_visits',40],['download:shared.html',9],['download:other.html',3]]);
+const rows=[{day:'2026-11-30',counter_key:'site_visits',total:5},{day:'2026-12-08',counter_key:'site_visits',total:3},{day:'2026-12-13',counter_key:'site_visits',total:7},{day:'2026-12-13',counter_key:'download:shared.html',total:2},{day:'2026-12-13',counter_key:'source:instagram',total:7},{day:'2026-12-14',counter_key:'site_visits',total:100}];
+let m=S.model(counts,rows,materials,7,new Date('2026-12-13T10:00:00Z'));
+assert.equal(m.start,'2026-12-07');assert.equal(m.visits,10);assert.equal(m.downloads,2);assert.equal(m.allDownloads,12);assert.equal(m.ranking[0].all,9);assert.equal(m.ranking[0].period,2);assert.equal(m.history.length,2);assert.equal(m.prior,5);assert.equal(m.comparable,true);
+m=S.model(counts,rows.slice(1),materials,7,new Date('2026-12-13T10:00:00Z'));assert.equal(m.comparable,false);
+m=S.model(counts,rows,materials,1,new Date('2026-12-13T21:30:00Z'));assert.equal(m.start,'2026-12-14');assert.equal(m.visits,100);
+assert.equal(S.shift('2027-01-01',-1),'2026-12-31');
+m=S.model(new Map(),[],materials,30,new Date('2026-12-13'));assert.equal(m.ranking.length,0);assert.equal(m.history.length,0);assert.equal(m.comparable,false);
+console.log('Statistics checks passed: Moscow midnight, boundaries, period comparison, shared file deduplication, ranking, empty/missing history.');
