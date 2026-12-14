@@ -39,7 +39,7 @@ function tilt(i){
 const MODELS={
  shadow:{kind:'shadow',draw:shadow,choices:['Низко','Высоко'],prompt:'Поставь свет ниже, затем выше. Как изменится тень?',records:['Низкий свет: лучи идут ближе к поверхности, тень длиннее.','Высокий свет: лучи падают круче, тень короче.'],extra:'На улице можно найти солнечный полдень по короткой тени одного столба. Он не обязательно совпадает с 12:00 на часах. Смотри только на тень, не на Солнце.',source:['Университет Небраски: наблюдения за тенями','https://astro.unl.edu/downloads/codebase/Donations6.html']},
  air:{kind:'air',draw:air,choices:['Держим прямо','Наклоняем'],prompt:'Сначала предскажи, намокнет ли бумага. Потом наклони стакан в модели.',records:['Воздух остаётся в стакане. Вода входит лишь немного и не доходит до бумаги.','Пузырьки воздуха выходят. Вода поднимается выше. Если она дойдёт до бумаги, та намокнет.'],extra:'Подводный водолазный колокол использует похожий принцип: внутри перевёрнутого купола остаётся воздух. В опыте со стаканом мы наблюдаем принцип, а не проверяем, безопасно ли дышать под водой.'},
- tilt:{draw:tilt,choices:['Июнь','Декабрь'],prompt:'Проверь, какой полюс наклонён к Солнцу. Направление оси одинаковое в обоих положениях.',records:['Июнь: в Северном полушарии лето, в Южном зима. Северное полушарие получает больше солнечного света за сутки.','Декабрь: в Северном полушарии зима, в Южном лето. Теперь больше света за сутки получает Южное полушарие.'],extra:'На широте Северного полярного круга и севернее бывают дни, когда Солнце не заходит. В то же время на крайнем юге Земли может продолжаться полярная ночь.',source:['NASA: почему меняются сезоны','https://spaceplace.nasa.gov/seasons/en/']}
+ tilt:{kind:'tilt',draw:tilt,choices:['Июнь','Декабрь'],prompt:'Проверь, какой полюс наклонён к Солнцу. Направление оси одинаковое в обоих положениях.',records:['Июнь: в Северном полушарии лето, в Южном зима. Северное полушарие получает больше солнечного света за сутки.','Декабрь: в Северном полушарии зима, в Южном лето. Теперь больше света за сутки получает Южное полушарие.'],extra:'На широте Северного полярного круга и севернее бывают дни, когда Солнце не заходит. В то же время на крайнем юге Земли может продолжаться полярная ночь.',source:['NASA: почему меняются сезоны','https://spaceplace.nasa.gov/seasons/en/']}
 };
 function visual(d,i){return window.WorldObservation?.presentation(d.kind)?.render(i)||d.draw(i)}
 function content(d,i){return visual(d,i)+'<p class="mini-result">'+d.records[i]+'</p>'}
@@ -51,5 +51,5 @@ function bind(root){
  const panel=root.querySelector('.mini-experiment');if(!panel)return;const d=MODELS[panel.dataset.miniKind];const b=[...panel.querySelectorAll('[data-mini-option]')];
  b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',String(x===y)));panel.querySelector('.mini-view').innerHTML=content(d,i)});
 }
-window.ClassroomMini={markup,bind,picture:id=>{const d=MODELS[id];return d?{names:d.choices,render:i=>d.draw(i)}:null}};
+window.ClassroomMini={markup,bind,picture:id=>{const d=MODELS[id];return d?{names:d.choices,render:i=>content(d,i)}:null}};
 })();

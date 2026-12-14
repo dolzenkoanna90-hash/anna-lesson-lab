@@ -26,16 +26,45 @@ function controls(model,c,E){
  if(model==='daylight')return range('latitude','Широта в Северном полушарии',c.latitude,35,60,5,'° с. ш.');
  return range('cm','Длина на карте',c.cm,2,8,1,' см')+`<label class="experiment-control">Масштаб<select data-config="scale">${[100,200,500].map(v=>`<option value="${v}" ${c.scale===v?'selected':''}>1 см — ${v} м</option>`).join('')}</select></label>`;
 }
-function graphic(model,c,observed){const txt=(x,y,t,size=24)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="#21475c" font-family="Arial,sans-serif" font-weight="700">${t}</text>`;let body='<rect width="800" height="420" fill="#dff0f3"/>';const cup=(x,label,level=150)=>`<path d="M${x-80} 120 V345 Q${x} 360 ${x+80} 345 V120" fill="#ffffff99" stroke="#416c80" stroke-width="5"/><rect x="${x-76}" y="${345-level}" width="152" height="${level}" fill="#67bbdb" opacity=".7"/>${txt(x,390,label)}`;
- if(model==='float'){body+=cup(400,'Сосуд с водой',180);const y=observed?(c.item==='stone'?315:162):75;body+=c.item==='stone'?`<ellipse cx="400" cy="${y}" rx="32" ry="22" fill="#7c8484">${observed?'<animate attributeName="cy" from="75" to="315" dur="1s" fill="freeze"/>':''}</ellipse>`:`<rect x="350" y="${y}" width="100" height="42" rx="9" fill="${c.item==='cork'?'#d9b782':'#b88351'}" stroke="#85613e" stroke-width="3">${observed?`<animate attributeName="y" from="75" to="162" dur="1s" fill="freeze"/>`:''}</rect>`;if(!observed)body+=txt(400,55,'Предскажи результат',20)}
- if(model==='shadow'){for(const [i,angle] of [[0,c.a],[1,c.b]]){const x=90+i*395,alt=angle*Math.PI/180;body+=`<path d="M${x-35} 335 H${x+280}" stroke="#82a07c" stroke-width="7"/><circle cx="${x+190*Math.cos(alt)}" cy="${335-190*Math.sin(alt)}" r="26" fill="#ffcc56"/><rect x="${x+20}" y="235" width="12" height="100" fill="#56788c"/>`;if(observed)body+=`<path d="M${x+22} 340 H${x+22+Math.min(235,100/Math.tan(alt))}" stroke="#5c6380" stroke-width="13" stroke-linecap="round"/>`;body+=txt(x+130,392,i?'Случай Б':'Случай А')}}
- if(model==='soil'){for(const [i,name] of [[0,'Песок'],[1,'Глина']]){const x=220+i*360;body+=cup(x,name,observed?(i?20:95)/c.depth:5)+`<path d="M${x-105} 100 H${x+105} L${x+30} 205 H${x-30}Z" fill="${i?'#a97c63':'#e2c38a'}" stroke="#6a7a82" stroke-width="4"/><path d="M${x} 210 V250" stroke="#416c80" stroke-width="10"/>`;if(observed)body+=`<path d="M${x} 230 V${i?260:290}" stroke="#3c9dd1" stroke-width="${i?4:9}" stroke-dasharray="7 8"/>`}}
- if(model==='freeze'){body+=cup(400,observed?(c.temperature<0?'Лёд':'Жидкая вода'):'Вода / лёд',150);if(observed&&c.temperature<0)body+=`<path d="M338 250 L380 226 L425 241 L460 216 V334 H338Z" fill="#d8f6ff" stroke="#76bcd2" stroke-width="5"/>${txt(400,290,'❄',50)}`;body+=txt(400,72,(c.temperature>0?'+':'')+c.temperature+' °C',35)}
- if(model==='evap'){for(const [i,heat] of [[0,c.a],[1,c.b]]){const x=220+i*360,level=observed?150-(heat*.65+10):150;body+=cup(x,i?'Сосуд Б':'Сосуд А',level)+`<circle cx="${x}" cy="63" r="${18+heat*.2}" fill="#ffcc56"/>`;if(observed)body+=`<path d="M${x-35} 180 Q${x-60} 145 ${x-35} 112 M${x+35} 180 Q${x+10} 145 ${x+35} 112" stroke="#fff" stroke-width="6" fill="none"/>`}}
- if(model==='dissolve'){body+=cup(400,names[c.material],170);const sediment=observed&&c.material==='sand';if(!observed||sediment){for(let i=0;i<36;i++)body+=`<circle cx="${335+(i*31)%130}" cy="${sediment?325+(i%4)*5:190+(i*23)%140}" r="${c.material==='sand'?3:4}" fill="${c.material==='sand'?'#9d7d42':'#fff'}"/>`}if(observed&&c.material!=='sand')body+=txt(400,95,'Получился раствор',23)}
- if(model==='daylight'){for(const [i,dec] of [[0,23.44],[1,-23.44]]){const x=215+i*365,h=daylight(c.latitude,dec);body+=`<rect x="${x-120}" y="190" width="240" height="85" rx="14" fill="#263955"/>`;if(observed)body+=`<rect x="${x-120}" y="190" width="${h/24*240}" height="85" rx="14" fill="#ffda6b"/>${txt(x,330,h.toFixed(1)+' ч')}`;body+=txt(x,135,i?'Около 21 декабря':'Около 21 июня',22)+txt(x,380,i?'Зимний день':'Летний день',19)}}
- if(model==='scale'){body+='<path d="M0 300 Q170 190 340 290 T800 230 V420 H0Z" fill="#b6d5a2"/><path d="M90 70 L185 360 M260 0 L355 420 M0 180 L800 100 M0 350 L800 270" stroke="#ffffef" stroke-width="22"/>';body+=`<path d="M140 260 H${140+c.cm*65}" stroke="#a94e88" stroke-width="9" stroke-linecap="round"/>${txt(400,60,c.cm+' см на карте',28)}${txt(400,365,'1 см — '+c.scale+' м',25)}`;if(observed)body+=txt(400,410,c.cm*c.scale+' м на местности',21)}
- return `<svg class="experiment-scene ${observed?'observed':''}" viewBox="0 0 800 420" role="img" aria-label="${observed?'Результат':'Модель до проверки'} опыта">${body}</svg>`;
+
+function graphic(model,c,observed){
+ const O=window.WorldObservation;
+ const shot=(keys,labels)=>O.cards(keys,labels);
+ let art='',detail='';
+ if(model==='float'){
+   art=shot([observed?({wood:'float-wood',stone:'sink-stone',cork:'float-cork'}[c.item]):'liquid-glass'],[observed?'Результат модели':'Сосуд для опыта']);
+   if(!observed)detail='Предмет для опыта: '+names[c.item];
+ }
+ if(model==='shadow'){
+   const k=c.a===c.b?['shadow-low']:c.a<c.b?['shadow-low','shadow-high']:['shadow-high','shadow-low'];
+   art=shot(k,k.length===1?['Тот же столбик и свет под одинаковым углом']:['Пример А','Пример Б']);
+   detail='В модели: А — '+c.a+'°; Б — '+c.b+'°. На иллюстрациях показано сравнение, а не точные углы.';
+ }
+ if(model==='soil'){
+   art=shot(['soil-loose','soil-packed'],['Пример рыхлого образца','Пример уплотнённого образца']);
+   detail='В опыте сравниваем песок и глину. Толщина обоих слоёв: '+c.depth+' усл. ед.';
+ }
+ if(model==='freeze'){
+   art=shot([observed&&c.temperature<0?'ice-glass':'liquid-glass'],[observed?'Состояние после ожидания':'Вода до изменения']);
+   detail='Температура в модели: '+(c.temperature>0?'+':'')+c.temperature+' °C.';
+ }
+ if(model==='evap'){
+   art=shot(['liquid-glass'],['Одинаковые открытые сосуды для сравнения']);
+   detail=observed?'Остаток в условной модели: А — '+(140-c.a*.65).toFixed(0)+'; Б — '+(140-c.b*.65).toFixed(0)+' усл. ед.':'Нагрев в модели: А — '+c.a+'%, Б — '+c.b+'%.';
+ }
+ if(model==='dissolve'){
+   const sample={salt:'lab-salt',sand:'lab-sand',sugar:'lab-sugar'}[c.material];
+   art=observed?shot([c.material==='sand'?sample:'liquid-glass'],[c.material==='sand'?'Так выглядят песчинки, которые остались на дне':'Раствор может выглядеть прозрачным']):shot([sample,'liquid-glass'],[names[c.material],'Вода']);
+ }
+ if(model==='daylight'){
+   art=shot(['globe-lit'],['Глобус и источник света']);
+   if(observed)detail='Светлое время в модели: летом '+daylight(c.latitude,23.44).toFixed(1)+' ч, зимой '+daylight(c.latitude,-23.44).toFixed(1)+' ч.';
+ }
+ if(model==='scale'){
+   art=shot(['map-ruler'],['Пример измерения на плане']);
+   detail=observed?c.cm+' см × '+c.scale+' м/см = '+c.cm*c.scale+' м':'В этой задаче: '+c.cm+' см, 1 см соответствует '+c.scale+' м.';
+ }
+ return '<div class="experiment-scene real-model">'+art+(detail?O.label(detail):'')+'</div>';
 }
 function render(c){ctx=c;const list=DISCOVERY_DATA.experiments.filter(e=>e.grade===ctx.grade);if(lastGrade!==ctx.grade||!list.some(e=>e.id===active)){active=list[0].id;lastGrade=ctx.grade}const e=list.find(x=>x.id===active),saved=ctx.store.experiments[e.id]||(ctx.store.experiments[e.id]={config:{...presets[e.model]},phase:'predict',prediction:null,reason:null,note:'',done:false});if(!saved.config)saved.config={...presets[e.model]};const cfg=saved.config,q=spec(e.model,cfg),observed=saved.phase==='observed'||saved.phase==='done';const key=e.id+JSON.stringify(cfg);if(!orders[key])orders[key]={predict:ctx.shuffle(q.options.map((v,i)=>({v,i}))),reason:ctx.shuffle(q.reasons.map((v,i)=>({v,i})))};const order=orders[key];
  ctx.page('Предскажи — проверь — объясни','В каждом опыте сначала выбери прогноз. Затем посмотри результат и сформулируй вывод.',`<div class="experiment-tabs">${list.map(x=>`<button data-experiment-tab="${x.id}" aria-pressed="${x.id===e.id}">${x.icon} ${ctx.E(x.title)} ${ctx.store.experiments[x.id]?.done?'✓':''}</button>`).join('')}</div><div class="experiment-layout" data-experiment="${e.id}"><section class="card experiment-main"><div class="feature-step">${ctx.E(e.title)}</div><p data-read>${ctx.E(e.intro)}</p><div id="experimentGraphic">${graphic(e.model,cfg,observed)}</div><p class="feature-model-note" data-read>${ctx.E(q.note)}</p>${observed?`<div class="feature-feedback ${saved.prediction===q.answer?'success':'warn'}" data-read><strong>${saved.prediction===q.answer?'Прогноз подтвердился':'Получилось иначе — это тоже открытие'}</strong><p>${ctx.E(q.result)}</p></div><h3 data-read>${ctx.E(q.reason)}</h3><div class="feature-answers" data-read>${order.reason.map(x=>`<button class="feature-answer ${saved.reason===x.i?(x.i===0?'right':'wrong'):''}" data-reason="${x.i}" ${saved.reason===0?'disabled':''}>${ctx.E(x.v)}</button>`).join('')}</div>${saved.reason!==null?ctx.feedback(saved.reason===0,saved.reason===0?'Объяснение найдено':'Посмотри на результат ещё раз',q.why):''}${saved.reason===0?`<label class="experiment-note">Твой вывод (можно своими словами)<textarea id="experimentNote" rows="3" maxlength="600" placeholder="Что ты заметил?">${ctx.E(saved.note||'')}</textarea></label><button id="experimentFinish" class="primary">${saved.phase==='done'?'Обновить моё открытие':'Сохранить открытие ✓'}</button>`:''}${saved.phase==='done'?'<p class="feature-feedback success" role="status">Открытие сохранено. Можно изменить условия и повторить опыт.</p>':''}`:`<div class="experiment-prediction"><h3 data-read>${ctx.E(q.q)}</h3><div class="feature-answers" data-read>${order.predict.map(x=>`<button class="feature-answer ${saved.prediction===x.i?'selected-prediction':''}" data-prediction="${x.i}" aria-pressed="${saved.prediction===x.i}">${ctx.E(x.v)}</button>`).join('')}</div><button id="experimentRun" class="primary" ${saved.prediction===null?'disabled':''}>Проверить в модели →</button></div>`}</section><aside class="card experiment-settings"><h3>Условия опыта</h3><p class="hint">Меняй условия до нового прогноза. Изменение условия начинает проверку заново.</p>${controls(e.model,cfg,ctx.E)}<button id="experimentReset">Новый опыт ↻</button><div class="experiment-steps" data-read><p>① Предположи результат.</p><p>② Проверь в учебной модели.</p><p>③ Объясни наблюдение.</p></div></aside></div>`);

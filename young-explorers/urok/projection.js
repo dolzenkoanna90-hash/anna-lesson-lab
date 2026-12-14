@@ -8,7 +8,7 @@ const memory={
 };
 function plan(d,root){
  const atlas=window.NatureAtlas.presentation?.(d.atlas);
- const model=window.WorldObservation?.presentation(d.mini||d.id,atlas)||window.ClassroomMini.picture?.(d.mini)||window.WorldVisualLab.presentation?.(d.id)||atlas;
+ const model=(['weather','earth','scale'].includes(d.id)?window.WorldVisualLab.presentation?.(d.id):null)||window.WorldObservation?.presentation(d.mini||d.id,atlas)||window.ClassroomMini.picture?.(d.mini)||window.WorldVisualLab.presentation?.(d.id)||atlas;
  const schem=memory[d.id]||d.steps;
  const baseQuestion=d.ask.replace(/\s*\(\d+ минут[а-я]*\.\)\s*$/i,'');
  const board=model||{names:[],render:()=>`<ol class="board-flow">${schem.map(s=>'<li>'+E(s)+'</li>').join('')}</ol>`};

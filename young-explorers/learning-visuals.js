@@ -7,6 +7,10 @@ function group(v,compact=false){
  if(!v)return '';
  const used=new Set(),photos=(v.photos||[]).map(find).filter(p=>p&&!used.has(p.src)&&used.add(p.src));
  const related=(v.relatedPhotos||[]).map(find).filter(p=>p?.source);
+ if(v.kind==='photoGroup'){
+  const paths=new Set();const unique=photos.filter(p=>!paths.has(p.src)&&paths.add(p.src));
+  return '<div class="learning-visuals '+(compact?'learning-compact':'')+'">'+unique.map(figure).join('')+'</div>'+(v.visualCue?'<p class="learning-related">'+E(v.visualCue)+'</p>':'');
+ }
  const scheme=v.kind==='diagram', keep=scheme&&((!photos.length&&(!v.relatedPhotos?.length||v.useDiagram==='expand'))||v.useDiagram==='always');
  const secondary=scheme&&!keep&&v.useDiagram==='expand'?'<details class="learning-scheme"><summary>Как это работает: учебная схема</summary>'+figure(v)+'</details>':'';
  const links=related.length?'<p class="learning-related">Снимки для дополнительного просмотра: '+related.map(p=>'<a href="'+E(p.source)+'" target="_blank" rel="noopener">'+E(p.name)+'</a>').join(', ')+'</p>':'';
