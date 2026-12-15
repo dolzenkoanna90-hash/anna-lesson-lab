@@ -2,12 +2,13 @@
 """Build static catalogue, material passports and SEO from one reviewed registry."""
 import json,re,html,posixpath
 from pathlib import Path
+from site_build_utils import add_metadata, update_sitemap
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://dolzenkoanna90-hash.github.io/anna-lesson-lab/'
 data=json.loads((ROOT/'data/materials.json').read_text())
 H=html.escape
 def write(path,s):
- p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)
+ p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(add_metadata(s,path) if path.endswith(".html") else s)
 def prefix(path):return posixpath.relpath('.',posixpath.dirname(path) or '.')+'/'
 def page(path,title,description,content,extra='',kind='',schema=None):
  r=prefix(path);canonical=BASE+(path[:-10] if path.endswith('index.html') else path)
@@ -21,7 +22,12 @@ def catalog(path,library=False):
  r=prefix(path);items=[m for m in data if not library or m['library']];title='Методическая копилка' if library else 'Каталог материалов'
  selects=''.join(f'<label>{label}<select id="{id}" name="{id}"><option value="">Все</option></select></label>' for id,label in [('subject','Предмет'),('topic','Тема / раздел'),('author','Автор произведения'),('work','Произведение'),('kind','Тип материала'),('format','Формат файла')])
  content=f'''<section class="hero-small"><p class="eyebrow">Найти. Открыть. Провести урок.</p><h1>{title}</h1><p class="intro">{'Конспекты, презентации, рабочие листы и проверочные работы. Выбирайте предмет, класс, тему, тип разработки или формат файла.' if library else 'Все опубликованные разработки в одном месте. Найдите материал по теме, классу или произведению.'}</p><div class="actions"><a class="btn secondary" href="{r}{'catalog' if library else 'library'}/">{'Весь каталог' if library else 'Методическая копилка'}</a><a class="btn secondary" href="{r}cabinet/">Моё избранное</a></div></section><form id="catalogFilters" class="filters panel blue" role="search"><label class="search-field">Что ищем?<input id="q" name="q" type="search" placeholder="Например: Пушкин, орфография, устный рассказ" maxlength="160"></label><label>Класс<select id="grade" name="grade"><option value="">Все классы</option>{''.join(f'<option value="{n}">{n} класс</option>' for n in [5,6,7,8,9,2])}</select></label>{selects}<label>Номер урока<input id="lesson" name="lesson" type="number" min="1" max="299" placeholder="Например: 27"></label><label>Сортировка<select id="sort" name="sort"><option value="name">По названию</option><option value="new">Сначала новые / обновлённые</option><option value="popular">По популярности</option></select></label><div class="filter-footer"><label class="check"><input type="checkbox" id="favorites" name="favorites">Только избранное</label><button type="reset" class="secondary">Сбросить фильтры</button></div></form><div class="toolbar"><p id="resultCount" role="status" aria-live="polite">Доступно: {len(items)}</p><p id="sortHint" class="note"></p></div><p data-storage-status class="note status" role="status"></p><noscript><p>Для фильтров включите JavaScript. Все ссылки ниже доступны и без него.</p></noscript><div id="results" class="grid">{''.join(card(m,r) for m in items)}</div><div id="empty" class="panel empty" hidden><h2>Пока нет подходящих материалов</h2><p>Измените запрос или сбросьте фильтры. В каталоге отображаются только существующие разработки.</p></div>'''
- write(path,page(path,title,'Бесплатные игры, тренажёры и методические материалы Анны Яковлевны. Поиск по классам, темам и произведениям.',content,extra=f'<script defer src="{r}assets/platform/catalog.js?v=20261213-archive2"></script>',kind='library' if library else 'all'))
+ text=page(path,title,'Бесплатные игры, тренажёры и методические материалы Анны Яковлевны. Поиск по классам, темам и произведениям.',content,extra=f'<script defer src="{r}assets/platform/catalog.js?v=20261213-archive2"></script>',kind='library' if library else 'all')
+ if not library:
+  marker=f'<script defer src="{r}assets/vendor/qrcode.min.js"></script>'
+  assert marker in text
+  text=text.replace(marker,f'<script defer src="{r}data/workshop-games.js?v=20261215a"></script>'+marker,1)
+ write(path,text)
 def passport(m):
  path=f"catalog/{m['id']}/index.html";r=prefix(path);canonical=BASE+f"catalog/{m['id']}/";grades=', '.join(map(str,m['grades']))
  facts=[('Предмет',m['subject']),('Класс',grades or 'Для учителя'),('Тема',m['topic']),('Тип',m['kind'])]
@@ -52,7 +58,6 @@ privacy='''<section class="hero-small"><h1>Как используются да�
 write('privacy/index.html',page('privacy/index.html','О данных','Как мастерская использует локальное хранение, счётчики и добровольный вход.',privacy))
 # Sitemap lists real public pages; private app screens are excluded.
 inventory=json.loads((ROOT/'repository-inventory.json').read_text());paths=[p for p,size in inventory if p.endswith('.html')]+[str(p.relative_to(ROOT)) for p in (ROOT/'catalog').rglob('index.html')]+['library/index.html','about/index.html','feedback/index.html','vpr/index.html','privacy/index.html']
-urls=sorted(set(BASE+(p[:-10] if p.endswith('index.html') else p) for p in paths))
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+H(u)+'</loc></url>' for u in urls)+'</urlset>\n')
+update_sitemap(ROOT, paths)
 write('robots.txt','User-agent: *\nAllow: /anna-lesson-lab/\nSitemap: '+BASE+'sitemap.xml\n')
 print('Built',len(data),'passports, catalogue, library and sitemap.')

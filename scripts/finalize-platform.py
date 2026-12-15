@@ -2,6 +2,7 @@
 """Preserve legacy routes while linking the new platform and adding metadata."""
 import json,re,html,runpy
 from pathlib import Path
+from site_build_utils import add_metadata, update_sitemap
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://dolzenkoanna90-hash.github.io/anna-lesson-lab/'
 runpy.run_path(str(ROOT/'scripts/build-sections.py'))
@@ -33,23 +34,19 @@ inventory=json.loads((ROOT/'repository-inventory.json').read_text())
 paths=set(p for p,size in inventory if p.endswith('.html'))|set(str(p.relative_to(ROOT)) for base in ['multuroki/practice','multuroki/worksheets'] for p in (ROOT/base).rglob('*.html'))
 for path in sorted(paths):
  p=ROOT/path
- if not p.exists():continue
- s=p.read_text();title=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
- if not title:continue
- title=html.unescape(re.sub('<[^>]+>','',title.group(1))).strip();canonical=BASE+(path[:-10] if path.endswith('index.html') else path)
- add=''
- if not re.search(r'<link[^>]+rel=[\"\x27]canonical',s,re.I):add+='<link rel="canonical" href="'+canonical+'">'
- if not re.search(r'<meta[^>]+name=[\"\x27]description',s,re.I):add+='<meta name="description" content="'+html.escape(title+' — бесплатный образовательный материал в Интерактивной мастерской Анны Яковлевны.',quote=True)+'">'
- if 'property="og:title"' not in s:add+='<meta property="og:title" content="'+html.escape(title,quote=True)+'">'
- if 'property="og:url"' not in s:add+='<meta property="og:url" content="'+canonical+'">'
- if 'property="og:type"' not in s:add+='<meta property="og:type" content="website">'
- s=s.replace('</head>',add+'</head>',1);p.write_text(s)
-allpaths=paths|set(str(p.relative_to(ROOT)) for base in ['catalog','library','about','feedback','vpr','privacy'] for p in (ROOT/base).rglob('*.html'))
-urls=sorted(set(BASE+(p[:-10] if p.endswith('index.html') else p) for p in allpaths))
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+html.escape(u)+'</loc></url>' for u in urls)+'</urlset>\n')
+ if not p.is_file() or path.startswith('downloads/') or path.startswith('google'):continue
+ original=p.read_text()
+ updated=add_metadata(original,path)
+ if updated!=original:p.write_text(updated)
+allpaths=paths|set(str(p.relative_to(ROOT)) for base in ['catalog','library','about','feedback','vpr','privacy','oge-2027','neuromasterskaya','site-constructor'] for p in (ROOT/base).rglob('*.html'))
+urls=update_sitemap(ROOT,allpaths)
 # Seed the permitted identifiers, without resetting any existing counter.
 registry=json.loads((ROOT/'data/materials.json').read_text());q=lambda x:"'"+x.replace("'","''")+"'"
 seed='\n-- BEGIN GENERATED REGISTRY\n'+''.join('insert into public.platform_materials(id,kind) values('+q(m['id'])+','+q(m['kind'])+') on conflict(id) do update set kind=excluded.kind;\n' for m in registry)
 seed+=''.join('insert into platform_private.counter_registry(counter_key,material_id) values('+q('download:'+d['path'])+','+q(m['id'])+') on conflict(counter_key) do nothing;\n' for m in registry for d in m['downloads'])+'-- END GENERATED REGISTRY\n'
-p=ROOT/'supabase/migrations/20261209_platform.sql';sql=p.read_text();sql=re.sub(r'\n-- BEGIN GENERATED REGISTRY.*?-- END GENERATED REGISTRY\n','',sql,flags=re.S);p.write_text(sql.replace('commit;',seed+'commit;'))
+# Never rewrite an already applied migration. This separate SQL is for review
+# and deliberate application; a static rebuild does not touch the live database.
+p=ROOT/'supabase/generated/catalog-registry.sql'
+p.parent.mkdir(parents=True,exist_ok=True)
+p.write_text('-- Generated catalogue registry; inspect before applying.\nbegin;'+seed+'commit;\n')
 print('Linked homepage, preserved legacy routes, updated metadata and sitemap:',len(urls),'URLs')
