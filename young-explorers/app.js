@@ -10,10 +10,10 @@ $('theme').onclick=()=>{saved.theme=saved.theme==='light'?'dark':'light';persist
 $('guide').onclick=()=>$('help').showModal();$('closeHelp').onclick=()=>$('help').close();
 function render(){
  document.querySelectorAll('audio').forEach(a=>a.pause());
- $('grades').innerHTML=grades.map((g,i)=>`<button class="grade ${grade===i+1?'active':''}" data-grade="${i+1}" aria-pressed="${grade===i+1}"><b>${i+1} класс</b><small>${g}</small><span class="num">${['🌱','🧭','🔬','🌍'][i]}</span></button>`).join('');
+ $('grades').innerHTML=grades.map((g,i)=>`<button class="grade ${grade===i+1?'active':''}" data-grade="${i+1}" aria-pressed="${grade===i+1}"><b>${i+1} класс</b></button>`).join('');
  document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{grade=Number(b.dataset.grade);selected=list()[0].id;quiz=null;render()});
- document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.setAttribute('aria-pressed',String(b.dataset.mode===mode));b.onclick=()=>{mode=b.dataset.mode;render()}});
- document.querySelector('[data-mode=learn]').textContent=grade<4?'📚 По учебнику':'🔎 Изучай';
+ document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.setAttribute('aria-pressed',String(b.dataset.mode===mode));b.onclick=()=>{mode=b.dataset.mode;render();$('main').scrollIntoView({block:'start'});}});
+ document.querySelector('[data-mode=learn]').textContent='Темы';
  $('progress').textContent=`✦ Изучено ${list().filter(l=>saved.done.includes(l.id)).length} из 8 тем`;
  if(grade<4){const p=WorldTextbook.summary(grade);$('progress').textContent=`✦ Пройдено ${p.done} из ${p.total} тем учебника`;}
  if(mode==='visual')WorldVisualLab.page(grade,WorldVisualLab.active());if(mode==='discover')WorldExplorer.mount(grade,PHOTOS,{mistakes:saved.mistakes});if(mode==='gallery')renderGallery();if(mode==='learn')renderLearn();if(mode==='quiz')renderQuiz();if(mode==='lab')renderLab();if(mode==='passport')renderPassport();
