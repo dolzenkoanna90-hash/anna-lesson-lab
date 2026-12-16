@@ -171,12 +171,16 @@ const extension={
 };
 Object.assign(sets,extension);
 function label(value){return '<p class="observation-value">'+e(value)+'</p>';}
-function labFrame(id,i,caption){
+function labFrame(id,i,caption,temperatureOverride){
  if(id==='plant')return '<figure class="plant-observation"><div class="plant-observation-view"><img src="'+e(src('plant-root'))+'" alt="'+e(observations['plant-root'][1])+'"><span class="plant-focus" data-part="'+i+'" aria-hidden="true"></span></div><figcaption>'+e(caption||['Корень','Стебель','Лист'][i])+' · Учебная иллюстрация</figcaption></figure>';
  if(['weather','earth','scale'].includes(id)){
  const cues={weather:['−5 °C','0 °C','+5 °C'],earth:['Точка входит в свет','Точка на освещённой стороне','Точка на тёмной стороне'],scale:['1 см = 100 м','2 см = 200 м','3 см = 300 м']};
  if(id==='earth')return '<figure class="plant-observation"><div class="plant-observation-view"><img src="'+e(src('globe-lit'))+'" alt="Глобус освещён с одной стороны"><span class="globe-focus" data-part="'+i+'" aria-hidden="true"></span></div><figcaption>'+e(cues[id][i])+'</figcaption></figure>';
- if(id==='weather')return '<div class="weather-comparison">'+cards(['outdoor-temp'],['Как выглядит прибор'])+'<div class="weather-readout" role="img" aria-label="'+e(cues[id][i])+'"><div class="weather-numbers"><span>+5</span><span>0</span><span>−5</span></div><div class="weather-tube"><i style="height:'+([15,50,85][i])+'%"></i></div>'+label(cues[id][i])+'</div></div>';
+ if(id==='weather'){
+  const temperature=temperatureOverride ?? [-5,0,5][i], reading=(temperature>0?'+':temperature<0?'−':'')+Math.abs(temperature)+' °C', y=t=>187-t*10, level=y(temperature), liquid=temperature<0?'#2168a5':'#b6263b';
+  const ticks=Array.from({length:31},(_,n)=>{const t=15-n, major=t%5===0;return '<path d="M56 '+y(t)+'H'+(major?73:64)+'" stroke="'+(t===0?'#233a56':'#526b85')+'" stroke-width="'+(major?2:1)+'"/>';}).join('');
+  return '<div class="weather-comparison">'+cards(['outdoor-temp'],['Как выглядит прибор'])+'<div class="weather-readout" role="img" aria-label="Температура '+e(reading)+'"><svg viewBox="0 0 124 369" width="124" height="369" aria-hidden="true" style="grid-column:1/-1;max-width:100%;height:auto;margin:auto;display:block"><rect x="34" y="22" width="18" height="327" rx="9" fill="#e1e9ee" stroke="#526b85" stroke-width="2"/><circle cx="43" cy="351" r="13" fill="#e1e9ee" stroke="#526b85" stroke-width="2"/><rect x="38" y="'+level+'" width="10" height="'+(351-level)+'" fill="'+liquid+'" data-temperature="'+temperature+'"/><circle cx="43" cy="351" r="8" fill="'+liquid+'"/>'+ticks+'<g font-size="15" font-weight="700" fill="#233a56"><text x="79" y="42">+15</text><text x="79" y="92">+10</text><text x="79" y="142">+5</text><text x="79" y="192">0</text><text x="79" y="242">−5</text><text x="79" y="292">−10</text><text x="79" y="342">−15</text><text x="79" y="24" font-size="12">°C</text></g></svg>'+label(reading)+'</div></div>';
+ }
  return cards(sets[id].frames[i],['Линейка и план'])+label(cues[id][i]);
  }
 
@@ -191,7 +195,7 @@ window.WorldObservation={cards,presentation,labFrame,label,src};
 </script><script>
 /* Вопрос — модель — действие — вывод; авторские материалы к уроку. */
 window.LESSON_CARDS=[
-{g:2,id:'weather',model:true,t:'Как читать термометр?',time:10,goal:'Читать шкалу и объяснять, зачем нужен знак перед числом.',materials:'Модель «Как читать термометр?» или рисунок шкалы на доске.',
+{g:2,id:'weather',model:true,t:'Как узнать температуру по термометру?',time:10,goal:'Определять температуру по шкале и объяснять значение знаков «+» и «−».',materials:'Модель «Как узнать температуру по термометру?» или рисунок шкалы на доске.',
 ask:'На двух термометрах стоит число 5. Как узнать, где теплее?',show:'Покажи шкалу с отметками −5, 0 и +5. Пусть один ученик укажет ноль, другой сравнит показания.',do:'В парах нарисуйте две шкалы: −4 °C и +4 °C. Обведите ноль и покажите, где теплее.',out:'Ниже нуля записываем температуру со знаком «−», выше нуля — со знаком «+».',steps:['−5 °C: ниже нуля','0 °C: граница','+5 °C: выше нуля'],
 qs:[['Что ниже нуля?',['+3 °C','−3 °C','+1 °C'],1,'Минус показывает, что температура ниже нуля.'],['Утром −2 °C, днём +2 °C. Когда теплее?',['Днём','Утром','Одинаково'],0,'Положительное число на шкале выше отрицательного.'],['На сколько градусов изменилось показание от −2 до +2 °C?',['На 2','На 4','Не изменилось'],1,'На шкале два шага до нуля и два после нуля.']],
 open:'На улице было +3 °C, стало −1 °C. Нарисуй шкалу и объясни изменение.',key:'Столбик опустился на 4 деления: три до нуля и одно ниже.'},
@@ -413,7 +417,7 @@ q:'Какая часть растения первой получает воду
 ['Божья коровка','6 ног','У взрослого насекомого три пары ног: 3 слева и 3 справа.'],
 ['Паук','8 ног','У паука четыре пары ног. Паук не насекомое.']],
 q:'На рисунке у животного четыре пары ног. Кто это?',options:['Божья коровка','Паук'],correct:1,why:'Четыре пары — это восемь ног. Столько ног у паука на рисунке.',attempt:'На фотографии насекомого попробуй найти все ноги. Если часть скрыта, не делай вывод только по этому снимку.',note:'На схеме я насчитал(а) … . На фото видно …'},
-{id:'weather',grade:2,topic:'g2c2t3',title:'Как читать термометр?',intro:'Переключай показания и следи, где заканчивается цветной столбик.',steps:[
+{id:'weather',grade:2,topic:'g2c2t3',title:'Как узнать температуру по термометру?',intro:'Переключай показания и следи, где заканчивается цветной столбик.',steps:[
 ['−5 °C','−5 °C','Столбик ниже нуля. Это пять градусов мороза.'],
 ['0 °C','0 °C','Столбик у нулевой отметки.'],
 ['+5 °C','+5 °C','Столбик выше нуля. Это пять градусов тепла.']],
@@ -448,6 +452,23 @@ q:'Между точками на плане 4 см. Каково расстоя
 (function () {
 'use strict';
 const D=window.VISUAL_LAB,esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const weatherExercises=[
+ ['Найди показание','От нуля сделайте три шага вверх. Какую температуру покажет термометр?','+3 °C. Это три градуса выше нуля.'],
+ ['Перейди через ноль','Установите −2 °C. Температура повысилась на 4 °C. Что покажет термометр?','+2 °C: два градуса до нуля и ещё два выше.'],
+ ['Проследи похолодание','Установите +4 °C. Температура понизилась на 5 °C. Какое будет показание?','−1 °C: четыре градуса до нуля и ещё один ниже.'],
+ ['Сравни утро и день','Утром −4 °C, днём −1 °C. Когда было теплее и на сколько градусов?','Днём теплее на 3 °C. Обе температуры ниже нуля.'],
+ ['Сравни показания на краях шкалы','В одной камере −15 °C, в другой +15 °C. Где теплее и на сколько градусов?','Во второй: от −15 до 0 — 15 градусов, и от 0 до +15 — ещё 15. Разница 30 °C.'],
+ ['Разбери ошибку','Ученик увидел столбик на три деления ниже нуля и записал +3 °C. Как исправить запись?','Нужно записать −3 °C: столбик ниже нулевой отметки.']
+];
+function weatherPanel(){return '<section class="vl-do" aria-label="Практика с термометром"><h3>Практика у доски</h3><div class="vl-steps board-controls"><button type="button" data-weather-delta="-1">−1 °C</button><button type="button" data-weather-reset>Вернуть к 0 °C</button><button type="button" data-weather-delta="1">+1 °C</button></div><p>Одно деление — один градус. Сначала выслушайте прогноз класса, затем покажите результат.</p><ol>'+weatherExercises.map(([title,prompt,answer])=>'<li><strong>'+esc(title)+'.</strong> '+esc(prompt)+'<details><summary>Показать ответ</summary><p>'+esc(answer)+'</p></details></li>').join('')+'</ol></section>';}
+function bindWeather(root,frame,after){
+ root.querySelectorAll('[data-weather-delta],[data-weather-reset]').forEach(button=>button.onclick=()=>{
+  const current=Number(frame.querySelector('[data-temperature]')?.dataset.temperature??0);
+  const t=button.hasAttribute('data-weather-reset')?0:Math.max(-15,Math.min(15,current+Number(button.dataset.weatherDelta)));
+  frame.innerHTML=window.WorldObservation.labFrame('weather',1,null,t);
+  after?.(t);
+ });
+}
 function svg(d,i){return window.WorldObservation.labFrame(d.id,i,d.steps[i][0]);}
 let active=null;
 const results=new Map();
@@ -459,9 +480,16 @@ function page(grade,id){
  main.innerHTML=`<section class="vl" aria-labelledby="vl-title"><div class="vl-head"><div><div class="eyebrow">ЛАБОРАТОРИЯ ОБЪЯСНЕНИЙ · ${grade} КЛАСС</div><h2 id="vl-title">Наглядные объяснения</h2><p>Посмотри модель, предскажи ответ и проверь себя. Потом попробуй то же на знакомом примере.</p></div>${grade>=1?`<a class="vl-jump" href="urok/#${d.id}">Карточка для урока и закрепления</a>`:""}<button type="button" data-visual-back>К темам класса</button></div>
  <div class="vl-pick" aria-label="Выбор модели">${set.map(x=>`<button type="button" aria-pressed="${x===d}" data-vl-lesson="${x.id}">${esc(x.title)}</button>`).join('')}</div>
  <article class="vl-card"><h3>${esc(d.title)}</h3><p>${esc(d.intro)}</p><div class="vl-layout"><div><div class="vl-frame">${svg(d,0)}</div><div class="vl-steps" aria-label="Состояния модели">${d.steps.map((s,i)=>`<button type="button" aria-pressed="${i===0}" data-vl-step="${i}">${esc(s[0])}</button>`).join('')}</div></div><div class="vl-reading" aria-live="polite" aria-atomic="true"><strong>${esc(d.steps[0][1])}</strong><p>${esc(d.steps[0][2])}</p><small>${window.WorldObservation?.labFrame(d.id,0)?'Сравни детали на иллюстрациях':'Учебная схема, не в масштабе'}</small></div></div>
+ ${d.id==='weather'?weatherPanel():''}
  <div class="vl-check"><h4>Проверь себя</h4><p>${esc(d.q)}</p><div class="vl-options">${d.options.map((s,i)=>`<button type="button" data-vl-answer="${i}">${esc(s)}</button>`).join('')}</div><p class="vl-feedback" role="status"></p></div>
  <div class="vl-do"><h4>Попробуй сам</h4><p>${esc(d.attempt)}</p><p class="vl-starter"><strong>Начни вывод так:</strong> ${esc(d.note)}</p></div>
  <ol class="vl-print">${d.steps.map(s=>`<li><strong>${esc(s[1])}.</strong> ${esc(s[2])}</li>`).join('')}</ol></article></section>`;
+ if(d.id==='weather')bindWeather(main,main.querySelector('.vl-frame'),t=>{
+  const reading=main.querySelector('.vl-reading');
+  reading.querySelector('strong').textContent=(t>0?'+':t<0?'−':'')+Math.abs(t)+' °C';
+  reading.querySelector('p').textContent=t>0?'Столбик выше нуля.':t<0?'Столбик ниже нуля.':'Столбик на нулевой отметке.';
+  main.querySelectorAll('[data-vl-step]').forEach((b,i)=>b.setAttribute('aria-pressed',String(t===[-5,0,5][i])));
+ });
  const feedback=main.querySelector('.vl-feedback');
  function respond(i){
    const yes=i===d.correct;
@@ -480,7 +508,7 @@ function page(grade,id){
  });
  main.querySelectorAll('[data-vl-lesson]').forEach(b=>b.onclick=()=>{page(grade,b.dataset.vlLesson); main.querySelector('[data-vl-lesson][aria-pressed=true]').focus()});
 }
-window.WorldVisualLab={presentation:id=>{const d=D.find(x=>x.id===id);return d?{names:d.steps.map(x=>x[0]),render:i=>svg(d,i)}:null},page,opener,gradeFor:id=>D.find(d=>d.id===id)?.grade,active:()=>active};
+window.WorldVisualLab={weatherPanel,bindWeather,presentation:id=>{const d=D.find(x=>x.id===id);return d?{names:d.steps.map(x=>x[0]),render:i=>svg(d,i)}:null},page,opener,gradeFor:id=>D.find(d=>d.id===id)?.grade,active:()=>active};
 })();
 
 </script><script>
@@ -498,13 +526,14 @@ function plan(d,root){
  const schem=memory[d.id]||d.steps;
  const baseQuestion=d.ask.replace(/\s*\(\d+ минут[а-я]*\.\)\s*$/i,'');
  const board=model||{names:[],render:()=>`<ol class="board-flow">${schem.map(s=>'<li>'+E(s)+'</li>').join('')}</ol>`};
- root.innerHTML=`<section class="board" aria-labelledby="board-question"><h1 id="board-question">${E(board.questions?.[0]||baseQuestion)}</h1><div class="board-figure" aria-live="polite">${board.render(0)}</div><div class="board-controls">${board.names.map((x,i)=>`<button type="button" data-board-step="${i}" aria-pressed="${i===0}">${E(x)}</button>`).join('')}<a href="#${d.id}" id="board-back">К плану урока</a></div></section>`;
+ root.innerHTML=`<section class="board" aria-labelledby="board-question"><h1 id="board-question">${E(board.questions?.[0]||baseQuestion)}</h1><div class="board-figure" aria-live="polite">${board.render(0)}</div>${d.id==='weather'?window.WorldVisualLab.weatherPanel():''}<div class="board-controls">${board.names.map((x,i)=>`<button type="button" data-board-step="${i}" aria-pressed="${i===0}">${E(x)}</button>`).join('')}<a href="#${d.id}" id="board-back">К плану урока</a></div></section>`;
  [...root.querySelectorAll('[data-board-step]')].forEach(b=>b.onclick=()=>{
   const i=Number(b.dataset.boardStep);
   root.querySelector('#board-question').textContent=board.questions?.[i]||baseQuestion;
   root.querySelector('.board-figure').innerHTML=board.render(i);
   root.querySelectorAll('[data-board-step]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  });
+ if(d.id==='weather')window.WorldVisualLab.bindWeather(root,root.querySelector('.board-figure'),t=>root.querySelectorAll('[data-board-step]').forEach((b,i)=>b.setAttribute('aria-pressed',String(t===[-5,0,5][i]))));
  root.querySelector('#board-back').href=location.pathname+'#'+d.id;
 }
 window.ClassroomBoard={plan};

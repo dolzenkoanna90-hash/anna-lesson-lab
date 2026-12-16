@@ -76,12 +76,16 @@ const extension={
 };
 Object.assign(sets,extension);
 function label(value){return '<p class="observation-value">'+e(value)+'</p>';}
-function labFrame(id,i,caption){
+function labFrame(id,i,caption,temperatureOverride){
  if(id==='plant')return '<figure class="plant-observation"><div class="plant-observation-view"><img src="'+e(src('plant-root'))+'" alt="'+e(observations['plant-root'][1])+'"><span class="plant-focus" data-part="'+i+'" aria-hidden="true"></span></div><figcaption>'+e(caption||['Корень','Стебель','Лист'][i])+' · Учебная иллюстрация</figcaption></figure>';
  if(['weather','earth','scale'].includes(id)){
  const cues={weather:['−5 °C','0 °C','+5 °C'],earth:['Точка входит в свет','Точка на освещённой стороне','Точка на тёмной стороне'],scale:['1 см = 100 м','2 см = 200 м','3 см = 300 м']};
  if(id==='earth')return '<figure class="plant-observation"><div class="plant-observation-view"><img src="'+e(src('globe-lit'))+'" alt="Глобус освещён с одной стороны"><span class="globe-focus" data-part="'+i+'" aria-hidden="true"></span></div><figcaption>'+e(cues[id][i])+'</figcaption></figure>';
- if(id==='weather')return '<div class="weather-comparison">'+cards(['outdoor-temp'],['Как выглядит прибор'])+'<div class="weather-readout" role="img" aria-label="'+e(cues[id][i])+'"><div class="weather-numbers"><span>+5</span><span>0</span><span>−5</span></div><div class="weather-tube"><i style="height:'+([15,50,85][i])+'%"></i></div>'+label(cues[id][i])+'</div></div>';
+ if(id==='weather'){
+  const temperature=temperatureOverride ?? [-5,0,5][i], reading=(temperature>0?'+':temperature<0?'−':'')+Math.abs(temperature)+' °C', y=t=>187-t*10, level=y(temperature), liquid=temperature<0?'#2168a5':'#b6263b';
+  const ticks=Array.from({length:31},(_,n)=>{const t=15-n, major=t%5===0;return '<path d="M56 '+y(t)+'H'+(major?73:64)+'" stroke="'+(t===0?'#233a56':'#526b85')+'" stroke-width="'+(major?2:1)+'"/>';}).join('');
+  return '<div class="weather-comparison">'+cards(['outdoor-temp'],['Как выглядит прибор'])+'<div class="weather-readout" role="img" aria-label="Температура '+e(reading)+'"><svg viewBox="0 0 124 369" width="124" height="369" aria-hidden="true" style="grid-column:1/-1;max-width:100%;height:auto;margin:auto;display:block"><rect x="34" y="22" width="18" height="327" rx="9" fill="#e1e9ee" stroke="#526b85" stroke-width="2"/><circle cx="43" cy="351" r="13" fill="#e1e9ee" stroke="#526b85" stroke-width="2"/><rect x="38" y="'+level+'" width="10" height="'+(351-level)+'" fill="'+liquid+'" data-temperature="'+temperature+'"/><circle cx="43" cy="351" r="8" fill="'+liquid+'"/>'+ticks+'<g font-size="15" font-weight="700" fill="#233a56"><text x="79" y="42">+15</text><text x="79" y="92">+10</text><text x="79" y="142">+5</text><text x="79" y="192">0</text><text x="79" y="242">−5</text><text x="79" y="292">−10</text><text x="79" y="342">−15</text><text x="79" y="24" font-size="12">°C</text></g></svg>'+label(reading)+'</div></div>';
+ }
  return cards(sets[id].frames[i],['Линейка и план'])+label(cues[id][i]);
  }
 
