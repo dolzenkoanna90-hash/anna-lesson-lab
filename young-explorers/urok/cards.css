@@ -48,3 +48,13 @@ body.board-mode{background:#eaf5f7}body.board-mode .top,body.board-mode .hero,bo
 #topic-pick:focus-visible{outline:3px solid #ad6900;outline-offset:2px}
 .card-share a:first-child{background:var(--accent);border-color:var(--accent);color:white}.pupil-entry #cardList,.board-mode #cardList{display:none}
 @media(max-width:580px){#topic-pick{width:100%}.card-share,.switch{gap:.4rem}.card-share .btn,.switch button{flex:1 1 auto;justify-content:center}.hero{padding-top:.8rem}}
+/* На проекторе сначала шкала и управление, затем задания. */
+.board:has(.weather-comparison){justify-content:flex-start;gap:.45rem;padding:.65rem 0}
+.board:has(.weather-comparison)>h1{font-size:clamp(1.2rem,3vw,2.25rem)}
+.board:has(.weather-comparison)>.board-controls{order:-1}
+.board .weather-comparison{display:block}
+.board .weather-comparison>.observation-set,.board .weather-comparison>.observation-note{display:none}
+.board .weather-readout{min-height:0;padding:.2rem;gap:.12rem}
+.board .weather-readout svg{width:auto;height:clamp(190px,42vh,330px);max-height:none}
+.board .weather-readout .observation-value{margin:.1rem auto}
+.board:has(.weather-comparison) .vl-do h3{margin:.35rem 0}
