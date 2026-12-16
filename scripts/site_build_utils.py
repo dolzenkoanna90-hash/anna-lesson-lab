@@ -39,6 +39,9 @@ def update_sitemap(root, paths):
         previous = {node.text for node in ET.parse(target).iter()
                     if node.tag.endswith('}loc') and node.text}
     candidates = set(paths)
+    # New standalone material landings can be published between inventory refreshes.
+    candidates.update(p.relative_to(root).as_posix()
+                      for p in (root / 'materials').glob('*/index.html'))
     candidates.update(p for u in previous if (p := page_path(u)))
     urls = sorted({BASE + quote(p[:-10] if p.endswith('index.html') else p, safe='/')
                    for p in candidates if public_path(root, p)})

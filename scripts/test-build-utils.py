@@ -24,6 +24,21 @@ class BuildUtilsTest(unittest.TestCase):
             self.assertEqual(set(result), set(initial) | {BASE+'catalog/new/'})
             self.assertEqual(result, update_sitemap(root, []))
 
+    def test_sitemap_discovers_new_material_landings_without_inventory_refresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for path, robots in (
+                ('materials/new/index.html', ''),
+                ('materials/private/index.html', '<meta name="robots" content="noindex">'),
+                ('materials/new/teacher-key.html', ''),
+                ('downloads/new/index.html', ''),
+            ):
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text('<head><title>Test</title>'+robots+'</head>')
+            self.assertEqual(update_sitemap(root, []), [BASE+'materials/new/'])
+            self.assertEqual(update_sitemap(root, []), [BASE+'materials/new/'])
+
     def test_metadata_keeps_body_and_existing_description(self):
         original = '<html><head><title>Правило &amp; пример</title><meta name="description" content="Точное описание"></head><body><script>let n=1;</script></body></html>'
         new = add_metadata(original, 'vpr/trainers/5.html')
