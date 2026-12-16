@@ -9,16 +9,20 @@ function setTheme(){document.body.classList.toggle('light',saved.theme==='light'
 $('theme').onclick=()=>{saved.theme=saved.theme==='light'?'dark':'light';persist();setTheme()};setTheme();
 $('guide').onclick=()=>$('help').showModal();$('closeHelp').onclick=()=>$('help').close();
 function render(){
+ const first=window.LESSON_CARDS.find(x=>x.g===grade);
+ if(first)document.querySelector('.teacher-main').href='urok/#'+first.id;
+ const pick=$('entry-grade');if(pick&&Number(pick.value)!==grade){pick.value=String(grade);pick.dispatchEvent(new Event('change'));}
+ $('grade4-route').hidden=grade!==4;
  document.querySelectorAll('audio').forEach(a=>a.pause());
  $('grades').innerHTML=grades.map((g,i)=>`<button class="grade ${grade===i+1?'active':''}" data-grade="${i+1}" aria-pressed="${grade===i+1}"><b>${i+1} класс</b></button>`).join('');
- document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{grade=Number(b.dataset.grade);selected=list()[0].id;quiz=null;render()});
+ document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{grade=Number(b.dataset.grade);selected=list()[0].id;quiz=null;history.replaceState(null,'','#class-'+grade);render()});
  document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===mode);b.setAttribute('aria-pressed',String(b.dataset.mode===mode));b.onclick=()=>{mode=b.dataset.mode;render();$('main').scrollIntoView({block:'start'});}});
  document.querySelector('[data-mode=learn]').textContent='Темы';
  $('progress').textContent=`✦ Изучено ${list().filter(l=>saved.done.includes(l.id)).length} из 8 тем`;
  if(grade<4){const p=WorldTextbook.summary(grade);$('progress').textContent=`✦ Пройдено ${p.done} из ${p.total} тем учебника`;}
  if(mode==='visual')WorldVisualLab.page(grade,WorldVisualLab.active());if(mode==='discover')WorldExplorer.mount(grade,PHOTOS,{mistakes:saved.mistakes});if(mode==='gallery')renderGallery();if(mode==='learn')renderLearn();if(mode==='quiz')renderQuiz();if(mode==='lab')renderLab();if(mode==='passport')renderPassport();
 }
-function renderLearn(){if(grade<4){WorldTextbook.mount(grade,PHOTOS,'learn');return}let l=lesson();$('main').innerHTML=`<div class="layout"><aside class="card"><h3>Маршрут исследователя</h3><p class="hint">${grade} класс · 8 остановок</p><div class="topics">${list().map((x,i)=>`<button class="topic ${selected===x.id?'selected':''}" data-lesson="${x.id}" aria-pressed="${selected===x.id}"><span>${x.icon}</span>${x.title}<small>${saved.done.includes(x.id)?'✓':String(i+1).padStart(2,'0')}</small></button>`).join('')}</div></aside><article class="card lesson"><div class="lesson-top"><div class="eyebrow">ОСТАНОВКА ${list().indexOf(l)+1} / 8 · ${grade} КЛАСС</div><h2>${l.title}</h2><p>${l.intro}</p></div>${WorldVisualLab.opener(l.id)}${lessonPhotos(l)}${WorldVisuals.lesson4(l.id)}<div class="facts">${l.facts.map((f,i)=>`<div class="fact"><small>ОТКРЫТИЕ 0${i+1}</small>${f}</div>`).join('')}</div><div class="activity"><h3>🔎 Попробуй сам</h3><p>${l.task}</p></div><div class="lesson-actions"><button class="primary" id="topicQuiz">Проверить себя →</button><button id="markDone">${saved.done.includes(l.id)?'✓ Тема изучена':'Отметить изученной'}</button>${l.title==='Природные зоны России'?'<a class="primary" href="expedition/index.html" target="_blank" rel="noopener">Полная экспедиция ↗</a>':''}</div></article></div>`;
+function renderLearn(){if(grade<4){WorldTextbook.mount(grade,PHOTOS,'learn');return}let l=lesson();$('main').innerHTML=`<div class="layout"><aside class="card"><h3>Маршрут исследователя</h3><p class="hint">${grade} класс · 8 остановок</p><div class="topics">${list().map((x,i)=>`<button class="topic ${selected===x.id?'selected':''}" data-lesson="${x.id}" aria-pressed="${selected===x.id}"><span>${x.icon}</span>${x.title}<small>${saved.done.includes(x.id)?'✓':String(i+1).padStart(2,'0')}</small></button>`).join('')}</div></aside><article class="card lesson"><div class="lesson-top"><div class="eyebrow">ОСТАНОВКА ${list().indexOf(l)+1} / 8 · ${grade} КЛАСС</div><h2>${l.title}</h2><p>${l.intro}</p></div>${WorldVisualLab.opener(l.id)}${lessonPhotos(l)}${WorldVisuals.lesson4(l.id)}<div class="facts">${l.facts.map((f,i)=>`<div class="fact"><small>ОТКРЫТИЕ 0${i+1}</small>${f}</div>`).join('')}</div><div class="activity"><h3>🔎 Попробуй сам</h3><p>${l.task}</p></div><div class="lesson-actions"><button class="primary" id="topicQuiz">Проверить себя →</button><button id="markDone">${saved.done.includes(l.id)?'✓ Тема изучена':'Отметить изученной'}</button>${l.title==='Природные зоны России'?'<a class="primary" href="expedition/">Полная экспедиция ↗</a>':''}</div></article></div>`;
  bindPhotos();document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{selected=b.dataset.lesson;renderLearn()});
  $('topicQuiz').onclick=()=>{mode='quiz';startQuiz('topic');render()};$('markDone').onclick=()=>{saved.done=saved.done.includes(l.id)?saved.done.filter(x=>x!==l.id):[...saved.done,l.id];persist();render()};
 }
@@ -59,7 +63,18 @@ document.addEventListener('click',e=>{
  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
  $('main').scrollIntoView({block:'start'});
 });
-const visualRoute=location.hash.match(/^#visual(?:-([a-z]+))?$/);
-if(visualRoute){const modelGrade=WorldVisualLab.gradeFor(visualRoute[1]);if(modelGrade){grade=modelGrade;selected=list()[0].id;}mode='visual';}
-render();
-if(visualRoute?.[1]&&WorldVisualLab.gradeFor(visualRoute[1]))WorldVisualLab.page(grade,visualRoute[1]);
+function openRoute(){
+ const key=location.hash;
+ const v=key.match(/^#visual(?:-([a-z]+))?$/), l=key.match(/^#lab-([1-4])$/), c=key.match(/^#class-([1-4])$/);
+ const t=key.match(/^#topic-(g([1-3])c\d+t\d+)$/);
+ if(v){const modelGrade=WorldVisualLab.gradeFor(v[1]);if(modelGrade)grade=modelGrade;mode='visual';}
+ else if(l||c){grade=Number((l||c)[1]);mode=l?'lab':'learn';}
+ else if(t){grade=Number(t[2]);mode='learn';}
+ else {render();return;}
+ selected=list()[0].id;quiz=null;render();
+ if(v?.[1]&&WorldVisualLab.gradeFor(v[1]))WorldVisualLab.page(grade,v[1]);
+ if(t)WorldTextbook.openTopic?.(t[1],false);
+ if(v||l||t)$('main').scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',openRoute);
+openRoute();

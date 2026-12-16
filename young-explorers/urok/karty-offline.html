@@ -44,6 +44,28 @@ body.board-mode{background:#eaf5f7}body.board-mode .top,body.board-mode .hero,bo
 .board{min-height:100svh;display:flex;flex-direction:column;gap:clamp(.6rem,2vh,1.4rem);justify-content:center;padding:1rem 0}.board h1{text-align:center;margin:0;font-size:clamp(1.5rem,4.5vw,3.7rem);line-height:1.13;overflow-wrap:anywhere}.board-figure{padding:.45rem;border-radius:1.2rem;background:white;border:1px solid #bfdbe0;min-width:0}.board svg{display:block;width:min(100%,960px);max-height:62vh;margin:auto}.board .board-flow{display:flex;list-style:none;gap:1.5rem;margin:0;padding:clamp(.6rem,3vw,2rem);align-items:stretch}.board-flow li{flex:1;background:#e0f4ef;border:1px solid #acd3c9;border-radius:.9rem;padding:clamp(.65rem,2vw,1.25rem);font-size:clamp(1.05rem,2.8vw,2.15rem);font-weight:750;text-align:center;position:relative;line-height:1.22;min-width:0;overflow-wrap:anywhere}.board-flow li+li::before{content:'→';position:absolute;left:-1.4rem;top:calc(50% - 1em);color:#075449}.board-flow svg{width:min(100%,125px);margin:auto auto .35rem}.board-controls{display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}.board-controls a{min-height:44px;padding:.5rem;display:inline-flex;align-items:center;font-size:.93rem}.board .atlas-ice-view{display:block}.board .atlas-ice-view>div,.board .atlas-flow small{display:none}.board .atlas-flow{font-size:clamp(1rem,2.6vw,2rem)}.board .atlas-flow svg{max-width:140px}
 @media(max-width:630px){.board .board-flow{flex-direction:column;gap:1.25rem}.board-flow li+li::before{content:'↓';left:calc(50% - .4em);top:-1.25rem}.board svg{max-height:none}.board .atlas-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.board .atlas-flow li+li::before{display:none}}
 
+/* Спокойная навигация для учителя. */
+.hero{padding:1.2rem 0 .65rem}.hero p:not(.tag){margin:.4rem 0}.hero h1{font-size:clamp(1.7rem,5vw,2.65rem)}
+#cardList{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .75rem;margin:.7rem 0 1rem}
+#cardList label{font-weight:750}#topic-pick{background:#fff;color:var(--ink);border:1px solid #769690;border-radius:.6rem;min-height:44px;min-width:0;max-width:100%;padding:.42rem .6rem;font:inherit}
+#topic-pick:focus-visible{outline:3px solid #ad6900;outline-offset:2px}
+.card-share a:first-child{background:var(--accent);border-color:var(--accent);color:white}.pupil-entry #cardList,.board-mode #cardList{display:none}
+@media(max-width:580px){#topic-pick{width:100%}.card-share,.switch{gap:.4rem}.card-share .btn,.switch button{flex:1 1 auto;justify-content:center}.hero{padding-top:.8rem}}
+/* На проекторе сначала шкала и управление, затем задания. */
+.board:has(.weather-comparison){justify-content:flex-start;gap:.45rem;padding:.65rem 0}
+.board:has(.weather-comparison)>h1{font-size:clamp(1.2rem,3vw,2.25rem)}
+.board:has(.weather-comparison)>.board-controls{order:-1}
+.board .weather-comparison{display:block}
+.board .weather-comparison>.observation-set,.board .weather-comparison>.observation-note{display:none}
+.board .weather-readout{min-height:0;padding:.2rem;gap:.12rem}
+.board .weather-readout svg{width:auto;height:clamp(190px,42vh,330px);max-height:none}
+.board .weather-readout .observation-value{margin:.1rem auto}
+.board:has(.weather-comparison) .vl-do h3{margin:.35rem 0}
+
+@media print{.card-share,.board-controls,.card-observation summary{display:none!important}}
+.tilt-diagram{margin:0 auto;text-align:center;max-width:760px}
+.tilt-diagram figcaption{font-size:clamp(1rem,2.4vw,1.35rem);font-weight:750;margin:.5rem}
+
 </style><style>
 .observation-set{display:grid;grid-template-columns:repeat(var(--obs-columns,1),minmax(0,1fr));gap:clamp(.5rem,2vw,1.25rem);width:min(100%,1000px);margin-inline:auto;align-items:stretch}
 .observation-set[data-count="2"]{--obs-columns:2}.observation-set[data-count="3"]{--obs-columns:3}
@@ -520,9 +542,21 @@ const memory={
  food:['🌿 Трава','🦗 Кузнечик','🐸 Лягушка'],
  zones:['Тундра','Климат и растения','Тайга']
 };
+const tiltBoard={names:['Июнь','Декабрь'],render:i=>{
+ const june=i===0,month=june?'Июнь':'Декабрь',earth=june?106:374,rayEnd=june?163:317,rayStart=june?213:267;
+ const caption=june?'Северное полушарие наклонено к Солнцу: в России лето, в Австралии зима.':'Южное полушарие наклонено к Солнцу: в России зима, в Австралии лето.';
+ return `<figure class="tilt-diagram"><svg viewBox="0 0 480 233" role="img" aria-label="${E(month)}. ${E(caption)} Ось Земли сохраняет направление.">
+ <defs><marker id="tilt-ray-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="#9a5d00"/></marker></defs>
+ <circle cx="240" cy="114" r="24" fill="#f9bd43" stroke="#9a5d00" stroke-width="2"/><text x="240" y="76" text-anchor="middle" fill="#543600" font-size="17">Солнце</text>
+ <path d="M${rayStart} 105H${rayEnd}M${rayStart} 122H${rayEnd}" fill="none" stroke="#9a5d00" stroke-width="3" marker-end="url(#tilt-ray-tip)"/>
+ <circle cx="${earth}" cy="114" r="48" fill="#d5ecff" stroke="#1c5472" stroke-width="3"/>
+ <path d="M${earth-41} 96l82 36" stroke="#28765e" stroke-width="3"/><path d="M${earth-29} 181l58-134" stroke="#18364e" stroke-width="3"/>
+ <g font-size="16" font-weight="700" fill="#18364e" text-anchor="middle"><text x="${earth+30}" y="39">С</text><text x="${earth-30}" y="199">Ю</text><text x="${earth}" y="223">${month}</text></g>
+ </svg><figcaption>${caption} Направление оси не меняется.</figcaption></figure>`;
+}};
 function plan(d,root){
  const atlas=window.NatureAtlas.presentation?.(d.atlas);
- const model=(['weather','earth','scale'].includes(d.id)?window.WorldVisualLab.presentation?.(d.id):null)||window.WorldObservation?.presentation(d.mini||d.id,atlas)||window.ClassroomMini.picture?.(d.mini)||window.WorldVisualLab.presentation?.(d.id)||atlas;
+ const model=(d.mini==='tilt'?tiltBoard:null)||(['weather','earth','scale'].includes(d.id)?window.WorldVisualLab.presentation?.(d.id):null)||window.WorldObservation?.presentation(d.mini||d.id,atlas)||window.ClassroomMini.picture?.(d.mini)||window.WorldVisualLab.presentation?.(d.id)||atlas;
  const schem=memory[d.id]||d.steps;
  const baseQuestion=d.ask.replace(/\s*\(\d+ минут[а-я]*\.\)\s*$/i,'');
  const board=model||{names:[],render:()=>`<ol class="board-flow">${schem.map(s=>'<li>'+E(s)+'</li>').join('')}</ol>`};
@@ -555,11 +589,12 @@ function face(){
  const saved=fromHash(); if(saved)d=saved;
  if(boardMode){ClassroomBoard.plan(d,$('card'));return;}
  $('grades').innerHTML=[1,2,3,4].map(g=>`<a class="btn" href="${href(D.find(x=>x.g===g))}" ${g===d.g?'aria-current="true"':''}>${g} класс</a>`).join('');
- $('cardList').innerHTML=D.filter(x=>x.g===d.g).map(x=>`<a href="${href(x)}" ${x===d?'aria-current="true"':''}><small>${x.time} минут</small><strong>${esc(x.t)}</strong></a>`).join('');
+ $('cardList').innerHTML=`<label for="topic-pick">Тема урока</label><select id="topic-pick">${D.filter(x=>x.g===d.g).map(x=>`<option value="${esc(x.id)}" ${x===d?'selected':''}>${esc(x.t)}</option>`).join('')}</select>`;
+ $('topic-pick').onchange=e=>{location.hash=e.target.value;};
  const imageModel=!d.mini&&!d.atlas&&WorldObservation.presentation(d.id);
  const stages=[['Спроси класс',d.ask],['Покажи',d.show],['Пусть дети попробуют',d.do],['Запишите вывод',d.out]];
- $('card').innerHTML=`<article class="paper"><div class="card-title"><div><p class="tag">${d.g} КЛАСС · ${d.time} МИНУТ</p><h2 id="topic" tabindex="-1">${esc(d.t)}</h2><p>${esc(d.goal)}</p></div><div class="actions"><button id="print" type="button">Печать листа ученика</button></div></div>
- ${!offline&&!pupilEntry?`<div class="card-share"><a class="btn" href="?mode=board#${d.id}">На экран класса</a><a class="btn" href="?mode=pupil#${d.id}">Открыть ссылку для ученика</a></div>`:''}
+ $('card').innerHTML=`<article class="paper"><div class="card-title"><div><p class="tag">${d.g} КЛАСС · ${d.time} МИНУТ</p><h2 id="topic" tabindex="-1">${esc(d.t)}</h2><p>${esc(d.goal)}</p></div><div class="actions"><button id="print" type="button">Распечатать задания</button></div></div>
+ ${!pupilEntry?`<div class="card-share"><a class="btn" href="?mode=board#${d.id}">На экран класса</a>${offline?'':`<a class="btn" href="?mode=pupil#${d.id}">Задания для ученика</a>`}</div>`:''}
  <div class="switch" aria-label="Режим карточки"><button type="button" data-view="lesson" aria-controls="teacher" aria-pressed="true">План урока</button><button type="button" data-view="pupil" aria-controls="pupil" aria-pressed="false">Закрепление</button></div>
  ${ClassroomMini.markup(d.mini)}<section id="teacher">${NatureAtlas.markup(d.atlas)}<p class="materials"><b>Что подготовить:</b> ${esc(d.materials)}</p><ol class="stages">${stages.map(([h,v])=>`<li><h3>${h}</h3><p>${esc(v)}</p></li>`).join('')}</ol><div class="scheme"><b>Опора для доски</b>${imageModel?`<details class="card-observation"><summary>Открыть иллюстрации</summary>${imageModel.render(0)}${d.id==='nature'?imageModel.render(1):''}</details>`:''}<ol class="${d.arrows?'arrows':''}">${d.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${d.model&&!offline?`<a class="btn" href="../#visual-${d.id}">Открыть интерактивную модель</a>`:(d.id==='zones'||d.atlas==='zones')&&!offline?'<a class="btn" href="../expedition/index.html">Открыть экспедицию по природным зонам</a>':''}</div>
  ${d.levels?`<details class="levels"><summary>Задания трёх уровней</summary><ul>${d.levels.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}<details><summary>Ключ для учителя</summary><ol>${d.qs.map(q=>`<li><b>${mark(q[2])}.</b> ${esc(q[3])}</li>`).join('')}</ol><p><b>Задание 4. Возможный ответ:</b> ${esc(d.key)}</p></details></section>

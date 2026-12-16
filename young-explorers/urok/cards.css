@@ -58,3 +58,7 @@ body.board-mode{background:#eaf5f7}body.board-mode .top,body.board-mode .hero,bo
 .board .weather-readout svg{width:auto;height:clamp(190px,42vh,330px);max-height:none}
 .board .weather-readout .observation-value{margin:.1rem auto}
 .board:has(.weather-comparison) .vl-do h3{margin:.35rem 0}
+
+@media print{.card-share,.board-controls,.card-observation summary{display:none!important}}
+.tilt-diagram{margin:0 auto;text-align:center;max-width:760px}
+.tilt-diagram figcaption{font-size:clamp(1rem,2.4vw,1.35rem);font-weight:750;margin:.5rem}
