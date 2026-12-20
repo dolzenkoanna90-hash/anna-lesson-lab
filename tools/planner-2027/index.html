@@ -13,6 +13,8 @@ button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer;m
 
 .edform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.edform label{font-size:13px;font-weight:650}.edform .wide{grid-column:1/-1}.edform textarea{min-height:61px}.edform .controls{display:flex;flex-wrap:wrap;gap:6px}.editbox summary{font-weight:650;cursor:pointer;padding:7px 0}.editbox{margin:5px 0}.blockrow{border-bottom:1px solid var(--line);padding:9px 0}.blockrow h3{font-size:16px;overflow-wrap:anywhere}.blockrow p,.blockrow a{overflow-wrap:anywhere;margin-top:3px}.blockhead{display:flex;align-items:center;justify-content:space-between;gap:7px}.blockhead>div:first-child{min-width:0}.rowtools{display:flex;flex:none}.deadlineLate{color:#8f294c;font-weight:700}.deadlineDue{color:var(--accent);font-weight:700}.carry{margin-top:9px}.carry button{background:var(--wash);font-size:14px}.daycol .daylessons{margin-top:7px;padding-top:4px;border-top:1px solid var(--line)}.weekdetail{margin-top:8px}.reviewLabel{flex-wrap:nowrap}.reviewLabel label{align-items:flex-start}.reviewLabel label input{margin-top:3px}.two-lines{display:block}.two-lines small{display:block;margin-top:3px}.cell small{line-height:1.28}
 @media(max-width:550px){.edform{gap:6px}.edform label{font-size:13px}.cell small{font-size:10px}.blockhead{align-items:flex-start}}
+.weekly-meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}.metric{border:1px solid var(--line);border-radius:13px;background:var(--wash);padding:9px;min-width:0}.metric b{display:block;font:25px Georgia,serif}.metric span{display:block;color:var(--muted);font-size:13px}.weekly-meta{margin-top:7px}.weekly-meta p{margin:4px 0;overflow-wrap:anywhere}.habit-meter{justify-content:space-between;margin:9px 0}.habit-meter button{min-width:40px}.habit-meter small{display:block}.habit-meter button[aria-pressed=true] small{color:white}.habit-form{max-width:510px;margin-top:8px}.habit-form label{flex:1;min-width:0}.habit-form .primary{flex:none}
+@media(max-width:550px){.weekly-meter{gap:4px}.metric{padding:7px 5px}.metric span{font-size:12px}.habit-meter{gap:4px}.habit-meter button{min-width:36px;padding:4px}}
 </style></head>
 <body><main class="wrap">
 <div class="headrow"><header><img class="mark" src="./icon-modern-192.png" alt="" width="44" height="44"><div class="brand"><small id="brand-kicker">организация учебной недели</small><strong id="brand-name">Планер учителя</strong></div></header><div class="swatches" id="swatches" aria-label="Цветовая тема"></div></div>
@@ -63,12 +65,17 @@ const dt=s=>new Date(s+'T12:00:00'); const add=(d,n)=>new Date(d.getFullYear(),d
 const today=()=>iso(new Date());
 const blank=()=>({theme:'ocean',days:{}}); let state=blank(), date=today()<'2027-01-01'?'2027-01-01':today(), view='day', timer;
 
-const dayBlank=()=>({focus:'',notes:'',water:0,walk:false,read:false,mood:-1,tasks:[],lessons:[],reviews:[]});
+const dayBlank=()=>({focus:'',notes:'',water:0,walk:false,read:false,mood:-1,tasks:[],lessons:[],reviews:[],habitTitle:'',habitDays:[false,false,false,false,false,false,false]});
 const valDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(dt(s))&&iso(dt(s))===s;
 const valId=s=>typeof s==='string'&&/^[a-z0-9-]{1,60}$/i.test(s);
 const field=(s,l)=>{if(typeof s!=='string'||s.length>l)throw Error();return s};
 const safeLink=s=>{try{const u=new URL(s);return (u.protocol==='https:'||u.protocol==='http:')&&!u.username&&!u.password?u.href:''}catch{return ''}};
 function validateExtra(d,a){
+  if(d.habitTitle!==undefined)a.habitTitle=field(d.habitTitle,100);
+  if(d.habitDays!==undefined){
+    if(!Array.isArray(d.habitDays)||d.habitDays.length!==7||d.habitDays.some(v=>typeof v!=='boolean'))throw Error();
+    a.habitDays=[...d.habitDays];
+  }
   if(d.lessons!==undefined){
     if(!Array.isArray(d.lessons)||d.lessons.length>250)throw Error();
     a.lessons=d.lessons.map(t=>{if(!t||!valId(t.id)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time)||!field(t.group,30).trim()||!field(t.topic,160).trim())throw Error();
@@ -78,7 +85,7 @@ function validateExtra(d,a){
   if(d.reviews!==undefined){
     if(!Array.isArray(d.reviews)||d.reviews.length>250)throw Error();
     a.reviews=d.reviews.map(t=>{if(!t||!valId(t.id)||!valDate(t.due)||!field(t.title,160).trim())throw Error();
-      return {id:t.id,title:t.title,group:field(t.group,30),due:t.due,done:Boolean(t.done)};});
+      return {id:t.id,title:t.title,group:field(t.group,30),due:t.due,done:Boolean(t.done),completedOn:valDate(t.completedOn)?t.completedOn:''};});
     if(new Set(a.reviews.map(t=>t.id)).size!==a.reviews.length)throw Error();
   }
 }
@@ -90,7 +97,7 @@ function scoped(data){
   if(personal)return data;
   for(const d of Object.values(data.days)){
     d.tasks=d.tasks.filter(t=>t.group==='school');
-    d.walk=false;d.read=false;d.water=0;d.mood=-1;
+    d.walk=false;d.read=false;d.water=0;d.mood=-1;d.habitTitle='';d.habitDays=[false,false,false,false,false,false,false];
   }
   return data;
 }
@@ -138,7 +145,27 @@ function renderDay(){const d=get(), done=d.tasks.filter(t=>t.done).length, total
 scheduleCard(d)+reviewsCard()+(personal?Object.keys(groups):['school']).map(k=>list(k,d)).join('')+
 (personal?card('span4','◌ Забота о себе','Вода и маленькие привычки.','<div class="counter"><button data-water="-1" aria-label="Убрать стакан" '+(!d.water?'disabled':'')+'>−</button><strong>'+d.water+'</strong><button data-water="1" aria-label="Добавить стакан" '+(d.water>=20?'disabled':'')+'>+</button><span class="sub">стаканов воды</span></div>'+['walk','read'].map((k,i)=>'<div class="item"><label><input type="checkbox" data-habit="'+k+'" '+(d[k]?'checked':'')+'><span>'+['Прогулка','Чтение'][i]+'</span></label></div>').join('')+'<p class="sub" style="margin:8px 0">Прогулки на этой неделе</p><div class="weektrack">'+weekdays.map((n,i)=>{const s=iso(add(w,i));return '<button data-walk="'+s+'" aria-label="Прогулка, '+short(dt(s))+'" aria-pressed="'+get(s).walk+'">'+n+'</button>'}).join('')+'</div>'):'')+
 card('span4','✎ Заметки','Мысли, находки и идеи на потом.','<textarea data-text="notes" maxlength="10000" placeholder="Записать мысль…" aria-label="Заметки дня">'+esc(d.notes)+'</textarea>')}
-function renderWeek(){const m=monday(dt(date)), deadlines=reviewList().filter(r=>!r.done);return card('full','Неделя',short(m)+' – '+short(add(m,6)),'<details style="margin:8px 0 12px"><summary style="cursor:pointer;min-height:36px;font-weight:650">Шаблон школьной недели</summary><p class="hint">'+(personal?'В выбранную неделю добавятся типовые школьные дела и задачи по проектам. Ничего не публикуется автоматически.':'В выбранную неделю добавятся школьные дела: подготовка уроков, проверка работ и планирование. Задачи можно изменить или удалить.')+'</p><button class="primary" id="apply-school-week">Добавить дела на эту неделю</button></details><div class="week">'+weekdays.map((w,i)=>{const d=add(m,i),s=iso(d),v=get(s);return '<section class="daycol '+(s===today()?'mutebg':'')+'"><button data-day="'+s+'" aria-label="Открыть '+title(d)+'">'+w+' · '+d.getDate()+'</button>'+(v.focus?'<p><strong>'+esc(v.focus)+'</strong></p>':'')+(v.tasks.length?v.tasks.map(t=>'<p>'+(t.done?'✓':'○')+' '+esc(t.text)+'</p>').join(''):'<p class="sub">Нет дел</p>')+(v.lessons.length?'<div class="daylessons"><strong class="sub">Уроки</strong>'+sortedLessons(v).map(l=>'<p>'+esc(l.time+' · '+l.group+' · '+l.topic)+'</p>').join('')+'</div>':'')+deadlines.filter(r=>r.due===s).map(r=>'<p class="deadlineDue">Проверить: '+esc(r.title)+'</p>').join('')+'</section>'}).join('')+'</div>')}
+
+function weeklyMetrics(m){
+  const first=iso(m),last=iso(add(m,6)), range=s=>s>=first&&s<=last;
+  const dates=Array.from({length:7},(_,i)=>iso(add(m,i)));
+  const allTasks=dates.flatMap(s=>get(s).tasks), reviews=reviewList();
+  const checked=reviews.filter(r=>r.done&&range(r.completedOn||r.due)).length;
+  const due=reviews.filter(r=>!r.done&&range(r.due));
+  return {checked,due,pending:allTasks.filter(t=>!t.done).length,total:allTasks.length};
+}
+function summaryCard(m){
+  const x=weeklyMetrics(m);
+  const items=x.due.slice(0,3).map(r=>'<p><strong>'+esc(short(dt(r.due)))+'</strong> · '+esc(r.title)+(r.group?' · '+esc(r.group):'')+'</p>').join('');
+  return card('full','Неделя в цифрах','Короткая сводка за выбранную неделю.','<div class="weekly-meter"><div class="metric"><b>'+x.checked+'</b><span>Работ проверено</span></div><div class="metric"><b>'+x.due.length+'</b><span>Сроков на неделе</span></div><div class="metric"><b>'+x.pending+'</b><span>Дел осталось из '+x.total+'</span></div></div><div class="weekly-meta">'+(items||'<p class="sub">На этой неделе нет открытых сроков.</p>')+(x.due.length>3?'<p class="sub">И ещё: '+(x.due.length-3)+'. Полный список в разделе «Сроки проверки».</p>':'')+'</div>');
+}
+function habitCard(m){
+  const a=get(iso(m)), n=a.habitDays.filter(Boolean).length;
+  return card('full','Привычка недели','Одна привычка на неделю. Отмечайте каждый день, когда получилось.',
+  '<form class="form habit-form" id="week-habit-form"><label><input name="habit" aria-label="Привычка недели" maxlength="100" placeholder="Например, читать 15 минут" value="'+esc(a.habitTitle)+'"></label><button class="primary">Сохранить</button></form>'+
+  (a.habitTitle?'<div class="weektrack habit-meter" aria-label="Семь отметок привычки">'+weekdays.map((w,i)=>{const s=short(add(m,i));return '<button data-week-habit="'+i+'" aria-pressed="'+a.habitDays[i]+'" aria-label="'+esc(w+' '+s)+'">'+w+'<small>'+esc(s)+'</small></button>'}).join('')+'</div><p class="sub">'+n+' из 7 дней</p>':'<p class="sub weekly-meta">Введите привычку, чтобы появились отметки.</p>'));
+}
+function renderWeek(){const m=monday(dt(date)), deadlines=reviewList().filter(r=>!r.done);return summaryCard(m)+(personal?habitCard(m):'')+card('full','Неделя',short(m)+' – '+short(add(m,6)),'<details style="margin:8px 0 12px"><summary style="cursor:pointer;min-height:36px;font-weight:650">Шаблон школьной недели</summary><p class="hint">'+(personal?'В выбранную неделю добавятся типовые школьные дела и задачи по проектам. Ничего не публикуется автоматически.':'В выбранную неделю добавятся школьные дела: подготовка уроков, проверка работ и планирование. Задачи можно изменить или удалить.')+'</p><button class="primary" id="apply-school-week">Добавить дела на эту неделю</button></details><div class="week">'+weekdays.map((w,i)=>{const d=add(m,i),s=iso(d),v=get(s);return '<section class="daycol '+(s===today()?'mutebg':'')+'"><button data-day="'+s+'" aria-label="Открыть '+title(d)+'">'+w+' · '+d.getDate()+'</button>'+(v.focus?'<p><strong>'+esc(v.focus)+'</strong></p>':'')+(v.tasks.length?v.tasks.map(t=>'<p>'+(t.done?'✓':'○')+' '+esc(t.text)+'</p>').join(''):'<p class="sub">Нет дел</p>')+(v.lessons.length?'<div class="daylessons"><strong class="sub">Уроки</strong>'+sortedLessons(v).map(l=>'<p>'+esc(l.time+' · '+l.group+' · '+l.topic)+'</p>').join('')+'</div>':'')+deadlines.filter(r=>r.due===s).map(r=>'<p class="deadlineDue">Проверить: '+esc(r.title)+'</p>').join('')+'</section>'}).join('')+'</div>')}
 function renderMonth(){const d=dt(date),first=new Date(d.getFullYear(),d.getMonth(),1,12),last=new Date(d.getFullYear(),d.getMonth()+1,0,12),gap=(first.getDay()+6)%7;return card('full',esc(fmt(first,{month:'long',year:'numeric'}).replace(/^./,x=>x.toUpperCase())),'Нажмите на дату, чтобы открыть день.','<div class="month">'+weekdays.map(w=>'<span class="sub">'+w+'</span>').join('')+'<span></span>'.repeat(gap)+Array.from({length:last.getDate()},(_,i)=>{const p=add(first,i),s=iso(p),v=get(s);return '<button class="cell '+(s===date?'selected ':'')+(s===today()?'today':'')+'" data-day="'+s+'" aria-label="Открыть '+title(p)+'"><strong>'+(i+1)+'</strong>'+(v.mood>=0?' '+moods[v.mood]:'')+(v.tasks.length?'<small>'+v.tasks.filter(t=>t.done).length+'/'+v.tasks.length+' дел</small>':'')+(v.lessons.length?'<small>Уроки: '+v.lessons.length+'</small>':'')+(v.focus?'<small>'+esc(v.focus)+'</small>':'')+'</button>'}).join('')+'</div>')}
 function render(){q('#date').value=date;q('#heroLabel').textContent='МОЙ ПЛАНЕР · '+dt(date).getFullYear();document.querySelectorAll('[data-nav]').forEach(x=>{if(x.dataset.nav!=='today')x.setAttribute('aria-pressed',String(x.dataset.nav===view))});q('#board').innerHTML=view==='week'?renderWeek():view==='month'?renderMonth():renderDay()}
 function changePeriod(n){const d=dt(date);date=iso(view==='month'?new Date(d.getFullYear(),d.getMonth()+n,1,12):add(d,n*(view==='week'?7:1)));render()}
@@ -147,6 +174,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 if(x.themeBtn){state.theme=x.themeBtn;persist();renderTheme();q('[data-theme-btn="'+x.themeBtn+'"]').focus();return}
 if(x.nav){if(x.nav==='today')date=today();view=x.nav==='today'?'day':x.nav;render();return}
 if(x.day){date=x.day;view='day';render();q('#date').focus();return}
+if(x.weekHabit!==undefined&&personal){
+  const m=iso(monday(dt(date))),i=Number(x.weekHabit),a=edit(m);
+  if(a.habitTitle&&i>=0&&i<7){a.habitDays[i]=!a.habitDays[i];persist();render();q('[data-week-habit="'+i+'"]')?.focus()}
+  return;
+}
 if(b.id==='carry-tasks'){
   const dest=iso(add(dt(date),1)), n=movePending();persist();render();notify(n?'Дела перенесены на '+short(dt(dest)):'Нечего переносить');return;
 }
@@ -174,6 +206,11 @@ if(b.id==='import')q('#file').click();
 if(b.id==='export'){let a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=u;a.download='planner-copy-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);notify('Резервная копия подготовлена') }});
 document.addEventListener('submit',e=>{
 const f=e.target;
+if(f.id==='week-habit-form'&&personal){
+  e.preventDefault();const title=String(f.elements.namedItem('habit').value).trim();
+  const a=edit(iso(monday(dt(date))));a.habitTitle=title;persist();render();
+  q('#week-habit-form input').focus();notify(title?'Привычка сохранена':'Привычка скрыта');return
+}
 if(f.id==='lesson-form'||f.id==='review-form'){
   e.preventDefault();const read=k=>String(f.elements.namedItem(k).value).trim();
   if(f.id==='lesson-form'){
@@ -187,14 +224,14 @@ if(f.id==='lesson-form'||f.id==='review-form'){
   const a=edit(f.dataset.origin||date), title=read('title'),due=read('due');
   if(!title||!valDate(due)){notify('Укажите название работы и срок');return}
   const i=a.reviews.findIndex(t=>t.id===f.dataset.edit);
-  const r={id:f.dataset.edit||makeId(),title,group:read('group'),due,done:i>=0?a.reviews[i].done:false};
+  const r={id:f.dataset.edit||makeId(),title,group:read('group'),due,done:i>=0?a.reviews[i].done:false,completedOn:i>=0?(a.reviews[i].completedOn||''):''};
   if(i<0){if(a.reviews.length>=250){notify('Достигнут предел записей на день');return}a.reviews.push(r)}else a.reviews[i]=r;
   persist();render();notify('Срок сохранён');return
 }
 const k=e.target.dataset.form;if(!k)return;e.preventDefault();const input=e.target.querySelector('input'), t=input.value.trim();if(!t)return;edit().tasks.push({id:makeId(),group:k,text:t,done:false});persist();render();q('[data-form="'+k+'"] input').focus();notify('Дело добавлено')});
 document.addEventListener('input',e=>{const field=e.target.dataset.text;if(field){edit()[field]=e.target.value;persist()}});
 document.addEventListener('change',async e=>{const el=e.target,x=el.dataset;
-if(x.reviewCheck){const t=get(x.origin).reviews.find(t=>t.id===x.reviewCheck);if(t){t.done=el.checked;persist();render();if(t.done){q('#reviews-done').open=true}q('[data-review-check="'+x.reviewCheck+'"]')?.focus();notify(t.done?'Отмечено: проверено':'Срок возвращён в открытые')}return}
+if(x.reviewCheck){const t=get(x.origin).reviews.find(t=>t.id===x.reviewCheck);if(t){t.done=el.checked;t.completedOn=t.done?today():'';persist();render();if(t.done){q('#reviews-done').open=true}q('[data-review-check="'+x.reviewCheck+'"]')?.focus();notify(t.done?'Отмечено: проверено':'Срок возвращён в открытые')}return}
 if(x.check){const t=edit().tasks.find(t=>t.id===x.check);if(t){t.done=el.checked;persist();render();q('[data-check="'+x.check+'"]')?.focus()}return}
 if(x.habit){edit()[x.habit]=el.checked;persist();render();q('[data-habit="'+x.habit+'"]')?.focus();return}
 if(el.id==='date'&&el.value&&!isNaN(dt(el.value))){date=el.value;render();return}
