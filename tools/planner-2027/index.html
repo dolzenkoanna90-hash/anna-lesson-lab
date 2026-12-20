@@ -97,10 +97,6 @@ function scoped(data){
 try{
   const saved=localStorage.getItem(key);
   if(saved)state=scoped(validate(JSON.parse(saved)));
-  else if(!personal){
-    const old=localStorage.getItem(personalKey);
-    if(old){state=scoped(validate(JSON.parse(old)));persist()}
-  }
 }catch{q('#storage').textContent='Не удалось прочитать сохранённые записи.'}
 const get=(s=date)=>state.days[s]??dayBlank(); const edit=(s=date)=>state.days[s]??=dayBlank();
 const title=d=>fmt(d,{day:'numeric',month:'long',year:'numeric'});
