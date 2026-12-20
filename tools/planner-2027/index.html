@@ -15,6 +15,13 @@ button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer;m
 @media(max-width:550px){.edform{gap:6px}.edform label{font-size:13px}.cell small{font-size:10px}.blockhead{align-items:flex-start}}
 .weekly-meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}.metric{border:1px solid var(--line);border-radius:13px;background:var(--wash);padding:9px;min-width:0}.metric b{display:block;font:25px Georgia,serif}.metric span{display:block;color:var(--muted);font-size:13px}.weekly-meta{margin-top:7px}.weekly-meta p{margin:4px 0;overflow-wrap:anywhere}.habit-meter{justify-content:space-between;margin:9px 0}.habit-meter button{min-width:40px}.habit-meter small{display:block}.habit-meter button[aria-pressed=true] small{color:white}.habit-form{max-width:510px;margin-top:8px}.habit-form label{flex:1;min-width:0}.habit-form .primary{flex:none}
 @media(max-width:550px){.weekly-meter{gap:4px}.metric{padding:7px 5px}.metric span{font-size:12px}.habit-meter{gap:4px}.habit-meter button{min-width:36px;padding:4px}}
+[data-personal] .hero{background:linear-gradient(112deg,var(--light),var(--wash) 58%,var(--shine))}
+.well{grid-column:1/-1;border-radius:26px;padding:15px;background:linear-gradient(135deg,#fbd2e7,#fae2f0 45%,#e9d8fa);color:#4a2541;border:1px solid #fff9;box-shadow:0 10px 24px #66205115;--ink:#4a2541;--muted:#71445f;--accent:#8f365f;--line:#e6bfd5;--light:#fff9fc;--wash:#ffe7f2}
+.well-title{font:clamp(23px,3vw,34px)/1.15 Georgia,serif;margin:3px 4px 11px}.well-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}.well-grid .card{grid-column:span 4;background:#fff9fcdd;border:1px solid #fff;border-radius:19px}.well-grid .card:last-child{grid-column:1/-1}.well .hint{color:var(--muted)}.well .action-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.well input:not([type=checkbox]){background:white;border:1px solid var(--line);border-radius:8px;padding:6px;min-height:42px;width:100%;min-width:0}.well button{font-size:14px;min-height:44px}.well .icon{min-width:44px}.well .item small{display:block;color:var(--muted)}.water-top{display:flex;gap:12px;align-items:center;margin:8px 0 10px}.water-top strong{font:31px Georgia,serif}.water-glass{height:67px;width:46px;flex:none;border:2px solid #53688a;border-radius:5px 5px 13px 13px;overflow:hidden;position:relative;background:#effaff;transform:perspective(70px) rotateX(-7deg);box-shadow:inset 0 0 0 2px #fff}.water-glass b{position:absolute;inset:auto 0 0;background:linear-gradient(#9bdeee,#5e9ecc);height:var(--fill);transition:height .25s}.rest-face{width:128px;height:128px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(#9f447a var(--arc,0%),#efdaed 0);position:relative}.rest-face:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff8fc}.rest-face strong{position:relative;font-size:26px;font-variant-numeric:tabular-nums}.rest-line{display:flex;justify-content:center;text-align:center}.well-actions summary{cursor:pointer;padding:7px 0;font-weight:650}.well .edform{margin:7px 0}.well .edform button{grid-column:1/-1}.well .rowtools button{background:transparent}
+@media(max-width:850px){.well-grid .card{grid-column:span 6}.well-grid .card:last-child{grid-column:span 6}}
+@media(max-width:550px){.well{margin-bottom:10px;padding:10px}.well-grid{display:block}.well-grid .card{margin-bottom:8px}.well-grid .card:last-child{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){.water-glass b{transition:none}}
+
 </style></head>
 <body><main class="wrap">
 <div class="headrow"><header><img class="mark" src="./icon-modern-192.png" alt="" width="44" height="44"><div class="brand"><small id="brand-kicker">организация учебной недели</small><strong id="brand-name">Планер учителя</strong></div></header><div class="swatches" id="swatches" aria-label="Цветовая тема"></div></div>
@@ -63,7 +70,7 @@ const fmt=(d,opts)=>new Intl.DateTimeFormat('ru-RU',opts).format(d);
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const dt=s=>new Date(s+'T12:00:00'); const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12); const monday=d=>add(d,-((d.getDay()+6)%7));
 const today=()=>iso(new Date());
-const blank=()=>({theme:'ocean',days:{}}); let state=blank(), date=today()<'2027-01-01'?'2027-01-01':today(), view='day', timer;
+const blank=()=>({theme:personal?'berry':'ocean',days:{}}); let state=blank(), date=!personal&&today()<'2027-01-01'?'2027-01-01':today(), view='day', timer;
 
 const dayBlank=()=>({focus:'',notes:'',water:0,walk:false,read:false,mood:-1,tasks:[],lessons:[],reviews:[],habitTitle:'',habitDays:[false,false,false,false,false,false,false]});
 const valDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(dt(s))&&iso(dt(s))===s;
@@ -71,6 +78,7 @@ const valId=s=>typeof s==='string'&&/^[a-z0-9-]{1,60}$/i.test(s);
 const field=(s,l)=>{if(typeof s!=='string'||s.length>l)throw Error();return s};
 const safeLink=s=>{try{const u=new URL(s);return (u.protocol==='https:'||u.protocol==='http:')&&!u.username&&!u.password?u.href:''}catch{return ''}};
 function validateExtra(d,a){
+  if(personal) readWellDay(d,a);
   if(d.habitTitle!==undefined)a.habitTitle=field(d.habitTitle,100);
   if(d.habitDays!==undefined){
     if(!Array.isArray(d.habitDays)||d.habitDays.length!==7||d.habitDays.some(v=>typeof v!=='boolean'))throw Error();
@@ -90,7 +98,81 @@ function validateExtra(d,a){
   }
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
-function validate(x){if(!x||!Object.hasOwn(palettes,x.theme)||!x.days||typeof x.days!=='object'||Array.isArray(x.days))throw Error();const out=blank();out.theme=x.theme;for(const [k,d] of Object.entries(x.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||isNaN(dt(k))||iso(dt(k))!==k||!d||!Array.isArray(d.tasks))throw Error();let a=dayBlank();for(const t of ['focus','notes']){if(typeof d[t]!=='string'||d[t].length>10000)throw Error();a[t]=d[t]}a.water=Math.min(20,Math.max(0,Number(d.water)||0));for(const t of ['walk','read'])a[t]=Boolean(d[t]);a.mood=Number.isInteger(d.mood)&&d.mood>=0&&d.mood<5?d.mood:-1;a.tasks=d.tasks.map(t=>{if(!t||!Object.hasOwn(groups,t.group)||typeof t.text!=='string'||!t.text.trim()||t.text.length>200||typeof t.id!=='string'||!/^[a-z0-9-]{1,60}$/i.test(t.id))throw Error();return {text:t.text,group:t.group,id:t.id,done:Boolean(t.done)}});if(new Set(a.tasks.map(t=>t.id)).size!==a.tasks.length)throw Error();validateExtra(d,a);out.days[k]=a}return out}
+function validate(x){if(!x||!Object.hasOwn(palettes,x.theme)||!x.days||typeof x.days!=='object'||Array.isArray(x.days))throw Error();const out=blank();out.theme=x.theme;for(const [k,d] of Object.entries(x.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||isNaN(dt(k))||iso(dt(k))!==k||!d||!Array.isArray(d.tasks))throw Error();let a=dayBlank();for(const t of ['focus','notes']){if(typeof d[t]!=='string'||d[t].length>10000)throw Error();a[t]=d[t]}a.water=Math.min(20,Math.max(0,Number(d.water)||0));for(const t of ['walk','read'])a[t]=Boolean(d[t]);a.mood=Number.isInteger(d.mood)&&d.mood>=0&&d.mood<5?d.mood:-1;a.tasks=d.tasks.map(t=>{if(!t||!Object.hasOwn(groups,t.group)||typeof t.text!=='string'||!t.text.trim()||t.text.length>200||typeof t.id!=='string'||!/^[a-z0-9-]{1,60}$/i.test(t.id))throw Error();return {text:t.text,group:t.group,id:t.id,done:Boolean(t.done)}});if(new Set(a.tasks.map(t=>t.id)).size!==a.tasks.length)throw Error();validateExtra(d,a);out.days[k]=a}if(personal)readWellRoot(x,out);return out}
+const timeOk=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const intIn=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
+function readWellDay(d,a){
+  if(intIn(d.waterMl,0,50000))a.waterMl=d.waterMl;
+  if(Array.isArray(d.waterLog))a.waterLog=d.waterLog.filter(n=>intIn(n,1,1000)).slice(-100);
+  if(d.vitTaken&&typeof d.vitTaken==='object')a.vitTaken=Object.fromEntries(Object.entries(d.vitTaken).slice(0,200).filter(([id,v])=>valId(id)&&v===true));
+  if(intIn(d.restMinutes,0,1440))a.restMinutes=d.restMinutes;
+  if(timeOk(d.restAt))a.restAt=d.restAt;
+  if(intIn(d.restPlan,1,240))a.restPlan=d.restPlan;
+}
+function readWellRoot(x,out){
+  if(intIn(x.waterGoal,100,20000))out.waterGoal=x.waterGoal;
+  if(Array.isArray(x.vitList)){const seen=new Set();out.vitList=x.vitList.slice(0,200).flatMap(v=>{
+    if(!v||!valId(v.id)||seen.has(v.id)||typeof v.name!=='string'||!v.name.trim()||v.name.length>80||!timeOk(v.time)||!valDate(v.from))return [];
+    seen.add(v.id);return [{id:v.id,name:v.name,time:v.time,from:v.from,to:valDate(v.to)?v.to:''}];
+  });}
+  const t=x.restTimer;
+  if(t&&valDate(t.day)&&intIn(t.minutes,1,240)&&Number.isSafeInteger(t.until)&&t.until>0&&t.until<Date.now()+14400001)out.restTimer={day:t.day,minutes:t.minutes,until:t.until};
+}
+function waterNow(d){return d.waterMl??Math.round(d.water*250)}
+const numberFmt=n=>new Intl.NumberFormat('ru-RU').format(n);
+function noteCard(d){return card('span4','✎ Заметки',personal?'Записи сохраняются для выбранной даты.':'Мысли, находки и идеи на потом.','<textarea data-text="notes" maxlength="10000" placeholder="Записать мысль…" aria-label="Заметки дня">'+esc(d.notes)+'</textarea>')}
+function wellPanel(d){
+  const ml=waterNow(d), goal=state.waterGoal, fill=Math.min(100,100*ml/(goal||1500));
+  const water=card('span4','💧 Вода','Отмечайте выпитое за день.',`<div class="water-top"><div class="water-glass" aria-hidden="true"><b style="--fill:${fill}%"></b></div><div><strong>${numberFmt(ml)} мл</strong><p class="sub">${goal?'Цель: '+numberFmt(goal)+' мл':'Цель пока не задана'}</p></div></div><div class="action-row"><button data-well-water="200">+ 200 мл</button><button data-well-water="250">+ 250 мл</button><button data-well-water="500">+ 500 мл</button><button data-water-undo ${!ml?'disabled':''}>${d.waterLog?.length?'Отменить последнее':'− 250 мл'}</button></div>${d.water&&!Object.hasOwn(d,'waterMl')?'<p class="hint">Старые отметки: 1 стакан = 250 мл.</p>':''}<details class="well-actions"><summary>Цель на день</summary><form class="edform" data-well-form="goal"><label class="wide">В миллилитрах<input name="goal" type="number" inputmode="numeric" min="100" max="20000" step="1" value="${goal||''}" required></label><button>Сохранить цель</button></form></details>`);
+  const active=(state.vitList??[]).filter(v=>v.from<=date&&(!v.to||v.to>date)).sort((a,b)=>a.time.localeCompare(b.time));
+  const vitamins=card('span4','💊 Приём витаминов','Сами задайте, что и во сколько отмечать.',active.map(v=>`<div class="item"><label><input type="checkbox" data-vit-mark="${v.id}" ${d.vitTaken?.[v.id]?'checked':''}><span>${esc(v.name)}<small>${v.time}</small></span></label><div class="rowtools"><button class="icon" data-vit-end="${v.id}" aria-label="Убрать из расписания: ${esc(v.name)}">×</button></div></div>`).join('')+(active.length?'':'<p class="hint">На этот день пока ничего не запланировано.</p>')+`<details class="well-actions"><summary>Добавить в ежедневное расписание</summary><form class="edform" data-well-form="vit"><label>Название<input name="vit" maxlength="80" placeholder="Название" required></label><label>Время<input name="time" type="time" required></label><button>Добавить</button></form></details>`);
+  const rest=card('span4','◷ Время для отдыха','Запланируйте паузу или запустите часы.',`<div id="rest-face" class="rest-face"><strong id="rest-display">00:00</strong></div><div id="rest-status" class="rest-line sub"></div><div class="action-row"><button data-rest-start="5">5 мин</button><button data-rest-start="15">15 мин</button><button data-rest-start="25">25 мин</button><button id="rest-stop" data-rest-stop hidden>Завершить</button></div><details class="well-actions"><summary>${d.restAt?'Запланировано на '+d.restAt+' · '+d.restPlan+' мин':'Запланировать отдых'}</summary><form class="edform" data-well-form="rest"><label>Начало<input name="at" type="time" value="${d.restAt||''}" required></label><label>Минуты<input name="minutes" type="number" inputmode="numeric" min="1" max="240" value="${d.restPlan||15}" required></label><button>Сохранить время</button></form><div class="action-row"><button data-rest-start="${d.restPlan||15}">Начать ${d.restPlan||15} мин сейчас</button>${d.restAt?'<button data-rest-clear>Убрать из плана</button>':''}</div></details>`);
+  return '<section class="well" aria-label="Забота о себе"><h2 class="well-title">Время для себя</h2><div class="well-grid">'+water+vitamins+rest+noteCard(d)+'</div></section>';
+}
+function paintRest(){
+  const el=q('#rest-display');if(!el)return;
+  const t=state.restTimer, d=get(), seconds=t?Math.max(0,Math.ceil((t.until-Date.now())/1000)):0;
+  el.textContent=t?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'00:00';
+  q('#rest-face').style.setProperty('--arc',t?Math.max(0,Math.min(100,100*seconds/(t.minutes*60)))+'%':'0%');
+  q('#rest-status').textContent=(t?'Идёт отдых · ':'')+'Отдых за выбранный день: '+(d.restMinutes||0)+' мин';
+  q('#rest-stop').hidden=!t;
+  document.querySelectorAll('[data-rest-start]').forEach(x=>x.disabled=Boolean(t)||date!==today());
+}
+function finishRest(early){
+  const t=state.restTimer;if(!t)return;
+  const spent=early?Math.max(0,Math.min(t.minutes,Math.floor((Date.now()-(t.until-t.minutes*60000))/60000))):t.minutes;
+  const d=edit(t.day);d.restMinutes=Math.min(1440,(d.restMinutes||0)+spent);
+  delete state.restTimer;persist();paintRest();notify(early?'Таймер остановлен':'Время отдыха закончилось');
+}
+function settleRest(){if(state.restTimer&&Date.now()>=state.restTimer.until){finishRest(false);return true}return false}
+function handleWellClick(x){
+  if(x.wellWater||x.waterUndo!==undefined){
+    const d=edit(), old=waterNow(d), log=d.waterLog??=[];
+    if(x.wellWater){const amt=Math.min(Number(x.wellWater),50000-old);if(amt>0){log.push(amt);if(log.length>100)log.shift();d.waterMl=old+amt}}
+    else d.waterMl=Math.max(0,old-(log.pop()??250));
+    persist();render();const sel=x.wellWater?'[data-well-water="'+x.wellWater+'"]':'[data-water-undo]';q(sel)?.focus();return true;
+  }
+  if(x.vitEnd){const v=state.vitList?.find(z=>z.id===x.vitEnd);if(v&&confirm('Убрать из расписания с выбранного дня? Предыдущие отметки сохранятся.')){v.to=date;persist();render()}return true}
+  if(x.restStart){if(date===today()&&!state.restTimer){const n=Number(x.restStart);if(intIn(n,1,240)){state.restTimer={day:date,minutes:n,until:Date.now()+n*60000};persist();paintRest();q('#rest-stop')?.focus()}}return true}
+  if(x.restStop!==undefined){if(!settleRest())finishRest(true);return true}
+  if(x.restClear!==undefined){const d=edit();delete d.restAt;delete d.restPlan;persist();render();return true}
+  return false;
+}
+function handleWellForm(e){
+  const k=e.target.dataset.wellForm;if(!k)return false;e.preventDefault();
+  const data=new FormData(e.target);
+  if(k==='goal'){const n=Number(data.get('goal'));if(!intIn(n,100,20000))return true;state.waterGoal=n}
+  if(k==='vit'){
+    const name=String(data.get('vit')||'').trim(), time=String(data.get('time')||'');
+    if(!name||name.length>80||!timeOk(time))return true;
+    const items=state.vitList??=[];
+    if(items.length>=200){notify('Список заполнен');return true}
+    items.push({id:makeId(),name,time,from:date,to:''});
+  }
+  if(k==='rest'){const at=String(data.get('at')||''), n=Number(data.get('minutes'));if(!timeOk(at)||!intIn(n,1,240))return true;const d=edit();d.restAt=at;d.restPlan=n}
+  persist();render();notify(k==='vit'?'Добавлено в расписание':'Сохранено');return true;
+}
+
 function notify(s){clearTimeout(timer);q('#toast').textContent=s;q('#toast').hidden=false;timer=setTimeout(()=>q('#toast').hidden=true,2900)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));q('#storage').textContent='Записи хранятся в этом браузере, без синхронизации.'}catch{q('#storage').textContent='Браузер не сохраняет записи. Скачайте копию перед выходом.'}}
 function scoped(data){
@@ -142,9 +224,9 @@ function movePending(s=date){
 }
 function renderDay(){const d=get(), done=d.tasks.filter(t=>t.done).length, total=d.tasks.length, w=monday(dt(date));return card(personal?'span8':'full','Главное на день',esc(title(dt(date))),'<input class="filter" data-text="focus" maxlength="160" placeholder="Что сегодня важнее всего?" aria-label="Главное на день" value="'+esc(d.focus)+'"><div class="progress" role="progressbar" aria-label="Дела выполнены" aria-valuenow="'+done+'" aria-valuemax="'+Math.max(total,1)+'"><b style="width:'+(total?100*done/total:0)+'%"></b></div><p class="sub">'+done+' из '+total+' дел выполнено</p>'+(total>done?'<div class="carry"><button id="carry-tasks">Перенести невыполненные на завтра · '+esc(short(add(dt(date),1)))+'</button></div>':''))+
 (personal?card('span4','Моё настроение','Отметьте, как проходит день.','<div class="moodrow">'+moods.map((m,i)=>'<button data-mood="'+i+'" title="'+moodText[i]+'" aria-label="'+moodText[i]+'" aria-pressed="'+(d.mood===i)+'">'+m+'</button>').join('')+'</div>'):'')+
-scheduleCard(d)+reviewsCard()+(personal?Object.keys(groups):['school']).map(k=>list(k,d)).join('')+
-(personal?card('span4','◌ Забота о себе','Вода и маленькие привычки.','<div class="counter"><button data-water="-1" aria-label="Убрать стакан" '+(!d.water?'disabled':'')+'>−</button><strong>'+d.water+'</strong><button data-water="1" aria-label="Добавить стакан" '+(d.water>=20?'disabled':'')+'>+</button><span class="sub">стаканов воды</span></div>'+['walk','read'].map((k,i)=>'<div class="item"><label><input type="checkbox" data-habit="'+k+'" '+(d[k]?'checked':'')+'><span>'+['Прогулка','Чтение'][i]+'</span></label></div>').join('')+'<p class="sub" style="margin:8px 0">Прогулки на этой неделе</p><div class="weektrack">'+weekdays.map((n,i)=>{const s=iso(add(w,i));return '<button data-walk="'+s+'" aria-label="Прогулка, '+short(dt(s))+'" aria-pressed="'+get(s).walk+'">'+n+'</button>'}).join('')+'</div>'):'')+
-card('span4','✎ Заметки','Мысли, находки и идеи на потом.','<textarea data-text="notes" maxlength="10000" placeholder="Записать мысль…" aria-label="Заметки дня">'+esc(d.notes)+'</textarea>')}
+(personal?wellPanel(d):'')+scheduleCard(d)+reviewsCard()+(personal?Object.keys(groups):['school']).map(k=>list(k,d)).join('')+
+(personal?card('span4','◌ Маленькие привычки','Прогулка и чтение.', ''+['walk','read'].map((k,i)=>'<div class="item"><label><input type="checkbox" data-habit="'+k+'" '+(d[k]?'checked':'')+'><span>'+['Прогулка','Чтение'][i]+'</span></label></div>').join('')+'<p class="sub" style="margin:8px 0">Прогулки на этой неделе</p><div class="weektrack">'+weekdays.map((n,i)=>{const s=iso(add(w,i));return '<button data-walk="'+s+'" aria-label="Прогулка, '+short(dt(s))+'" aria-pressed="'+get(s).walk+'">'+n+'</button>'}).join('')+'</div>'):'')+
+(personal?'':noteCard(d))}
 
 function weeklyMetrics(m){
   const first=iso(m),last=iso(add(m,6)), range=s=>s>=first&&s<=last;
@@ -167,10 +249,11 @@ function habitCard(m){
 }
 function renderWeek(){const m=monday(dt(date)), deadlines=reviewList().filter(r=>!r.done);return summaryCard(m)+(personal?habitCard(m):'')+card('full','Неделя',short(m)+' – '+short(add(m,6)),'<details style="margin:8px 0 12px"><summary style="cursor:pointer;min-height:36px;font-weight:650">Шаблон школьной недели</summary><p class="hint">'+(personal?'В выбранную неделю добавятся типовые школьные дела и задачи по проектам. Ничего не публикуется автоматически.':'В выбранную неделю добавятся школьные дела: подготовка уроков, проверка работ и планирование. Задачи можно изменить или удалить.')+'</p><button class="primary" id="apply-school-week">Добавить дела на эту неделю</button></details><div class="week">'+weekdays.map((w,i)=>{const d=add(m,i),s=iso(d),v=get(s);return '<section class="daycol '+(s===today()?'mutebg':'')+'"><button data-day="'+s+'" aria-label="Открыть '+title(d)+'">'+w+' · '+d.getDate()+'</button>'+(v.focus?'<p><strong>'+esc(v.focus)+'</strong></p>':'')+(v.tasks.length?v.tasks.map(t=>'<p>'+(t.done?'✓':'○')+' '+esc(t.text)+'</p>').join(''):'<p class="sub">Нет дел</p>')+(v.lessons.length?'<div class="daylessons"><strong class="sub">Уроки</strong>'+sortedLessons(v).map(l=>'<p>'+esc(l.time+' · '+l.group+' · '+l.topic)+'</p>').join('')+'</div>':'')+deadlines.filter(r=>r.due===s).map(r=>'<p class="deadlineDue">Проверить: '+esc(r.title)+'</p>').join('')+'</section>'}).join('')+'</div>')}
 function renderMonth(){const d=dt(date),first=new Date(d.getFullYear(),d.getMonth(),1,12),last=new Date(d.getFullYear(),d.getMonth()+1,0,12),gap=(first.getDay()+6)%7;return card('full',esc(fmt(first,{month:'long',year:'numeric'}).replace(/^./,x=>x.toUpperCase())),'Нажмите на дату, чтобы открыть день.','<div class="month">'+weekdays.map(w=>'<span class="sub">'+w+'</span>').join('')+'<span></span>'.repeat(gap)+Array.from({length:last.getDate()},(_,i)=>{const p=add(first,i),s=iso(p),v=get(s);return '<button class="cell '+(s===date?'selected ':'')+(s===today()?'today':'')+'" data-day="'+s+'" aria-label="Открыть '+title(p)+'"><strong>'+(i+1)+'</strong>'+(v.mood>=0?' '+moods[v.mood]:'')+(v.tasks.length?'<small>'+v.tasks.filter(t=>t.done).length+'/'+v.tasks.length+' дел</small>':'')+(v.lessons.length?'<small>Уроки: '+v.lessons.length+'</small>':'')+(v.focus?'<small>'+esc(v.focus)+'</small>':'')+'</button>'}).join('')+'</div>')}
-function render(){q('#date').value=date;q('#heroLabel').textContent='МОЙ ПЛАНЕР · '+dt(date).getFullYear();document.querySelectorAll('[data-nav]').forEach(x=>{if(x.dataset.nav!=='today')x.setAttribute('aria-pressed',String(x.dataset.nav===view))});q('#board').innerHTML=view==='week'?renderWeek():view==='month'?renderMonth():renderDay()}
+function render(){q('#date').value=date;q('#heroLabel').textContent='МОЙ ПЛАНЕР · '+dt(date).getFullYear();document.querySelectorAll('[data-nav]').forEach(x=>{if(x.dataset.nav!=='today')x.setAttribute('aria-pressed',String(x.dataset.nav===view))});q('#board').innerHTML=view==='week'?renderWeek():view==='month'?renderMonth():renderDay();if(personal)paintRest()}
 function changePeriod(n){const d=dt(date);date=iso(view==='month'?new Date(d.getFullYear(),d.getMonth()+n,1,12):add(d,n*(view==='week'?7:1)));render()}
 function makeId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+if(personal&&handleWellClick(x))return;
 if(x.themeBtn){state.theme=x.themeBtn;persist();renderTheme();q('[data-theme-btn="'+x.themeBtn+'"]').focus();return}
 if(x.nav){if(x.nav==='today')date=today();view=x.nav==='today'?'day':x.nav;render();return}
 if(x.day){date=x.day;view='day';render();q('#date').focus();return}
@@ -228,16 +311,19 @@ if(f.id==='lesson-form'||f.id==='review-form'){
   if(i<0){if(a.reviews.length>=250){notify('Достигнут предел записей на день');return}a.reviews.push(r)}else a.reviews[i]=r;
   persist();render();notify('Срок сохранён');return
 }
+if(personal&&handleWellForm(e))return;
 const k=e.target.dataset.form;if(!k)return;e.preventDefault();const input=e.target.querySelector('input'), t=input.value.trim();if(!t)return;edit().tasks.push({id:makeId(),group:k,text:t,done:false});persist();render();q('[data-form="'+k+'"] input').focus();notify('Дело добавлено')});
 document.addEventListener('input',e=>{const field=e.target.dataset.text;if(field){edit()[field]=e.target.value;persist()}});
 document.addEventListener('change',async e=>{const el=e.target,x=el.dataset;
+if(personal&&x.vitMark){const d=edit(), log=d.vitTaken??={};if(el.checked)log[x.vitMark]=true;else delete log[x.vitMark];persist();return}
 if(x.reviewCheck){const t=get(x.origin).reviews.find(t=>t.id===x.reviewCheck);if(t){t.done=el.checked;t.completedOn=t.done?today():'';persist();render();if(t.done){q('#reviews-done').open=true}q('[data-review-check="'+x.reviewCheck+'"]')?.focus();notify(t.done?'Отмечено: проверено':'Срок возвращён в открытые')}return}
 if(x.check){const t=edit().tasks.find(t=>t.id===x.check);if(t){t.done=el.checked;persist();render();q('[data-check="'+x.check+'"]')?.focus()}return}
 if(x.habit){edit()[x.habit]=el.checked;persist();render();q('[data-habit="'+x.habit+'"]')?.focus();return}
 if(el.id==='date'&&el.value&&!isNaN(dt(el.value))){date=el.value;render();return}
 if(el.id==='file'&&el.files[0]){try{if(el.files[0].size>5000000)throw Error();const backup=scoped(validate(JSON.parse(await el.files[0].text())));if(confirm('Заменить текущие записи данными из этой копии?')){state=backup;persist();renderTheme();render();notify('Копия восстановлена')}}catch{notify('Не удалось прочитать файл копии')}finally{el.value=''}}});
-if(personal){document.title='Мой планер · 2027';q('#brand-kicker').textContent='личное пространство';q('#brand-name').textContent='Мой планер';q('#hero-title').textContent='Планы по настроению';q('#hero-sub').textContent='Уроки, проекты и время для себя.';}
+if(personal){document.documentElement.dataset.personal='true';document.title='Мой планер · 2027';q('#brand-kicker').textContent='личное пространство';q('#brand-name').textContent='Мой планер';q('#hero-title').textContent='Мой ритм';q('#hero-sub').textContent='Дела, привычки и время для себя.';}
 renderTheme();render();
+if(personal){settleRest();setInterval(()=>{if(!settleRest())paintRest()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!settleRest())paintRest()});}
 if('serviceWorker' in navigator&&location.protocol==='https:'){
 navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{q('#offline').textContent='Готов к работе без интернета'}).catch(()=>{q('#offline').textContent='Офлайн-режим пока недоступен'});}
 </script></body></html>

@@ -1,5 +1,5 @@
 'use strict';
-const prefix='ay-planner-offline-', cache=prefix+'2027-v6', root=new URL('./',self.location.href);
+const prefix='ay-planner-offline-', cache=prefix+'2027-v7', root=new URL('./',self.location.href);
 const files=['./','./manifest.webmanifest','./personal.webmanifest','./icon-modern-192.png','./icon-modern-512.png'].map(p=>new URL(p,root).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(prefix)&&k!==cache).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
