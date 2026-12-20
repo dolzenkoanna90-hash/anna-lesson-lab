@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-theme="ocean"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e5eef5"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер 2027"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><title>Мой планер · 2027</title>
+<html lang="ru" data-theme="ocean"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e5eef5"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер 2027"><link id="planner-manifest" rel="manifest" href="./manifest.webmanifest"><script>if(new URLSearchParams(location.search).get("mode")==="personal"){document.getElementById("planner-manifest").href="./personal.webmanifest";document.querySelector('meta[name="apple-mobile-web-app-title"]').content="Мой планер";}</script><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><title>Планер учителя · 2027</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#243a54;--muted:#526984;--accent:#355c89;--wash:#dae8f7;--base:#eaf1f9;--light:#f8fbff;--shine:#b0d5f7;--seed:#e3c68a;--line:#c3d5e7}
 [data-theme=berry]{--ink:#462838;--muted:#745060;--accent:#963f6b;--base:#f9e7ef;--light:#fff9fc;--wash:#f6d5e4;--shine:#edb3d2;--seed:#ffc1ab;--line:#e4bed2}
@@ -15,19 +15,20 @@ button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer;m
 @media(max-width:550px){.edform{gap:6px}.edform label{font-size:13px}.cell small{font-size:10px}.blockhead{align-items:flex-start}}
 </style></head>
 <body><main class="wrap">
-<div class="headrow"><header><span class="mark" aria-hidden="true">▦</span><div class="brand"><small>личное пространство</small><strong>Мой планер</strong></div></header><div class="swatches" id="swatches" aria-label="Цветовая тема"></div></div>
-<section class="hero"><div><p class="eyebrow" id="heroLabel">МОЙ ПЛАНЕР · 2027</p><h1>Планы по настроению</h1><p>Уроки, проекты и время для себя.</p></div><div class="orb" aria-hidden="true"></div></section>
+<div class="headrow"><header><span class="mark" aria-hidden="true">▦</span><div class="brand"><small id="brand-kicker">организация учебной недели</small><strong id="brand-name">Планер учителя</strong></div></header><div class="swatches" id="swatches" aria-label="Цветовая тема"></div></div>
+<section class="hero"><div><p class="eyebrow" id="heroLabel">МОЙ ПЛАНЕР · 2027</p><h1 id="hero-title">Планер учителя</h1><p id="hero-sub">Уроки, школьные дела и сроки проверки.</p></div><div class="orb" aria-hidden="true"></div></section>
 <div class="toolbar"><nav class="nav" aria-label="Вид планера"><button data-nav="today">Сегодня</button><button data-nav="day">День</button><button data-nav="week">Неделя</button><button data-nav="month">Месяц</button></nav>
 <div class="datebar"><button id="prev" aria-label="Предыдущий период">‹</button><input id="date" type="date" aria-label="Выбрать дату"><button id="next" aria-label="Следующий период">›</button></div></div>
-<div class="grid" id="board"></div>
+<div class="grid" id="board"><section class="card full"><h2>Откройте планер в браузере</h2><p>Предпросмотр файла может показать оформление, но не запускает календарь и задачи. На телефоне <a href="https://dolzenkoanna90-hash.github.io/anna-lesson-lab/tools/planner-2027/">откройте планер в Safari</a>.</p></section></div>
 <footer class="foot"><span id="storage">Записи хранятся в этом браузере, без синхронизации.</span><span id="offline" role="status"></span><div><button id="export">Скачать копию</button><button id="import">Загрузить копию</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer>
 </main><div role="status" id="toast" hidden></div>
 <script>
 'use strict';
-const q=s=>document.querySelector(s), key='ay-planner-v1';
+const q=s=>document.querySelector(s), personal=new URLSearchParams(location.search||'').get('mode')==='personal';
+const personalKey='ay-planner-v1', key=personal?personalKey:'ay-teacher-planner-v1';
 const palettes={berry:['Ягода','#c55584'],ocean:['Океан','#5085be'],lilac:['Сирень','#a484d5'],amber:['Янтарь','#d6a559'],aqua:['Аква','#51acaa']};
 const groups={school:['📚','Школа','Уроки, проверки, материалы'],projects:['✦','Проекты','Мастерская, игры, НейроМастерская'],social:['▣','Публикации','Instagram и Telegram'],home:['⌂','Дом и близкие','Домашние дела и время с близкими']};
-const schoolTemplate=[
+const personalTemplate=[
 [[0,'school','Подготовить материалы к урокам'],[0,'social','Сверить публикации недели с календарём']],
 [[1,'school','Проверить работы и отметить типичные ошибки'],[1,'projects','Проверить новый материал для Telegram']],
 [[2,'school','Подготовить задания для повторения'],[2,'social','Проверить выход Reels по плану']],
@@ -35,10 +36,19 @@ const schoolTemplate=[
 [[4,'school','Подвести итоги учебной недели'],[4,'projects','Проверить пятничный тренажёр ОГЭ']],
 [[6,'school','Наметить уроки на следующую неделю'],[6,'social','Подвести итоги публикаций недели']]
 ].flat();
+const teacherTemplate=[
+[0,'school','Подготовить материалы к урокам'],
+[1,'school','Проверить работы и отметить типичные ошибки'],
+[2,'school','Подготовить задания для повторения'],
+[3,'school','Подготовить материалы на пятницу'],
+[4,'school','Подвести итоги учебной недели'],
+[4,'school','Наметить уроки на следующую неделю']
+];
+const schoolTemplate=personal?personalTemplate:teacherTemplate;
 function applySchoolWeek(){
   const m=monday(dt(date));let n=0;
   schoolTemplate.forEach(([i,group,text],j)=>{
-    const day=edit(iso(add(m,i))), id='school-week-'+j;
+    const day=edit(iso(add(m,i))), id=(personal?'school-week-':'teacher-week-')+j;
     if(day.tasks.some(t=>t.id===id||(t.text===text&&t.group===group)))return;
     day.tasks.push({text,group,id,done:false});n++;
   });
@@ -76,14 +86,29 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&
 function validate(x){if(!x||!Object.hasOwn(palettes,x.theme)||!x.days||typeof x.days!=='object'||Array.isArray(x.days))throw Error();const out=blank();out.theme=x.theme;for(const [k,d] of Object.entries(x.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||isNaN(dt(k))||iso(dt(k))!==k||!d||!Array.isArray(d.tasks))throw Error();let a=dayBlank();for(const t of ['focus','notes']){if(typeof d[t]!=='string'||d[t].length>10000)throw Error();a[t]=d[t]}a.water=Math.min(20,Math.max(0,Number(d.water)||0));for(const t of ['walk','read'])a[t]=Boolean(d[t]);a.mood=Number.isInteger(d.mood)&&d.mood>=0&&d.mood<5?d.mood:-1;a.tasks=d.tasks.map(t=>{if(!t||!Object.hasOwn(groups,t.group)||typeof t.text!=='string'||!t.text.trim()||t.text.length>200||typeof t.id!=='string'||!/^[a-z0-9-]{1,60}$/i.test(t.id))throw Error();return {text:t.text,group:t.group,id:t.id,done:Boolean(t.done)}});if(new Set(a.tasks.map(t=>t.id)).size!==a.tasks.length)throw Error();validateExtra(d,a);out.days[k]=a}return out}
 function notify(s){clearTimeout(timer);q('#toast').textContent=s;q('#toast').hidden=false;timer=setTimeout(()=>q('#toast').hidden=true,2900)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));q('#storage').textContent='Записи хранятся в этом браузере, без синхронизации.'}catch{q('#storage').textContent='Браузер не сохраняет записи. Скачайте копию перед выходом.'}}
-try{const saved=localStorage.getItem(key);if(saved)state=validate(JSON.parse(saved))}catch{q('#storage').textContent='Не удалось прочитать сохранённые записи.'}
+function scoped(data){
+  if(personal)return data;
+  for(const d of Object.values(data.days)){
+    d.tasks=d.tasks.filter(t=>t.group==='school');
+    d.walk=false;d.read=false;d.water=0;d.mood=-1;
+  }
+  return data;
+}
+try{
+  const saved=localStorage.getItem(key);
+  if(saved)state=scoped(validate(JSON.parse(saved)));
+  else if(!personal){
+    const old=localStorage.getItem(personalKey);
+    if(old){state=scoped(validate(JSON.parse(old)));persist()}
+  }
+}catch{q('#storage').textContent='Не удалось прочитать сохранённые записи.'}
 const get=(s=date)=>state.days[s]??dayBlank(); const edit=(s=date)=>state.days[s]??=dayBlank();
 const title=d=>fmt(d,{day:'numeric',month:'long',year:'numeric'});
 const short=d=>fmt(d,{day:'numeric',month:'short'});
 const card=(size,t,sub,body)=>'<section class="card '+size+'"><h2>'+t+'</h2>'+(sub?'<p class="hint">'+sub+'</p>':'')+body+'</section>';
 function renderTheme(){document.documentElement.dataset.theme=state.theme;q('#swatches').innerHTML=Object.entries(palettes).map(([id,[name,color]])=>'<button class="swatch" data-theme-btn="'+id+'" aria-pressed="'+(state.theme===id)+'" aria-label="'+name+'" title="'+name+'"><i style="--dot:'+color+'"></i></button>').join('')}
 function list(k,d){const [ico,name,sub]=groups[k];const items=d.tasks.filter(t=>t.group===k);
-return card('span4',ico+' '+name,sub,'<form class="form" data-form="'+k+'"><input maxlength="200" placeholder="Добавить дело" aria-label="Добавить дело: '+name+'" required><button class="primary" aria-label="Добавить в раздел '+name+'">＋</button></form>'+items.map(t=>'<div class="item"><label class="'+(t.done?'done':'')+'"><input type="checkbox" data-check="'+esc(t.id)+'" '+(t.done?'checked':'')+'><span>'+esc(t.text)+'</span></label><button class="icon" data-rename="'+esc(t.id)+'" aria-label="Изменить дело: '+esc(t.text)+'">✎</button><button class="icon" data-delete="'+esc(t.id)+'" aria-label="Удалить дело: '+esc(t.text)+'">×</button></div>').join(''))}
+return card(personal?'span4':'span8',ico+' '+name,sub,'<form class="form" data-form="'+k+'"><input maxlength="200" placeholder="Добавить дело" aria-label="Добавить дело: '+name+'" required><button class="primary" aria-label="Добавить в раздел '+name+'">＋</button></form>'+items.map(t=>'<div class="item"><label class="'+(t.done?'done':'')+'"><input type="checkbox" data-check="'+esc(t.id)+'" '+(t.done?'checked':'')+'><span>'+esc(t.text)+'</span></label><button class="icon" data-rename="'+esc(t.id)+'" aria-label="Изменить дело: '+esc(t.text)+'">✎</button><button class="icon" data-delete="'+esc(t.id)+'" aria-label="Удалить дело: '+esc(t.text)+'">×</button></div>').join(''))}
 
 const sortedLessons=d=>[...d.lessons].sort((a,b)=>a.time.localeCompare(b.time));
 const reviewList=()=>Object.entries(state.days).flatMap(([s,d])=>d.reviews.map(r=>({...r,origin:s}))).sort((a,b)=>a.due.localeCompare(b.due)||a.title.localeCompare(b.title,'ru'));
@@ -112,12 +137,12 @@ function movePending(s=date){
   source.tasks=source.tasks.filter(t=>t.done);
   return pending.length;
 }
-function renderDay(){const d=get(), done=d.tasks.filter(t=>t.done).length, total=d.tasks.length, w=monday(dt(date));return card('span8','Главное на день',esc(title(dt(date))),'<input class="filter" data-text="focus" maxlength="160" placeholder="Что сегодня важнее всего?" aria-label="Главное на день" value="'+esc(d.focus)+'"><div class="progress" role="progressbar" aria-label="Дела выполнены" aria-valuenow="'+done+'" aria-valuemax="'+Math.max(total,1)+'"><b style="width:'+(total?100*done/total:0)+'%"></b></div><p class="sub">'+done+' из '+total+' дел выполнено</p>'+(total>done?'<div class="carry"><button id="carry-tasks">Перенести невыполненные на завтра · '+esc(short(add(dt(date),1)))+'</button></div>':''))+
-card('span4','Моё настроение','Отметьте, как проходит день.','<div class="moodrow">'+moods.map((m,i)=>'<button data-mood="'+i+'" title="'+moodText[i]+'" aria-label="'+moodText[i]+'" aria-pressed="'+(d.mood===i)+'">'+m+'</button>').join('')+'</div>')+
-scheduleCard(d)+reviewsCard()+Object.keys(groups).map(k=>list(k,d)).join('')+
-card('span4','◌ Забота о себе','Вода и маленькие привычки.','<div class="counter"><button data-water="-1" aria-label="Убрать стакан" '+(!d.water?'disabled':'')+'>−</button><strong>'+d.water+'</strong><button data-water="1" aria-label="Добавить стакан" '+(d.water>=20?'disabled':'')+'>+</button><span class="sub">стаканов воды</span></div>'+['walk','read'].map((k,i)=>'<div class="item"><label><input type="checkbox" data-habit="'+k+'" '+(d[k]?'checked':'')+'><span>'+['Прогулка','Чтение'][i]+'</span></label></div>').join('')+'<p class="sub" style="margin:8px 0">Прогулки на этой неделе</p><div class="weektrack">'+weekdays.map((n,i)=>{const s=iso(add(w,i));return '<button data-walk="'+s+'" aria-label="Прогулка, '+short(dt(s))+'" aria-pressed="'+get(s).walk+'">'+n+'</button>'}).join('')+'</div>')+
+function renderDay(){const d=get(), done=d.tasks.filter(t=>t.done).length, total=d.tasks.length, w=monday(dt(date));return card(personal?'span8':'full','Главное на день',esc(title(dt(date))),'<input class="filter" data-text="focus" maxlength="160" placeholder="Что сегодня важнее всего?" aria-label="Главное на день" value="'+esc(d.focus)+'"><div class="progress" role="progressbar" aria-label="Дела выполнены" aria-valuenow="'+done+'" aria-valuemax="'+Math.max(total,1)+'"><b style="width:'+(total?100*done/total:0)+'%"></b></div><p class="sub">'+done+' из '+total+' дел выполнено</p>'+(total>done?'<div class="carry"><button id="carry-tasks">Перенести невыполненные на завтра · '+esc(short(add(dt(date),1)))+'</button></div>':''))+
+(personal?card('span4','Моё настроение','Отметьте, как проходит день.','<div class="moodrow">'+moods.map((m,i)=>'<button data-mood="'+i+'" title="'+moodText[i]+'" aria-label="'+moodText[i]+'" aria-pressed="'+(d.mood===i)+'">'+m+'</button>').join('')+'</div>'):'')+
+scheduleCard(d)+reviewsCard()+(personal?Object.keys(groups):['school']).map(k=>list(k,d)).join('')+
+(personal?card('span4','◌ Забота о себе','Вода и маленькие привычки.','<div class="counter"><button data-water="-1" aria-label="Убрать стакан" '+(!d.water?'disabled':'')+'>−</button><strong>'+d.water+'</strong><button data-water="1" aria-label="Добавить стакан" '+(d.water>=20?'disabled':'')+'>+</button><span class="sub">стаканов воды</span></div>'+['walk','read'].map((k,i)=>'<div class="item"><label><input type="checkbox" data-habit="'+k+'" '+(d[k]?'checked':'')+'><span>'+['Прогулка','Чтение'][i]+'</span></label></div>').join('')+'<p class="sub" style="margin:8px 0">Прогулки на этой неделе</p><div class="weektrack">'+weekdays.map((n,i)=>{const s=iso(add(w,i));return '<button data-walk="'+s+'" aria-label="Прогулка, '+short(dt(s))+'" aria-pressed="'+get(s).walk+'">'+n+'</button>'}).join('')+'</div>'):'')+
 card('span4','✎ Заметки','Мысли, находки и идеи на потом.','<textarea data-text="notes" maxlength="10000" placeholder="Записать мысль…" aria-label="Заметки дня">'+esc(d.notes)+'</textarea>')}
-function renderWeek(){const m=monday(dt(date)), deadlines=reviewList().filter(r=>!r.done);return card('full','Неделя',short(m)+' – '+short(add(m,6)),'<details style="margin:8px 0 12px"><summary style="cursor:pointer;min-height:36px;font-weight:650">Шаблон школьной недели</summary><p class="hint">В выбранную неделю добавятся типовые дела: подготовка уроков, проверка работ, материалы для Telegram, Reels и тренажёр ОГЭ. Ничего не публикуется автоматически. Дела можно изменить или удалить.</p><button class="primary" id="apply-school-week">Добавить дела на эту неделю</button></details><div class="week">'+weekdays.map((w,i)=>{const d=add(m,i),s=iso(d),v=get(s);return '<section class="daycol '+(s===today()?'mutebg':'')+'"><button data-day="'+s+'" aria-label="Открыть '+title(d)+'">'+w+' · '+d.getDate()+'</button>'+(v.focus?'<p><strong>'+esc(v.focus)+'</strong></p>':'')+(v.tasks.length?v.tasks.map(t=>'<p>'+(t.done?'✓':'○')+' '+esc(t.text)+'</p>').join(''):'<p class="sub">Нет дел</p>')+(v.lessons.length?'<div class="daylessons"><strong class="sub">Уроки</strong>'+sortedLessons(v).map(l=>'<p>'+esc(l.time+' · '+l.group+' · '+l.topic)+'</p>').join('')+'</div>':'')+deadlines.filter(r=>r.due===s).map(r=>'<p class="deadlineDue">Проверить: '+esc(r.title)+'</p>').join('')+'</section>'}).join('')+'</div>')}
+function renderWeek(){const m=monday(dt(date)), deadlines=reviewList().filter(r=>!r.done);return card('full','Неделя',short(m)+' – '+short(add(m,6)),'<details style="margin:8px 0 12px"><summary style="cursor:pointer;min-height:36px;font-weight:650">Шаблон школьной недели</summary><p class="hint">'+(personal?'В выбранную неделю добавятся типовые школьные дела и задачи по проектам. Ничего не публикуется автоматически.':'В выбранную неделю добавятся школьные дела: подготовка уроков, проверка работ и планирование. Задачи можно изменить или удалить.')+'</p><button class="primary" id="apply-school-week">Добавить дела на эту неделю</button></details><div class="week">'+weekdays.map((w,i)=>{const d=add(m,i),s=iso(d),v=get(s);return '<section class="daycol '+(s===today()?'mutebg':'')+'"><button data-day="'+s+'" aria-label="Открыть '+title(d)+'">'+w+' · '+d.getDate()+'</button>'+(v.focus?'<p><strong>'+esc(v.focus)+'</strong></p>':'')+(v.tasks.length?v.tasks.map(t=>'<p>'+(t.done?'✓':'○')+' '+esc(t.text)+'</p>').join(''):'<p class="sub">Нет дел</p>')+(v.lessons.length?'<div class="daylessons"><strong class="sub">Уроки</strong>'+sortedLessons(v).map(l=>'<p>'+esc(l.time+' · '+l.group+' · '+l.topic)+'</p>').join('')+'</div>':'')+deadlines.filter(r=>r.due===s).map(r=>'<p class="deadlineDue">Проверить: '+esc(r.title)+'</p>').join('')+'</section>'}).join('')+'</div>')}
 function renderMonth(){const d=dt(date),first=new Date(d.getFullYear(),d.getMonth(),1,12),last=new Date(d.getFullYear(),d.getMonth()+1,0,12),gap=(first.getDay()+6)%7;return card('full',esc(fmt(first,{month:'long',year:'numeric'}).replace(/^./,x=>x.toUpperCase())),'Нажмите на дату, чтобы открыть день.','<div class="month">'+weekdays.map(w=>'<span class="sub">'+w+'</span>').join('')+'<span></span>'.repeat(gap)+Array.from({length:last.getDate()},(_,i)=>{const p=add(first,i),s=iso(p),v=get(s);return '<button class="cell '+(s===date?'selected ':'')+(s===today()?'today':'')+'" data-day="'+s+'" aria-label="Открыть '+title(p)+'"><strong>'+(i+1)+'</strong>'+(v.mood>=0?' '+moods[v.mood]:'')+(v.tasks.length?'<small>'+v.tasks.filter(t=>t.done).length+'/'+v.tasks.length+' дел</small>':'')+(v.lessons.length?'<small>Уроки: '+v.lessons.length+'</small>':'')+(v.focus?'<small>'+esc(v.focus)+'</small>':'')+'</button>'}).join('')+'</div>')}
 function render(){q('#date').value=date;q('#heroLabel').textContent='МОЙ ПЛАНЕР · '+dt(date).getFullYear();document.querySelectorAll('[data-nav]').forEach(x=>{if(x.dataset.nav!=='today')x.setAttribute('aria-pressed',String(x.dataset.nav===view))});q('#board').innerHTML=view==='week'?renderWeek():view==='month'?renderMonth():renderDay()}
 function changePeriod(n){const d=dt(date);date=iso(view==='month'?new Date(d.getFullYear(),d.getMonth()+n,1,12):add(d,n*(view==='week'?7:1)));render()}
@@ -177,7 +202,8 @@ if(x.reviewCheck){const t=get(x.origin).reviews.find(t=>t.id===x.reviewCheck);if
 if(x.check){const t=edit().tasks.find(t=>t.id===x.check);if(t){t.done=el.checked;persist();render();q('[data-check="'+x.check+'"]')?.focus()}return}
 if(x.habit){edit()[x.habit]=el.checked;persist();render();q('[data-habit="'+x.habit+'"]')?.focus();return}
 if(el.id==='date'&&el.value&&!isNaN(dt(el.value))){date=el.value;render();return}
-if(el.id==='file'&&el.files[0]){try{if(el.files[0].size>5000000)throw Error();const backup=validate(JSON.parse(await el.files[0].text()));if(confirm('Заменить текущие записи данными из этой копии?')){state=backup;persist();renderTheme();render();notify('Копия восстановлена')}}catch{notify('Не удалось прочитать файл копии')}finally{el.value=''}}});
+if(el.id==='file'&&el.files[0]){try{if(el.files[0].size>5000000)throw Error();const backup=scoped(validate(JSON.parse(await el.files[0].text())));if(confirm('Заменить текущие записи данными из этой копии?')){state=backup;persist();renderTheme();render();notify('Копия восстановлена')}}catch{notify('Не удалось прочитать файл копии')}finally{el.value=''}}});
+if(personal){document.title='Мой планер · 2027';q('#brand-kicker').textContent='личное пространство';q('#brand-name').textContent='Мой планер';q('#hero-title').textContent='Планы по настроению';q('#hero-sub').textContent='Уроки, проекты и время для себя.';}
 renderTheme();render();
 if('serviceWorker' in navigator&&location.protocol==='https:'){
 navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{q('#offline').textContent='Готов к работе без интернета'}).catch(()=>{q('#offline').textContent='Офлайн-режим пока недоступен'});}
