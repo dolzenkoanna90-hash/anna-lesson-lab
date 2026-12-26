@@ -1,0 +1,300 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#294a64"><title>ОГЭ-2027 · Обособленные определения</title><style>
+:root{color-scheme:light;--ink:#294a64;--gold:#b58a4b;--cream:#f7f0e6;--pale:#eaf3f8;--green:#22664b;--red:#992e36}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7f0e6,#e2eef8 50%,#eee6f8);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}main{max-width:980px;margin:auto;padding:20px}header,.card{background:#fffaf6;border:1px solid #d1b795;border-radius:22px;padding:24px;box-shadow:0 12px 30px #294a6415;margin-bottom:18px}header{background:linear-gradient(130deg,#294a64,#3a668a);color:white;position:relative;overflow:hidden}h1{font:650 clamp(25px,5.5vw,41px)/1.16 Georgia,serif;margin:9px 0 12px}h2{font-size:23px;margin:0 0 12px}p{margin:7px 0 14px}.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;border:1px solid currentColor;padding:5px 10px;border-radius:30px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.level{background:var(--pale);padding:16px;border-radius:16px}.level strong{display:block;font-size:20px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button,a.btn{border:0;border-radius:14px;padding:12px 19px;font:inherit;font-weight:650;cursor:pointer;background:var(--ink);color:white;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button.secondary,a.secondary{background:#e2edf4;color:var(--ink);border:1px solid #95b0c1}button[disabled]{opacity:.45;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #e29b1f;outline-offset:3px}.options{display:grid;gap:10px}.option{background:#f0f5f8;border:2px solid #b6cbd9;color:var(--ink);text-align:left;justify-content:flex-start;white-space:normal}.option.sel{background:#294a64;color:white;border-color:#294a64}.digits{display:flex;flex-wrap:wrap;gap:10px}.digits .option{min-width:52px;justify-content:center}.correct{background:#e3f4e9!important;color:#215d42!important;border-color:#39835b!important}.wrong{background:#ffe5e5!important;color:#922c33!important;border-color:#c84650!important}.bar{height:10px;background:#dce7ed;border-radius:8px;overflow:hidden}.bar>span{display:block;background:linear-gradient(90deg,#c59d62,#6e9daf);height:100%;transition:width .25s}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700}.question{font-size:clamp(20px,4vw,25px);padding:14px 0;color:#172e42}.rule{background:#edf4fa;border-left:5px solid #8daac1;border-radius:10px;padding:12px 16px}.feedback{margin-top:16px;padding:14px;border:1px solid #9bb9a8;border-radius:13px;background:#e6f4eb;color:#174e36}.feedback.bad{background:#fff0ee;border-color:#d39791;color:#7a2c31}.small{font-size:13px;color:#425c6c}.score{font-size:35px;font-weight:750}.hidden,[hidden]{display:none!important}.key li{margin-bottom:10px}footer{font-size:13px;padding:8px}footer a{color:inherit}@media(max-width:600px){main{padding:10px}.levels{grid-template-columns:1fr}header,.card{padding:17px;border-radius:17px}.actions button,.actions a{flex-grow:1}.level{padding:12px}}@media print{header,.actions,#home,#quiz,#result,footer{display:none!important}#teacher{display:block!important}body{background:white;color:black}.card{box-shadow:none;border:0}} 
+</style></head><body><main><header><span class="tag">НАВИГАТОР ОГЭ‑2027 • 9 КЛАСС</span><h1>Обособленные определения</h1><p>Научись узнавать определение, объяснять правило и расставлять знаки препинания.</p><span class="tag">Тематический выпуск 03 · задания 4 и 5</span></header>
+<section id="home" class="card"><h2>Три ступени к уверенности</h2><div class="levels"><div class="level"><strong>01 · Узнаём</strong>6 заданий на распознавание и правила.</div><div class="level"><strong>02 · Применяем</strong>6 заданий на расстановку запятых.</div><div class="level"><strong>03 · Проверяем</strong>6 усложнённых заданий в экзаменационном формате.</div></div><div class="rule"><b>Алгоритм:</b> Найди определяемое слово → установи, чем выражено определение и где оно стоит → учти личное местоимение и добавочный смысл причины → проверь границы оборота.</div><details><summary>📚 Короткая теория</summary><ul><li>Распространённое согласованное определение после существительного обособляется; перед ним обычно нет, если не имеет добавочного обстоятельственного значения.</li><li>Определение при личном местоимении обособляется независимо от места.</li><li>Два одиночных определения после существительного могут обособляться, когда образуют дополнительную характеристику, особенно если у существительного есть предшествующее определение.</li></ul></details><div class="actions"><button id="start">Начать все 18 заданий</button><button id="resume" class="secondary" hidden>Продолжить</button><button id="teacherBtn" class="secondary">Ключ для учителя</button></div><p class="small">Тренировка авторская, не демоверсия и не вариант ФИПИ. Оценка показывает результат только этой темы.</p></section>
+<section id="quiz" class="card" hidden><div class="meta"><span id="level"></span><span id="counter"></span><span id="score"></span></div><div class="bar" role="progressbar" aria-label="Прогресс"><span id="progress"></span></div><h2 class="question" id="question"></h2><p id="instruction" class="small"></p><div id="options" class="options"></div><div class="actions"><button id="check" disabled>Проверить</button><button id="next" hidden>Далее →</button><button id="exit" class="secondary">На главный экран</button></div><div id="feedback" class="feedback" role="status" hidden></div></section>
+<section id="result" class="card" hidden><h2>Тренировка завершена!</h2><div id="resultScore" class="score"></div><p id="resultText"></p><div id="levelStats"></div><div class="actions"><button id="retry">Повторить ошибки</button><button id="again" class="secondary">Новая тренировка</button><button id="homeBtn" class="secondary">На главный экран</button><a id="certificate" class="btn secondary" hidden download="sertifikat-oge.svg">Скачать сертификат</a></div></section>
+<section id="teacher" class="card" hidden><h2>Ключ и объяснения для учителя</h2><p>1 балл за полностью верный ответ; всего 18. При повторе ошибок баллы рассчитываются отдельно.</p><ol id="key" class="key"></ol><div class="actions"><button onclick="window.print()">Печать ключа</button><button id="teacherClose" class="secondary">Назад</button></div></section>
+<footer>Интерактивная мастерская Анны Яковлевны · Сверено с кодификатором ОГЭ‑2027: 7.7, 7.8, 7.26; демоверсия, задания 4 и 5. <a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory">Официальные материалы ФИПИ</a> (22.12.2026). <a href="https://dolzenkoanna90-hash.github.io/anna-lesson-lab/oge-2027/">К Навигатору ОГЭ</a></footer>
+</main><script>
+const BANK=[
+  {
+    "id": 1,
+    "level": 1,
+    "prompt": "В каком предложении причастный оборот нужно обязательно выделить запятыми?",
+    "options": [
+      "Покрытые инеем ветви блестели.",
+      "Ветви покрытые инеем блестели.",
+      "На покрытой инеем скамейке лежала книга."
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Во втором предложении оборот «покрытые инеем» стоит после определяемого слова «ветви»: Ветви, покрытые инеем, блестели."
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "prompt": "Почему в предложении «Утомлённый, он молча сел на скамью» стоит запятая?",
+    "options": [
+      "Определение относится к личному местоимению.",
+      "Определение выражено обращением.",
+      "Это граница двух грамматических основ."
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "«Утомлённый» — согласованное определение к личному местоимению «он». Такое определение обособляется независимо от позиции."
+  },
+  {
+    "id": 3,
+    "level": 1,
+    "prompt": "Какое сочетание в предложении «Листья, сорванные порывом ветра, кружились над дорожкой» является обособленным определением?",
+    "options": [
+      "порывом ветра",
+      "сорванные порывом ветра",
+      "над дорожкой"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Оборот отвечает на вопрос «какие?» от существительного «листья»; состоит из причастия и зависимых слов."
+  },
+  {
+    "id": 4,
+    "level": 1,
+    "prompt": "В каком предложении запятые не нужны?",
+    "options": [
+      "Птицы вспугнутые шумом взлетели.",
+      "Книга оставленная в классе лежала на парте.",
+      "Оставленная в классе книга лежала на парте."
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "В третьем предложении причастный оборот расположен перед существительным и не имеет добавочного обстоятельственного значения."
+  },
+  {
+    "id": 5,
+    "level": 1,
+    "prompt": "В каком предложении обособление связано с добавочным значением причины?",
+    "options": [
+      "Ослеплённый ярким светом, водитель не сразу заметил знак.",
+      "Собранный вчера урожай лежал в ящиках.",
+      "На стене висела написанная маслом картина."
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Можно перестроить: водитель не сразу заметил знак, потому что был ослеплён ярким светом. Это причина, поэтому оборот перед существительным отделяется."
+  },
+  {
+    "id": 6,
+    "level": 1,
+    "prompt": "Найдите предложение с нераспространёнными согласованными определениями после существительного, обособленными как добавочная характеристика.",
+    "options": [
+      "Вдали виднелись высокие и узкие скалы.",
+      "На берегу росли старые сосны, высокие и стройные.",
+      "Тихие улочки освещали редкие фонари."
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "У существительного «сосны» уже есть определение «старые»; следующие определения «высокие и стройные» добавочно характеризуют его и обособляются."
+  },
+  {
+    "id": 7,
+    "level": 2,
+    "prompt": "Туман (1) поднявшийся над рекой (2) скрывал (3) дальний берег.",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": [
+      "1",
+      "2"
+    ],
+    "explain": "Туман, поднявшийся над рекой, скрывал дальний берег. Причастный оборот после существительного обособляется с двух сторон.",
+    "multi": true
+  },
+  {
+    "id": 8,
+    "level": 2,
+    "prompt": "Засыпанные снегом (1) тропинки вели к дому (2) стоявшему на холме.",
+    "options": [
+      "1",
+      "2"
+    ],
+    "answer": [
+      "2"
+    ],
+    "explain": "Засыпанные снегом тропинки вели к дому, стоявшему на холме. Первый оборот стоит перед определяемым словом, второй — после него.",
+    "multi": true
+  },
+  {
+    "id": 9,
+    "level": 2,
+    "prompt": "Удивлённая неожиданным ответом (1) она переспросила (2) собеседника.",
+    "options": [
+      "1",
+      "2"
+    ],
+    "answer": [
+      "1"
+    ],
+    "explain": "Удивлённая неожиданным ответом, она переспросила собеседника. Оборот относится к личному местоимению «она».",
+    "multi": true
+  },
+  {
+    "id": 10,
+    "level": 2,
+    "prompt": "На поляне стояла старая берёза (1) высокая и одинокая (2) а рядом шумели сосны.",
+    "options": [
+      "1",
+      "2"
+    ],
+    "answer": [
+      "1",
+      "2"
+    ],
+    "explain": "На поляне стояла старая берёза, высокая и одинокая, а рядом шумели сосны. У слова «берёза» уже есть определение «старая»; следующие определения добавочно характеризуют его и отделяются. Вторая запятая также стоит перед союзом «а».",
+    "multi": true
+  },
+  {
+    "id": 11,
+    "level": 2,
+    "prompt": "Она (1) радостная и довольная (2) вернулась (3) домой.",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": [
+      "1",
+      "2"
+    ],
+    "explain": "Она, радостная и довольная, вернулась домой. Определения относятся к личному местоимению и обособляются с двух сторон.",
+    "multi": true
+  },
+  {
+    "id": 12,
+    "level": 2,
+    "prompt": "Сквозь стекло (1) покрытое узором (2) пробивался (3) бледный утренний свет.",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": [
+      "1",
+      "2"
+    ],
+    "explain": "Сквозь стекло, покрытое узором, пробивался бледный утренний свет. Оборот стоит после слова «стекло»; одиночные определения перед «свет» не обособляются.",
+    "multi": true
+  },
+  {
+    "id": 13,
+    "level": 3,
+    "prompt": "Поглощённые разговором (1) мы не заметили (2) как подошёл поезд (3) освещённый огнями станции.",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": [
+      "1",
+      "2",
+      "3"
+    ],
+    "explain": "Поглощённые разговором, мы не заметили, как подошёл поезд, освещённый огнями станции. 1 — определение к «мы»; 2 — граница придаточной части; 3 — причастный оборот после «поезд».",
+    "multi": true
+  },
+  {
+    "id": 14,
+    "level": 3,
+    "prompt": "В комнате (1) освещённой настольной лампой (2) Марина отыскала (3) раскрытую на середине книгу (4) и поставила чайник.",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": [
+      "1",
+      "2"
+    ],
+    "explain": "В комнате, освещённой настольной лампой, Марина отыскала раскрытую на середине книгу и поставила чайник. 1–2 — оборот после существительного; перед словом «книгу» оборот не выделяется; одиночный «и» соединяет однородные сказуемые.",
+    "multi": true
+  },
+  {
+    "id": 15,
+    "level": 3,
+    "prompt": "Мы увидели (1) что на ветке (2) согнутой тяжестью снега (3) сидела птица (4) и слушали её пение.",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "explain": "Мы увидели, что на ветке, согнутой тяжестью снега, сидела птица, и слушали её пение. 1 — начало придаточного; 2–3 — обособленный причастный оборот; 4 — конец придаточного перед вторым сказуемым главной части.",
+    "multi": true
+  },
+  {
+    "id": 16,
+    "level": 3,
+    "prompt": "Взошла зимняя луна (1) круглая и яркая. На воде (2) неподвижной в безветренную ночь (3) отражались (4) звёзды.",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": [
+      "1",
+      "2",
+      "3"
+    ],
+    "explain": "Взошла зимняя луна, круглая и яркая. На воде, неподвижной в безветренную ночь, отражались звёзды. В первом предложении два дополнительных одиночных определения следуют после существительного с уже имеющимся определением; во втором — распространённое определение после существительного.",
+    "multi": true
+  },
+  {
+    "id": 17,
+    "level": 3,
+    "prompt": "Установите соответствие. А) определение при личном местоимении; Б) причастный оборот после существительного; В) запятая между главным и придаточным. 1. Когда стемнело, путники остановились. 2. Они, довольные результатом, вернулись домой. 3. На полке стояли книги, подаренные друзьями. Укажите цифры в порядке А–Б–В.",
+    "options": [
+      "213",
+      "231",
+      "321"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "А — 2: определение «довольные результатом» относится к «они». Б — 3: оборот «подаренные друзьями» стоит после слова «книги». В — 1: «Когда стемнело» — придаточная часть. Ответ: 231."
+  },
+  {
+    "id": 18,
+    "level": 3,
+    "prompt": "Установите соответствие. А) причастный оборот после определяемого слова; Б) определение при личном местоимении; В) однородные члены с противительным союзом. 1. Уставшая, она присела. 2. Путник не спешил, а шёл медленно. 3. Сад, окружённый высокой изгородью, казался огромным. Укажите цифры в порядке А–Б–В.",
+    "options": [
+      "312",
+      "321",
+      "132"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "А — 3: оборот «окружённый высокой изгородью» следует за словом «сад». Б — 1: определение относится к слову «она». В — 2: однородные сказуемые соединены противительным союзом «а». Ответ: 312."
+  }
+], $=id=>document.getElementById(id), storage='oge-obosob-opred-v03';let state=null,selected=new Set();
+function save(){try{localStorage.setItem(storage,JSON.stringify(state))}catch(e){}}
+function load(){try{let x=JSON.parse(localStorage.getItem(storage));if(x&&x.queue.length&&x.pos>=0&&x.pos<x.queue.length&&x.queue.every(id=>BANK.some(q=>q.id===id)))return x}catch(e){}return null}
+function show(id){['home','quiz','result','teacher'].forEach(x=>$(x).hidden=x!==id); window.scrollTo(0,0)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function begin(ids, retry=false){state={queue:ids,pos:0,answers:{},retry};save();render()}
+function fresh(){begin([1,2,3].flatMap(level=>shuffle(BANK.filter(q=>q.level===level).map(q=>q.id))))}
+function current(){return BANK.find(q=>q.id===state.queue[state.pos])}
+function correct(q,values){return q.answer.length===values.length&&q.answer.every(a=>values.includes(a))}
+function render(){show('quiz');let q=current(),record=state.answers[q.id];selected=new Set(record?.values||[]);$('level').textContent=['','01 · Узнаём','02 · Применяем','03 · Проверяем'][q.level];$('counter').textContent=(state.pos+1)+' / '+state.queue.length;$('score').textContent='Верно: '+Object.values(state.answers).filter(a=>a.ok).length;$('progress').style.width=((state.pos+(record?1:0))/state.queue.length*100)+'%';$('question').textContent=q.prompt;$('instruction').textContent=q.multi?'Отметьте все номера, где нужны запятые.':'Выберите один вариант.';$('options').className=q.multi?'digits':'options';$('options').replaceChildren();q.options.forEach((value,i)=>{let code=q.multi?value:i,b=document.createElement('button');b.type='button';b.className='option';b.textContent=value;b.setAttribute('aria-pressed',selected.has(code));if(selected.has(code))b.classList.add('sel');if(record){b.disabled=true;if(q.answer.includes(code))b.classList.add('correct');else if(selected.has(code))b.classList.add('wrong')}else b.onclick=()=>{if(q.multi){selected.has(code)?selected.delete(code):selected.add(code)}else{selected.clear();selected.add(code)}Array.from($('options').children).forEach((el,j)=>{let c=q.multi?q.options[j]:j;el.classList.toggle('sel',selected.has(c));el.setAttribute('aria-pressed',selected.has(c))});$('check').disabled=!selected.size};$('options').append(b)});$('check').hidden=!!record;$('check').disabled=!selected.size;$('next').hidden=!record;$('next').textContent=state.pos===state.queue.length-1?'Показать результат →':'Далее →';$('feedback').hidden=!record;if(record){$('feedback').className='feedback'+(record.ok?'':' bad');$('feedback').textContent=(record.ok?'Верно! ':'Пока неверно. ')+q.explain}}
+$('check').onclick=()=>{if(!selected.size||state.answers[current().id])return;let q=current(),values=[...selected];state.answers[q.id]={values,ok:correct(q,values)};save();render();$('feedback').scrollIntoView({block:'nearest'});$('next').focus()}
+$('next').onclick=()=>{if(!state.answers[current().id])return;if(++state.pos===state.queue.length){summary()}else{save();render()}}
+function summary(){let score=Object.values(state.answers).filter(a=>a.ok).length,failed=state.queue.filter(id=>!state.answers[id]?.ok);show('result');$('resultScore').textContent=score+' из '+state.queue.length;$('resultText').textContent=failed.length?'Теперь повтори задания, вызвавшие трудности.':'Отличная работа! Все задания этого прохода выполнены верно.';$('levelStats').replaceChildren();[1,2,3].forEach(l=>{let ids=state.queue.filter(id=>BANK.find(q=>q.id===id).level===l);if(ids.length){let p=document.createElement('p');p.textContent=['','Узнаём','Применяем','Проверяем'][l]+': '+ids.filter(id=>state.answers[id]?.ok).length+' / '+ids.length;$('levelStats').append(p)}});$('retry').hidden=!failed.length;$('retry').onclick=()=>begin(failed,true);$('certificate').hidden=!(score===18&&state.queue.length===18&&!state.retry);if(!$('certificate').hidden){let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700"><rect width="1000" height="700" fill="#f7f0e6"/><rect x="22" y="22" width="956" height="656" rx="25" fill="none" stroke="#b58a4b" stroke-width="5"/><g text-anchor="middle" fill="#294a64" font-family="Georgia,serif"><text x="500" y="210" font-size="54">СЕРТИФИКАТ</text><text x="500" y="300" font-size="32">Обособленные определения</text><text x="500" y="380" font-size="36">18 из 18 • ОГЭ-2027</text><text x="500" y="520" font-size="21">Интерактивная мастерская Анны Яковлевны</text></g></svg>';$('certificate').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}try{localStorage.removeItem(storage)}catch(e){}}
+function home(){show('home');$('resume').hidden=!load()}
+$('start').onclick=fresh;$('resume').onclick=()=>{state=load();if(state)render()};$('again').onclick=fresh;$('exit').onclick=home;$('homeBtn').onclick=home;$('teacherBtn').onclick=()=>{show('teacher');$('key').replaceChildren();BANK.forEach(q=>{let li=document.createElement('li');li.textContent=q.prompt+' — Ответ: '+(q.multi?q.answer.join(', '):q.options[q.answer[0]])+'. '+q.explain;$('key').append(li)})};$('teacherClose').onclick=home;home();
+</script></body></html>
