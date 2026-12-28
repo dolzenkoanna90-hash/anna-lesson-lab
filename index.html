@@ -75,7 +75,22 @@
 <meta property="og:description" content="Интерактивная мастерская Анны Яковлевны: игра по русскому языку, HTML-тренажёры, проверенные задания и полезные промпты для учителя.">
 <meta property="og:image" content="https://dolzenkoanna90-hash.github.io/anna-lesson-lab/assets/brand/homepage-preview-desktop.webp">
 <meta name="twitter:card" content="summary_large_image">
-</head><body class="modern-pastel-site">
+<style id="recent-top-20261228">
+.modern-pastel-site #new {padding:18px 0 12px;scroll-margin-top:96px}
+.modern-pastel-site #new .section-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.modern-pastel-site #new .section-kicker .text-link{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.modern-pastel-site #new h2{margin:0 0 7px;font-size:clamp(1.7rem,3.8vw,2.7rem);line-height:1.04}
+.modern-pastel-site #new .recent-intro{margin:0 0 12px;font:700 .88rem/1.45 Nunito,sans-serif;color:#667790}
+.modern-pastel-site #new .recent-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.modern-pastel-site #new .recent-card{border-radius:16px;padding:7px 7px 11px;gap:0;min-width:0}
+.modern-pastel-site #new .recent-cover{border-radius:11px}
+.modern-pastel-site #new .recent-card span{margin:7px 5px 4px;line-height:1.3;font-size:.67rem;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
+.modern-pastel-site #new .recent-card b{margin:0 5px;font:800 clamp(.89rem,1.35vw,1.04rem)/1.22 Nunito,sans-serif;overflow-wrap:anywhere}
+.modern-pastel-site #new .recent-card small{margin:auto 5px 0;padding-top:7px;color:#52718b;font-size:.75rem}
+.modern-pastel-site #new .recent-card:focus-visible{outline:3px solid #416b91;outline-offset:3px}
+@media(min-width:1180px){.modern-pastel-site #new .recent-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){.modern-pastel-site #new{padding:10px 0 8px}.modern-pastel-site #new .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.modern-pastel-site #new .section-kicker .eyebrow{font-size:.64rem;letter-spacing:0}.modern-pastel-site #new .recent-card span{font-size:.65rem}.modern-pastel-site #new .recent-intro{font-size:.81rem}.modern-pastel-site #new .recent-card small{font-size:.69rem}}
+</style></head><body class="modern-pastel-site">
 <header class="nav" id="top">
   <div class="nav-inner shell">
     <a class="brand" href="#top" aria-label="На главную страницу Интерактивной мастерской Анны Яковлевны">
@@ -83,7 +98,7 @@
       <span>Интерактивная мастерская<small>Анны Яковлевны</small></span>
     </a>
     <nav class="desktop-nav" aria-label="Основная навигация">
-      <a href="catalog/">Каталог</a><a href="#games">Игры</a><a class="multuroki-nav" href="multuroki/">МультУроки</a><a href="oge-2027/">ОГЭ-2027</a>
+      <a href="#new">Новинки</a><a href="catalog/">Каталог</a><a href="#games">Игры</a><a class="multuroki-nav" href="multuroki/">МультУроки</a><a href="oge-2027/">ОГЭ-2027</a>
       <a href="library/">Копилка</a><a href="neuromasterskaya/">НейроМастерская</a>
     </nav>
     <details class="nav-more"><summary>Все разделы <span aria-hidden="true">⌄</span></summary>
@@ -101,7 +116,17 @@
     </details>
   </div>
 </header>
-<main><section class="hero" aria-labelledby="main-heading"><div class="shell hero-bento">
+<main><section class="shell recent-section section" id="new" aria-labelledby="recent-title">
+  <div class="section-kicker"><span class="eyebrow">✦ Новые и обновлённые материалы</span><a class="text-link" href="catalog/?sort=new">Все новинки →</a></div>
+  <h2 id="recent-title">Новинки <em>мастерской</em></h2>
+  <p class="recent-intro">Последние опубликованные игры, тренажёры и материалы. Самые свежие — первыми.</p>
+  <div class="recent-grid" id="recent-published" aria-label="Последние материалы">
+    <a class="recent-card" href="games/bezhin-lug-6.html"><div class="recent-cover"><img src="assets/covers/bezhin-lug-6.jpg" alt="" decoding="async"></div><span>27.12 · Литература · 6 класс</span><b>«Бежин луг». Ночной дневник охотника</b><small>Открыть игру →</small></a>
+    <a class="recent-card" href="games/novogodniy-orfograficheskiy-kvest-5.html"><div class="recent-cover"><img src="assets/covers/novogodniy-orfograficheskiy-kvest-5.jpg" alt="" decoding="async"></div><span>22.12 · Русский язык · 5 класс</span><b>Новогодний орфографический квест</b><small>Открыть игру →</small></a>
+    <a class="recent-card" href="games/pobeg-iz-aula.html"><div class="recent-cover"><img src="assets/covers/pobeg-iz-aula.webp" alt="" loading="lazy"></div><span>21.12 · Литература</span><b>Побег из аула</b><small>Открыть игру →</small></a>
+  </div>
+</section>
+<section class="hero" aria-labelledby="main-heading"><div class="shell hero-bento">
   <div class="hero-copy bento-panel">
     <p class="eyebrow">Авторское пространство для педагогов · 5–9 классы</p>
     <h1 id="main-heading">Интерактивная<br><em>мастерская</em><br>Анны Яковлевны</h1>
@@ -124,16 +149,7 @@
 <a class="series-tile series-lavender series-ai" href="neuromasterskaya/"><span class="series-tile-copy"><span class="tile-index">05 / Направление</span><b>НейроМастерская</b><small>Промпты и инструменты ИИ для педагога</small><span class="tile-arrow" aria-hidden="true">↗</span></span><img src="assets/prompts-art.png" alt="НейроМастерская" loading="lazy"></a>
 <a class="series-tile series-rose series-five" href="#games"><span class="series-tile-copy"><span class="tile-index">06 / Направление</span><b>Игровая пятиминутка</b><small>Короткие интерактивные упражнения</small><span class="tile-arrow" aria-hidden="true">↗</span></span><img src="assets/covers/syntax-detective.jpg" alt="Игровая пятиминутка" loading="lazy"></a></div>
 </section>
-<section class="shell recent-section section" id="new" aria-labelledby="recent-title">
-  <div class="section-kicker"><span class="eyebrow">Открыть и попробовать</span><a class="text-link" href="catalog/">Весь каталог ↗</a></div>
-  <h2 id="recent-title">Для вашего <em>урока</em></h2>
-  <div class="recent-grid">
-    <a class="recent-card" href="games/ice-gifts-24.html"><div class="recent-cover"><img src="assets/covers/ice-gifts-24.svg" alt="" loading="lazy"></div><span>Русский язык · 5–6 классы</span><b>Ледяные подарки</b><small>Игровая морфемика и орфография ↗</small></a>
-    <a class="recent-card" href="games/mumu-usadba-5.html"><div class="recent-cover"><img src="assets/covers/mumu-usadba-5.jpg" alt="" loading="lazy"></div><span>Литература · 5 класс</span><b>«Муму». За воротами усадьбы</b><small>Погружение в мир произведения ↗</small></a>
-    <a class="recent-card" href="games/lexikon-keeper-5.html"><div class="recent-cover"><img src="assets/covers/lexikon-word-archive.webp" alt="" loading="lazy" width="900" height="600"></div><span>Русский язык · 5–6 классы</span><b>Лексикон — Хранитель слов</b><small>Трёхмерная библиотека ↗</small></a>
-    <a class="recent-card" href="games/word-keepers-6.html"><div class="recent-cover"><img src="assets/covers/word-keepers-6-time.webp" alt="" loading="lazy" width="900" height="600"></div><span>Русский язык · 6 класс</span><b>Хранители слов — машина времени</b><small>Лексическая экспедиция ↗</small></a>
-  </div>
-</section>
+
 <section id="games" class="section shell"><div class="catalog-compact-bar"><div class="catalog-compact-heading"><p class="eyebrow">01 / Игры и материалы для урока</p><h2>Игры <em>и материалы</em></h2></div><a class="button" href="catalog/">Каталог с поиском и фильтрами →</a></div><details class="legacy-games-fold"><summary style="cursor:pointer;min-height:44px;padding:12px 0">Посмотреть игры на этой странице</summary><div class="game-cards-rows" aria-label="Игры и готовые комплекты к урокам">
 <article id="dictation-code-game" class="game-grid" aria-labelledby="dictation-code-title"><a class="premium-cover premium-cover--exact" href="games/dictation-code/"><img src="assets/covers/dictation-code-cover.webp" width="1200" height="800" alt="Словарный диктант с секретным кодом: письмо и три ячейки для цифр" loading="lazy"></a><div class="game-copy"><p class="eyebrow">Русский язык · Орфография · 5 класс</p><h3 id="dictation-code-title">Словарный диктант с секретным кодом</h3><p>Послушайте шесть слов с удвоенными согласными, запишите их и соберите код. Игра проверит написание и предложит повторить трудные слова.</p><div class="numbers"><span><b>6</b>слов</span><span><b>5–7</b>минут</span></div><div class="actions"><a class="button" href="games/dictation-code/">Начать диктант →</a><a class="button outline" href="games/dictation-code/index.html" download="Словарный диктант.html">Скачать HTML ↓</a></div></div></article>
 <article id="slovomorye-game" class="game-grid" aria-labelledby="slovomorye-title"><a class="premium-cover premium-cover--exact" href="games/slovomorye/"><img src="assets/covers/slovomorye-cover.webp" alt="Словоморье: сова-капитан, золотой ключ и острова" width="1200" height="800" loading="lazy"></a><div class="game-copy"><p class="eyebrow">Русский язык · 5–6 классы</p><h3 id="slovomorye-title">Словоморье</h3><p>Выберите класс и отправляйтесь по свободной карте. На пяти островах вас ждут задания по орфографии, морфологии, синтаксису, лексикологии и морфемике.</p><div class="numbers"><span><b>5</b>островов</span><span><b>50</b>заданий на класс</span></div><div class="actions"><a class="button" href="games/slovomorye/">Открыть игру →</a><a class="button outline" href="games/slovomorye/index.html" download="Словоморье.html">Скачать HTML ↓</a></div></div></article>
@@ -184,4 +200,4 @@
 <section class="dark section classroom-usage-compact"><div class="shell"><details class="classroom-methods"><summary><span class="lesson-methods-title"><span class="eyebrow">Использование на уроке</span><h2>Один материал. <em>Несколько способов применить.</em></h2></span><span class="lesson-methods-short">У доски · В паре · Самостоятельно</span><span class="lesson-methods-show">Показать примеры <span aria-hidden="true">⌄</span></span></summary><div class="steps"><article><span>У ДОСКИ</span><h3>Обсудить версию</h3><p>Покажите вопрос всему классу. Попросите объяснить выбор до нажатия на ответ.</p></article><article><span>В ПАРЕ</span><h3>Сравнить аргументы</h3><p>Один ученик предлагает ответ, другой ищет подтверждение. Затем меняются ролями.</p></article><article><span>САМОСТОЯТЕЛЬНО</span><h3>Разобрать ошибку</h3><p>Прочитать объяснение, повторить трудные задания и сформулировать собственный пример.</p></article></div></details></div></section>
 <section id="video" class="section shell"><div class="video-grid"><div><p class="eyebrow">05 / За кадром разработки</p><h2>Из вопроса — <em>в работающий файл</em></h2><p>Один реальный пример: вводим вопрос, отмечаем ответ, проверяем ошибку и скачиваем HTML.</p><p class="note">26 секунд · с женской озвучкой и пояснениями на экране</p><div class="actions"><a class="button" href="assets/create-trainer-demo.mp4" download>Скачать видео ↓</a><a class="button outline" href="examples/moy-trenazher.html" download>Скачать пример ↓</a></div></div><video controls playsinline preload="metadata" aria-label="Видео создания мини-тренажёра"><source src="assets/create-trainer-demo.mp4" type="video/mp4">Ваш браузер не воспроизводит видео. Скачайте файл по ссылке.</video></div></section>
 </main><footer class="shell"><div><a href="about/">Об авторе</a> · <a href="feedback/">Обратная связь</a> · <a href="privacy/">О данных</a></div><div><b>АННА ЯКОВЛЕВНА</b><p>Игры и тренажёры для уроков.</p></div><div><a href="https://www.instagram.com/hloya_am/" target="_blank" rel="noopener">@hloya_am</a><p class="note">Обложка и художественные иллюстрации созданы с помощью ИИ. Реальные экраны конструктора показаны в видео.</p></div></footer>
-<dialog id="gameDialog"><button id="closeDialog" class="dialog-close" aria-label="Закрыть тренажёр">Закрыть ×</button><iframe id="gameFrame" title="Интерактивный тренажёр"></iframe></dialog><script defer src="assets/platform/home.js"></script></body></html>
+<dialog id="gameDialog"><button id="closeDialog" class="dialog-close" aria-label="Закрыть тренажёр">Закрыть ×</button><iframe id="gameFrame" title="Интерактивный тренажёр"></iframe></dialog><script defer src="data/materials.js?v=20261228-new"></script><script defer src="data/workshop-games.js?v=20261228-new"></script><script defer src="assets/platform/home.js?v=20261228-new"></script></body></html>
