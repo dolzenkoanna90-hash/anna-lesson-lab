@@ -1,15 +1,30 @@
 {
   "filename": "Порт слов — Большая экспедиция.html",
-  "bytes": 4873100,
-  "sha256": "09d0b5f5150382393992d28811afab1dcf7fb75da13f81ec05d9bc6ffad41dd2",
+  "bytes": 4873628,
+  "sha256": "6efc438bfed44b5837a93d86de26a7aaa9066a495cab5e2f0e6f231662125403",
   "parts": [
-    "offline-original-1.bin",
-    "offline-original-2.bin"
+    "offline-window-fixed-1.bin",
+    "offline-window-fixed-2.bin"
   ],
   "partSha256": [
-    "e3dc1b7839af3af744254df41bf01e94b1aab84f545a43ce7843ce6906906054",
-    "199f23822e2673597db4171be1253cc8c7489116d08f6a9a591a592ce53a0c10"
+    "15bbe0b5cfa623d82d7c2f1da77a9513bcf64c88aad6ce948091b9d37db59690",
+    "04e0b985910c1f8e724c96e7a81d79429f10e40db0c52ae149657d3e3f8bc246"
   ],
   "webVersion": "index.html",
-  "note": "The exact autonomous HTML is reconstructed by concatenation of the two unmodified binary slices; the online version uses same-origin texture assets."
+  "note": "Exact autonomous HTML is reconstructed by concatenation; narrow desktop landscape layout CSS updated. Prior binary parts kept untouched.",
+  "priorVersion": {
+    "filename": "Порт слов — Большая экспедиция.html",
+    "bytes": 4873100,
+    "sha256": "09d0b5f5150382393992d28811afab1dcf7fb75da13f81ec05d9bc6ffad41dd2",
+    "parts": [
+      "offline-original-1.bin",
+      "offline-original-2.bin"
+    ],
+    "partSha256": [
+      "e3dc1b7839af3af744254df41bf01e94b1aab84f545a43ce7843ce6906906054",
+      "199f23822e2673597db4171be1253cc8c7489116d08f6a9a591a592ce53a0c10"
+    ],
+    "webVersion": "index.html",
+    "note": "The exact autonomous HTML is reconstructed by concatenation of the two unmodified binary slices; the online version uses same-origin texture assets."
+  }
 }
