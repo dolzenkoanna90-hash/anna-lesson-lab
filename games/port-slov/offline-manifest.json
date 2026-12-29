@@ -1,0 +1,15 @@
+{
+  "filename": "Порт слов — Большая экспедиция.html",
+  "bytes": 4873100,
+  "sha256": "09d0b5f5150382393992d28811afab1dcf7fb75da13f81ec05d9bc6ffad41dd2",
+  "parts": [
+    "offline-original-1.bin",
+    "offline-original-2.bin"
+  ],
+  "partSha256": [
+    "e3dc1b7839af3af744254df41bf01e94b1aab84f545a43ce7843ce6906906054",
+    "199f23822e2673597db4171be1253cc8c7489116d08f6a9a591a592ce53a0c10"
+  ],
+  "webVersion": "index.html",
+  "note": "The exact autonomous HTML is reconstructed by concatenation of the two unmodified binary slices; the online version uses same-origin texture assets."
+}
