@@ -9,3 +9,142 @@ label{min-width:0}label input,label select,label textarea{width:100%;min-width:0
 .download-list .download-row{gap:16px;align-items:start}.download-list .download-row>div{min-width:0}.original-filename{overflow-wrap:anywhere;max-width:65ch}.filters input[type=number]{width:100%;min-height:44px;font:inherit;padding:10px;border:1px solid #abbdd3;border-radius:12px}
 
 @media(max-width:540px){.facts{grid-template-columns:minmax(0,1fr);gap:4px}.facts dt{overflow-wrap:anywhere}.facts dd{margin-bottom:12px}.passport-cover{height:auto;max-height:300px;aspect-ratio:16/10;object-fit:contain}}
+
+/* Compact resource passports and catalogue — 2026-12-29.
+   Scope: passport pages and public catalogue; no changes to game canvases. */
+@media screen{
+ body:has(main.shell > .passport-grid) .header-inner,
+ body[data-catalog="all"] .header-inner{min-height:72px;gap:12px;padding-top:8px;padding-bottom:8px}
+ body:has(main.shell > .passport-grid) .brand img,
+ body[data-catalog="all"] .brand img{width:53px;height:43px}
+ main.shell:has(>.passport-grid){display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.12fr) minmax(240px,.82fr);gap:14px;align-items:start;padding-bottom:16px}
+ main.shell:has(>.passport-grid)>*{grid-column:1/-1;min-width:0}
+ main.shell:has(>.passport-grid)>.breadcrumbs{grid-row:1;margin:7px 0 0;font-size:.81rem}
+ main.shell:has(>.passport-grid)>.hero-small{grid-row:2;padding:0 0 2px}
+ main.shell:has(>.passport-grid)>.hero-small .eyebrow{margin:0 0 3px}
+ main.shell:has(>.passport-grid)>.hero-small h1{font-size:clamp(1.7rem,2.65vw,2.55rem);line-height:1.13;margin:0 0 5px}
+ main.shell:has(>.passport-grid)>.hero-small .intro{font-size:.96rem;line-height:1.42;max-width:none;margin:0}
+ main.shell:has(>.passport-grid) .passport-grid{display:contents}
+ main.shell:has(>.passport-grid) .passport-grid>div.panel{grid-column:1;grid-row:3}
+ main.shell:has(>.passport-grid) .passport-grid>section.panel{grid-column:2;grid-row:3}
+ main.shell:has(>.passport-grid) .panel{padding:14px;border-radius:17px}
+ main.shell:has(>.passport-grid) .passport-cover{display:block;width:100%;height:clamp(148px,17vw,205px);max-height:205px;object-fit:contain;aspect-ratio:auto;background:var(--cream);border-radius:11px}
+ main.shell:has(>.passport-grid) .passport-grid .actions.section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 0}
+ main.shell:has(>.passport-grid) .passport-grid .actions.section>*{min-width:0;max-width:100%;width:100%;font-size:.82rem;text-align:center;padding:7px 9px;white-space:normal;overflow-wrap:anywhere}
+ main.shell:has(>.passport-grid) .passport-grid .actions.section:not(.game-quick-actions)>[data-open-material]{grid-column:1/-1}
+ main.shell:has(>.passport-grid) .passport-grid .actions.section [data-port-download-status]{grid-column:1/-1;min-height:0}
+ main.shell:has(>.passport-grid) [data-storage-status]:empty{display:none}
+ main.shell:has(>.passport-grid) [data-storage-status]{margin:7px 0 0}
+ main.shell:has(>.passport-grid) h2{font-size:1.32rem;line-height:1.24;margin:0 0 9px}
+ main.shell:has(>.passport-grid) h3{font-size:1.02rem;line-height:1.3;margin:10px 0 4px}
+ main.shell:has(>.passport-grid) .facts{grid-template-columns:minmax(82px,.85fr) minmax(0,1.4fr);gap:4px 10px;font-size:.89rem;line-height:1.35;margin:0}
+ main.shell:has(>.passport-grid) .facts dd{margin:0;overflow-wrap:anywhere}
+ main.shell:has(>.passport-grid) .facts dt{overflow-wrap:anywhere}
+ main.shell:has(>.passport-grid) .passport-grid p:not(.note){font-size:.9rem;line-height:1.42;margin:4px 0}
+ main.shell:has(>.passport-grid)>.qr{grid-column:3;grid-row:3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+ main.shell:has(>.passport-grid)>.qr>div:first-child{min-width:0;width:100%}
+ main.shell:has(>.passport-grid)>.qr p{font-size:.87rem;line-height:1.35;margin:2px 0 8px}
+ main.shell:has(>.passport-grid)>.qr button{font-size:.82rem;padding:7px 9px;min-height:44px;width:100%}
+ main.shell:has(>.passport-grid) .qr-code{width:196px;max-width:100%;padding:14px;background:#fff;border-radius:9px}
+ main.shell:has(>.passport-grid) .qr-code img,main.shell:has(>.passport-grid) .qr-code canvas{width:168px!important;height:auto!important;max-width:100%}
+ main.shell:has(>.passport-grid)>.section{margin:0}
+ main.shell:has(>.passport-grid)>.section:has(.download-list){grid-row:4}
+ main.shell:has(>.passport-grid)>.section .download-list{gap:7px}
+ main.shell:has(>.passport-grid)>.section .download-row{gap:10px;padding:8px 10px;border-radius:11px}
+ main.shell:has(>.passport-grid)>.section .download-row .btn,main.shell:has(>.passport-grid)>.section .download-row button{font-size:.86rem;padding:8px 12px;min-height:44px}
+ main.shell:has(>.passport-grid)>.section:not(.qr) p{margin:6px 0;line-height:1.45}
+ main.shell:has(>.passport-grid)>.section ol{padding-left:22px;margin:8px 0}
+ main.shell:has(>.passport-grid)>.section>p.note{font-size:.78rem}
+ main.shell:has(>.passport-grid)>.section .grid{gap:12px}
+ body:has(main.shell > .passport-grid) .site-footer{margin-top:22px;padding:16px 0}
+ /* Catalogue: keep the common search visible; optional filters use native details. */
+ body[data-catalog="all"] .hero-small{padding:15px 0 11px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 14px}
+ body[data-catalog="all"] .hero-small>.eyebrow{grid-column:1;margin:0}
+ body[data-catalog="all"] .hero-small>h1{grid-column:1;font-size:clamp(1.74rem,2.8vw,2.6rem);margin:0}
+ body[data-catalog="all"] .hero-small>.intro{grid-column:1;margin:2px 0;font-size:.95rem;line-height:1.45;max-width:none}
+ body[data-catalog="all"] .hero-small>.actions{grid-column:2;grid-row:2/4;gap:7px}
+ body[data-catalog="all"] .hero-small>.actions .btn{font-size:.85rem;padding:7px 10px}
+ body[data-catalog="all"] #catalogFilters{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:12px;border-radius:17px}
+ body[data-catalog="all"] #catalogFilters .search-field{grid-column:span 2}
+ body[data-catalog="all"] #catalogFilters label{font-size:.83rem;gap:3px}
+ body[data-catalog="all"] #catalogFilters input:not([type=checkbox]),body[data-catalog="all"] #catalogFilters select{padding:7px 9px;min-height:44px;font-size:.88rem}
+ body[data-catalog="all"] #catalogFilters .catalog-advanced{grid-column:span 2;min-width:0}
+ body[data-catalog="all"] #catalogFilters .catalog-advanced[open]{grid-column:1/-1}
+ body[data-catalog="all"] #catalogFilters .catalog-advanced summary{min-height:44px;display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;cursor:pointer}
+ body[data-catalog="all"] #catalogFilters .catalog-advanced summary::before{content:'＋';color:var(--gold);font-weight:800}
+ body[data-catalog="all"] #catalogFilters .catalog-advanced[open] summary::before{content:'−'}
+ body[data-catalog="all"] #catalogFilters .catalog-advanced-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding-top:6px}
+ body[data-catalog="all"] #catalogFilters .filter-footer{grid-column:span 2;justify-content:flex-end;gap:8px}
+ body[data-catalog="all"] #catalogFilters .filter-footer button{font-size:.83rem;padding:7px 10px}
+ body[data-catalog="all"] #catalogFilters .filter-footer .check{min-height:44px}
+ body[data-catalog="all"] .toolbar{margin:12px 0 9px}body[data-catalog="all"] .toolbar p{margin:0}body[data-catalog="all"] [data-storage-status]:empty{display:none}
+ body[data-catalog="all"] #results.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ body[data-catalog="all"] #results .material-card{border-radius:16px;min-height:0;min-width:0}
+ body[data-catalog="all"] #results .card-cover{height:clamp(112px,13vw,158px);aspect-ratio:auto;min-height:0;overflow:hidden}
+ body[data-catalog="all"] #results .card-cover img{height:100%;width:100%;min-height:0;object-fit:contain}
+ body[data-catalog="all"] #results .card-body{padding:11px;gap:6px;min-width:0}
+ body[data-catalog="all"] #results .card-body h2{font-size:1.01rem;line-height:1.22}
+ body[data-catalog="all"] #results .card-body p{font-size:.82rem;line-height:1.38;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ body[data-catalog="all"] #results .chips{gap:3px;font-size:.65rem}
+ body[data-catalog="all"] #results .chip{padding:3px 6px}
+ body[data-catalog="all"] #results .game-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:3px}
+ body[data-catalog="all"] #results .game-card-actions .btn,body[data-catalog="all"] #results .game-card-actions button{width:100%;min-width:0;font-size:.79rem;min-height:44px;line-height:1.15;padding:6px 7px;text-align:center;white-space:normal}
+ body[data-catalog="all"] #results .game-card-actions [data-port-download-status],body[data-catalog="all"] #results .game-card-actions .game-details-link{grid-column:1/-1}
+ body[data-catalog="all"] #results .game-details-link{font-size:.8rem;margin:0;min-height:44px;display:flex;align-items:center}
+ body[data-catalog="all"] #results .card-body .actions:not(.game-card-actions) .btn{font-size:.83rem;padding:7px 9px;min-height:44px}
+ body[data-catalog="all"] #results .card-save{top:7px;right:7px}
+ @media(max-width:1100px){
+  body[data-catalog="all"] #results.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ }
+ @media(max-width:979px){
+  main.shell:has(>.passport-grid){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  main.shell:has(>.passport-grid)>.qr{grid-column:2;grid-row:4}
+  main.shell:has(>.passport-grid)>.section:has(.download-list){grid-column:1;grid-row:4}
+  body[data-catalog="all"] #catalogFilters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body[data-catalog="all"] #catalogFilters .catalog-advanced{grid-column:span 2}
+  body[data-catalog="all"] #catalogFilters .catalog-advanced[open]{grid-column:1/-1}
+  body[data-catalog="all"] #results.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-catalog="all"] .hero-small>.actions{grid-column:1/-1;grid-row:auto}
+ }
+ @media(max-width:620px){
+  main.shell:has(>.passport-grid){display:flex;flex-direction:column;gap:10px}
+  main.shell:has(>.passport-grid)>*{width:100%;min-width:0}
+  main.shell:has(>.passport-grid)>.breadcrumbs{order:0}
+  main.shell:has(>.passport-grid)>.hero-small{order:1}
+  main.shell:has(>.passport-grid)>.hero-small h1{font-size:1.58rem}
+  main.shell:has(>.passport-grid) .passport-grid{display:grid;grid-template-columns:1fr;gap:10px;order:2}
+  main.shell:has(>.passport-grid) .passport-grid>div.panel{display:grid;grid-template-columns:102px minmax(0,1fr);gap:9px;align-items:center}
+  main.shell:has(>.passport-grid) .passport-grid .passport-cover{height:136px;max-height:136px;width:100px;border-radius:9px}
+  main.shell:has(>.passport-grid) .passport-grid .actions.section{margin:0;gap:5px}
+  main.shell:has(>.passport-grid) .passport-grid .actions.section>*{font-size:.75rem;min-height:44px;padding:5px 6px}
+  main.shell:has(>.passport-grid) [data-storage-status]{grid-column:1/-1}
+  main.shell:has(>.passport-grid) .panel{padding:11px;border-radius:14px}
+  main.shell:has(>.passport-grid) .facts{grid-template-columns:minmax(82px,.72fr) minmax(0,1.45fr)}
+  main.shell:has(>.passport-grid) .passport-grid>div.panel,main.shell:has(>.passport-grid) .passport-grid>section.panel{grid-column:auto;grid-row:auto}
+  main.shell:has(>.passport-grid)>.section:has(.download-list){order:4}
+  main.shell:has(>.passport-grid)>.qr{display:grid;grid-template-columns:minmax(0,1fr) 154px;align-items:center;gap:9px;text-align:left;order:3}
+  main.shell:has(>.passport-grid)>.qr .qr-code{width:154px;padding:14px}
+  main.shell:has(>.passport-grid)>.qr .qr-code img,main.shell:has(>.passport-grid)>.qr .qr-code canvas{width:126px!important}
+  main.shell:has(>.passport-grid)>.qr h2{font-size:1.12rem}
+  main.shell:has(>.passport-grid)>.section:not(.qr):not(:has(.download-list)){order:5}
+  main.shell:has(>.passport-grid)>p{order:6}
+  body:has(main.shell > .passport-grid) .site-nav,body[data-catalog="all"] .site-nav{gap:0 14px;margin-top:3px;font-size:.78rem;flex-wrap:nowrap;overflow-x:auto;max-width:100%;white-space:nowrap;scrollbar-width:thin;overscroll-behavior-x:contain}
+  body:has(main.shell > .passport-grid) .site-nav a,body[data-catalog="all"] .site-nav a{min-height:44px}
+  body[data-catalog="all"] .hero-small{grid-template-columns:1fr;gap:3px;padding:10px 0 8px}
+  body[data-catalog="all"] .hero-small>.actions{grid-column:1;gap:5px}
+  body[data-catalog="all"] .hero-small>.actions .btn{font-size:.78rem}
+  body[data-catalog="all"] #catalogFilters{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:10px}
+  body[data-catalog="all"] #catalogFilters .search-field{grid-column:1/-1}
+  body[data-catalog="all"] #catalogFilters label:has(#sort){grid-column:auto}
+  body[data-catalog="all"] #catalogFilters .catalog-advanced,body[data-catalog="all"] #catalogFilters .filter-footer{grid-column:1/-1}
+  body[data-catalog="all"] #catalogFilters .filter-footer{justify-content:space-between}
+  body[data-catalog="all"] #catalogFilters .catalog-advanced-grid{grid-template-columns:1fr 1fr}
+  body[data-catalog="all"] .toolbar{margin:8px 0;gap:6px}
+  body[data-catalog="all"] #results.grid{grid-template-columns:1fr;gap:9px}
+  body[data-catalog="all"] #results .material-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}
+  body[data-catalog="all"] #results .card-cover{height:100%;min-height:132px}
+  body[data-catalog="all"] #results .card-cover img{max-height:190px;height:100%;align-self:center}
+  body[data-catalog="all"] #results .card-body{padding:9px;gap:5px}
+  body[data-catalog="all"] #results .card-save{left:5px;right:auto;top:5px}
+ }
+}

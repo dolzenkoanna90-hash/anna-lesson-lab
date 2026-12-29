@@ -1,6 +1,20 @@
 (() => {
  'use strict';const L=window.Lab,$=id=>document.getElementById(id),form=$('catalogFilters');if(!form)return;
  const isLibrary=document.body.dataset.catalog==='library';let counts=null;
+ if(!isLibrary){
+  const advanced=document.createElement('details');advanced.className='catalog-advanced';
+  const summary=document.createElement('summary');summary.textContent='Дополнительные фильтры';advanced.append(summary);
+  const fieldsGrid=document.createElement('div');fieldsGrid.className='catalog-advanced-grid';advanced.append(fieldsGrid);
+  const more=['subject','topic','author','work','format','lesson','sort'];
+  const params=new URLSearchParams(location.search);
+  more.forEach(id=>{const control=$(id),label=control?.closest('label');if(label)fieldsGrid.append(label);});
+  advanced.open=more.some(id=>params.has(id)&&params.get(id)&&id!=='sort')||['name','popular'].includes(params.get('sort'));
+  form.insertBefore(advanced,form.querySelector('.filter-footer'));
+  // An active filter hidden inside the disclosure is always signalled.
+  function activeCount(){const n=more.filter(id=>$(id)?.value&&!(id==='sort'&&$(id).value==='new')).length;summary.textContent='Дополнительные фильтры'+(n?' · '+n+' выбрано':'');}
+  form.addEventListener('input',activeCount);form.addEventListener('reset',()=>setTimeout(activeCount,0));setTimeout(activeCount,0);
+ }
+
  const base=L.materials.filter(m=>!isLibrary||m.library);
  const norm=s=>String(s).toLocaleLowerCase('ru').replace(/ё/g,'е').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const fields=['q','grade','subject','topic','author','work','kind','format','lesson','sort','favorites'];

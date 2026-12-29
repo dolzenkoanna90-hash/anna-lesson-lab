@@ -75,3 +75,13 @@
  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
  aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0;background:transparent
 }
+
+/* Two clear game actions on the compact homepage shelf. */
+.modern-pastel-site #new article.recent-card{display:flex;flex-direction:column;min-width:0}
+.modern-pastel-site #new .recent-cover-link,.modern-pastel-site #new .recent-title-link{display:block;color:inherit;text-decoration:none}
+.modern-pastel-site #new .recent-game-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:9px 3px 0;margin-top:auto;padding-top:7px}
+.modern-pastel-site #new .recent-game-actions a,.modern-pastel-site #new .recent-game-actions button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid #40668a;border-radius:10px;font:700 12px/1.2 Nunito,sans-serif;white-space:normal;overflow-wrap:anywhere;padding:4px;text-decoration:none;min-width:0}
+.modern-pastel-site #new .recent-game-actions .recent-play{background:#284e74;color:#fff}
+.modern-pastel-site #new .recent-game-actions .recent-download{background:#fffaf6;color:#284e74}
+.modern-pastel-site #new .recent-game-actions .recent-download-status,.modern-pastel-site #new .recent-game-actions [data-port-ready-link]{grid-column:1/-1}
+.modern-pastel-site #new .recent-game-actions .recent-download-status:empty{display:none}
